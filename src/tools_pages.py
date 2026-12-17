@@ -5,6 +5,7 @@ from travel_data import DEST, CRUISES, VISAS, COUNTRY, MONTHS, VISA_DATE, VISA_S
 from content_tools import T
 from vh_pages import dest_search, has_img
 from seamap import seamap
+from lines_pages import BY_NAME, X as LX
 
 CMN = (33.57, -7.59)
 STATUS = ["free", "online", "visa", "ma"]
@@ -314,12 +315,14 @@ def cruise_more(lang, t, P):
                       f'<div class="pts">{"".join(pcard(i, cc, keys, n) for i, cc, st_, keys, n in ps)}</div></div>')
     lines = "".join(
         f'<div class="ln"><div class="ln-h"><span class="ln-m" aria-hidden="true">{nm[0]}</span><h3>{nm}</h3></div><p>{d[LG.index(lang)]}</p>'
-        f'<div class="pt-r">{reg(keys)}</div><a class="pt-f" data-aff="expedia_croisieres" href="#"><span>{t["c_co_btn"]}</span><b aria-hidden="true">{arrow}</b></a></div>'
+        f'<div class="pt-r">{reg(keys)}</div>'
+        + (f'<a class="ln-s" href="{BY_NAME[nm]["slug"]}">{LX["see"][LG.index(lang)]} {arrow}</a>' if nm in BY_NAME else "")
+        + f'<a class="pt-f" data-aff="expedia_croisieres" href="#"><span>{t["c_co_btn"]}</span><b aria-hidden="true">{arrow}</b></a></div>'
         for nm, keys, d in LINES)
     faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in cruise_faq(lang, t))
     return (f'<section class="band sand" id="sans-schengen"><div class="wrap"><h2>{t["c_ns_h"]}</h2><p class="lead">{t["c_ns_p"]}</p><div class="nscs">{ns}</div></div></section>'
             f'<section class="band" id="ports"><div class="wrap"><h2>{t["c_pt_h"]}</h2><p class="lead">{t["c_pt_p"]}</p>{ports}</div></section>'
-            f'<section class="band sand" id="compagnies"><div class="wrap"><h2>{t["c_co_h"]}</h2><p class="lead">{t["c_co_p"]}</p><div class="lns">{lines}</div><p class="small">{t["c_co_note"]}</p></div></section>'
+            f'<section class="band sand" id="compagnies"><div class="wrap"><h2>{t["c_co_h"]}</h2><p class="lead">{t["c_co_p"]}</p><div class="lns">{lines}</div><p class="lmore"><a href="compagnies-croisiere.html">{LX["compare"][LG.index(lang)]} {arrow}</a> · <a href="itineraires-croisiere.html">{LX["itins_all"][LG.index(lang)]} {arrow}</a></p><p class="small">{t["c_co_note"]}</p></div></section>'
             + cruise_prep(t) +
             f'<section class="band" id="faq"><div class="wrap faqw"><div><h2>{t["w_faq_h"]}</h2><p>{t["w_cta_p"]}</p><a class="btn" href="planifier.html">{t["w_cta_b"]}</a></div><div class="faq">{faq}</div></div></section>')
 
@@ -466,7 +469,7 @@ def build_tools(lang, P, page, head_bg, disc, url=None):
 <div class="pg"><div class="ff">{f('b-flight', t['b_flight'], '', 50)}<a class="lnk" id="b-see" href="#" target="_blank" rel="sponsored nofollow noopener">{t['b_see']}</a></div>
 {f('b-hotel', t['b_hotel'], 800, 50)}{f('b-food', t['b_food'], 300, 10)}{f('b-move', t['b_move'], 80, 10)}{f('b-acts', t['b_acts'], 800, 50)}{f('b-paper', t['b_paper'], 600, 50)}
 <label for="b-safe">{t['b_safe']}<select id="b-safe"><option value="0">0 %</option><option value="5">5 %</option><option value="10" selected>10 %</option><option value="15">15 %</option></select></label>{f('b-max', t['b_max'], '', 500)}</div></fieldset></form>
-<aside class="bres"><p class="lab">{t['b_total']}</p><output id="b-total" for="bud" aria-live="polite"></output><p class="nofl" id="b-nofl" hidden>{t['b_noflight']}</p>
+<aside class="bres"><p class="lab">{t['b_total']}</p><output id="b-total" for="bud" aria-live="polite"></output><p class="bconv" id="b-conv" hidden data-note="{t['cur_rate']}" data-pp="{t['cur_pp']}"></p><p class="nofl" id="b-nofl" hidden>{t['b_noflight']}</p>
 <dl><div><dt>{t['b_pp']}</dt><dd id="b-pp"></dd></div><div><dt>{t['b_day']}</dt><dd id="b-day"></dd></div><div id="b-savew" hidden><dt>{t['b_save']}</dt><dd id="b-save"></dd></div></dl>
 <ul class="bars" id="b-bars"></ul><p id="b-msg" hidden></p><p id="b-allow" hidden>{t['b_allow']} <a href="visa.html">{t['nav_visa']}</a></p>
 <div class="acts"><a class="btn" id="b-send" href="planifier.html">{t['b_send']}</a><button type="button" class="btn alt" id="b-print">{t['b_print']}</button></div><p class="small">{t['b_local']}</p></aside>

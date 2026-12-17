@@ -153,3 +153,7 @@ main{padding:24px max(3vw,14px) 60px;max-width:1280px;margin:0 auto}
 .drop.has span{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:#0d1b33cc;color:#fff;border-radius:999px;padding:6px 14px;font-size:13px;white-space:nowrap}
 .tools{margin-bottom:8px}
 .ed-foot{margin-top:0}
+/* Bouton de déconnexion */
+.logout{margin-left:auto;min-height:38px;padding:0 14px;border:1px solid #d9dfe8;border-radius:10px;background:#fff;color:#013885;font:600 14px Inter,sans-serif;cursor:pointer}
+.logout:hover{background:#f3f6fb}
+.logout[hidden]{display:none}

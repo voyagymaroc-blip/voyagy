@@ -526,5 +526,65 @@
   "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_clouds_from_airplane_window_(229).jpg",
   "license": "CC0",
   "author": "Gkm563"
+ },
+ "tunis": {
+  "file": "File:Sidi Bou Said Roundabout Fountain 2010.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sidi_Bou_Said_Roundabout_Fountain_2010.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Cayambe"
+ },
+ "line-msc": {
+  "file": "File:MSC World Europa in Valletta 20251015.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:MSC_World_Europa_in_Valletta_20251015.jpg",
+  "license": "CC BY 4.0",
+  "author": "VynedJ"
+ },
+ "line-costa": {
+  "file": "File:Costa Smeralda in Savona (September 2020).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Costa_Smeralda_in_Savona_(September_2020).jpg",
+  "license": "CC BY 3.0",
+  "author": "Eustace Bagge"
+ },
+ "line-royal": {
+  "file": "File:Icon of the Seas (cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Icon_of_the_Seas_(cropped).jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Chakie2"
+ },
+ "line-norwegian": {
+  "file": "File:Norwegian Prima in Amsterdam (cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Norwegian_Prima_in_Amsterdam_(cropped).jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Chrissy85"
+ },
+ "line-celebrity": {
+  "file": "File:Celebrity Edge docked in Juneau, AK.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Celebrity_Edge_docked_in_Juneau,_AK.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Matthew Groh"
+ },
+ "line-princess": {
+  "file": "File:Sun Princess at Piraeus Harbour.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sun_Princess_at_Piraeus_Harbour.jpg",
+  "license": "CC0",
+  "author": "Adamdl06204917"
+ },
+ "line-aida": {
+  "file": "File:AIDAcosma, October 2026.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:AIDAcosma,_October_2026.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Martin Falbisoner"
+ },
+ "line-ponant": {
+  "file": "File:Le Commandant Charcot during Operation Tugaalik in June 23, 2024 (3).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Le_Commandant_Charcot_during_Operation_Tugaalik_in_June_23,_2024_(3).jpg",
+  "license": "Public domain",
+  "author": "U.S. Coast Guard photograph by Cmdr. Krystyn Pecora"
+ },
+ "line-explora": {
+  "file": "File:Explora I.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Explora_I.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "JanDragon"
  }
 }

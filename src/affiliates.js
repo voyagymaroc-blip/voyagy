@@ -86,8 +86,27 @@ window.VOYAGY = {
     if (/^https:\/\/([\w-]+\.)?tp\.(st|media)\//.test(link)) { const x = new URL(link); x.searchParams.set("sub_id", id); return x.href; }
     return link;
   };
+  // Devise choisie par le visiteur (menu « langue et devise ») : envoyée aux partenaires qui l'acceptent dans l'adresse
+  V.CURS = ["MAD", "EUR", "USD", "GBP", "CAD", "CHF", "AED", "SAR", "QAR", "TRY"];
+  const REGION = { MA: "MAD", US: "USD", GB: "GBP", CA: "CAD", CH: "CHF", AE: "AED", SA: "SAR", QA: "QAR", TR: "TRY" };
+  const EURO = "AT BE CY DE EE ES FI FR GR HR IE IT LT LU LV MT NL PT SI SK".split(" ");
+  V.currency = () => {
+    let c = ""; try { c = localStorage.getItem("voyagy-cur") || ""; } catch (e) {}
+    if (V.CURS.includes(c)) return c;
+    for (const l of navigator.languages || [navigator.language || ""]) {
+      const r = (String(l).split("-")[1] || "").toUpperCase();
+      if (REGION[r]) return REGION[r];
+      if (EURO.includes(r)) return "EUR";
+    }
+    return "MAD";
+  };
+  const CUR_PARAM = { booking: ["selected_currency", c => c], aviasales: ["currency", c => c.toLowerCase()], getyourguide: ["currency", c => c] };
+  V.withCurrency = (k, url) => {
+    const p = CUR_PARAM[k]; if (!p) return url;
+    try { const x = new URL(url); x.searchParams.set(p[0], p[1](V.currency())); return x.href; } catch (e) { return url; }
+  };
   // Adresse du partenaire transformée en lien affilié quand c'est possible
-  V.wrap = (k, url, place) => V.state(k) === "ok" && !asIs(k) ? V.track(raw(k).replace(U, (m, a) => a + encodeURIComponent(url)), place || k) : url;
+  V.wrap = (k, url, place) => { url = V.withCurrency(k, url); return V.state(k) === "ok" && !asIs(k) ? V.track(raw(k).replace(U, (m, a) => a + encodeURIComponent(url)), place || k) : url; };
   // Lien d'un bouton nommé (data-aff)
   V.link = key => {
     const own = String((V.links || {})[key] || "").trim();
@@ -106,9 +125,10 @@ window.VOYAGY = {
     sc.src = "https://tpwgts.com/wl_web/main.js?wl_id=" + wl; document.head.appendChild(sc);
   }
   for (const el of document.querySelectorAll("[data-needs]")) el.hidden = V.state(el.dataset.needs) !== "ok";
-  for (const a of document.querySelectorAll("a[data-aff]")) {
+  V.applyLinks = () => { for (const a of document.querySelectorAll("a[data-aff]")) {
     a.href = V.link(a.dataset.aff); a.target = "_blank"; a.rel = "sponsored nofollow noopener";
-  }
+  } };
+  V.applyLinks();
   const e = V.contactEmail, w = V.whatsappChannel;
   for (const el of document.querySelectorAll("[data-contact=email]")) {
     if (e) { el.textContent = e; el.href = "mailto:" + e; } else el.closest("li")?.remove();

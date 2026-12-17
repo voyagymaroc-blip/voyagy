@@ -1,9 +1,9 @@
 S = {
 "name": "English", "short": "EN", "dir": "ltr", "locale": "en_GB",
 "ui": {
- "search_meta": "Voyagy: travel ideas and guides for Moroccan travellers and visitors to Morocco. Flights, hotels, cruises, activities and eSIMs from booking partners.",
+ "search_meta": "Voyagy: travel ideas and guides for travellers worldwide, whether they leave from Morocco or anywhere else. Flights, hotels, cruises, activities and eSIMs from booking partners.",
  "trust": ["Travel ideas all year round", "Book with well-known partners"],
- "how": "How it works",
+ "how": "About us",
  "nav": {"flights": "Flights", "hotels": "Hotels", "cruises": "Cruises", "activities": "Activities", "esim": "eSIM", "destinations": "Destinations"},
  "nav_aria": "Services", "lang_aria": "Language: English", "cta": "Plan my trip", "menu": "Menu",
  "tagline": "Everything a traveller needs, before, during and after the trip.",
@@ -26,15 +26,15 @@ S = {
             ("Canaries and Madeira", "Tenerife, Lanzarote, Funchal", "7 nights on average")],
 "faq": [("How do I book with Voyagy?", "Choose your destination, then click the flight, hotel or activity you like. You book and pay directly with our partners (Booking.com, GetYourGuide, Expedia, Airalo…), who send you the confirmation."),
         ("Is the price higher if I go through Voyagy?", "No. The price is the one shown by the partner. Voyagy may receive a commission from them, at no cost to you."),
-        ("Can I pay with a Moroccan bank card?", "It depends on the partner and your card. Moroccan cards enabled for international payments are often accepted; check your online spending limit with your bank."),
+        ("Can I pay with my bank card?", "Usually yes: Visa and Mastercard are accepted by our partners worldwide. With a Moroccan card, turn on international payments and check your online spending limit with your bank."),
         ("How does the flight search work?", "The search shows current flights and prices through Aviasales. You buy your ticket directly on the website of the airline or agency you choose, which sends you the e-ticket."),
         ("Who do I contact to cancel or change a booking?", "The partner you booked with: their contact details are in your confirmation email."),
-        ("Do I need a visa for a Mediterranean cruise?", "To board in a European Union port, Moroccan citizens generally need a Schengen visa. See our cruise guide and official sources.")],
+        ("Do I need a visa for a Mediterranean cruise?", "To board in a European Union port, many nationalities, including Moroccan citizens, need a Schengen visa. See our cruise guide and official sources.")],
 "home": {
  "title": "Voyagy – flights, hotels, cruises and activities",
- "desc": "Voyagy helps Moroccan travellers and visitors to Morocco plan their trip: flights, hotels, cruises, activities and eSIMs, with practical guides.",
+ "desc": "Voyagy helps travellers worldwide plan their trip: flights, hotels, cruises, activities and eSIMs, with practical guides.",
  "h1": "Travel smart, from your flight to your hotel.",
- "lead": "Flights, hotels, cruises, activities and eSIMs: book with well-known partners, with guides written for travellers to and from Morocco.",
+ "lead": "Flights, hotels, cruises, activities and eSIMs: book with well-known partners, with guides written for travellers worldwide.",
  "tabs_aria": "Search type", "tabs": ["Flights", "Hotels", "Activities", "Cruises", "eSIM"],
  "trip_aria": "Trip type", "rt": "Return", "ow": "One way",
  "from": "From", "to": "To", "to_ph": "City or code, e.g. Istanbul", "out": "Depart", "ret": "Return", "pax": "Passengers", "search": "Search",
@@ -47,8 +47,8 @@ S = {
  "advice": "Tip", "advice_txt": "Frequent departures from Barcelona, Marseille and Genoa.", "read_guide": "Read the guide", "cruise_btn": "See cruises",
  "country": "Destination country", "country_ph": "E.g. Turkey, France, Spain", "esim_btn": "See eSIM plans",
  "popular": "Popular:",
- "perks": ["Partner prices, no added fees", "Payment and confirmation with the partner", "Guides for travellers to and from Morocco"],
- "routes_h": "Popular flights from Morocco", "routes_sub": "Current times and prices with Aviasales",
+ "perks": ["Partner prices, no added fees", "Payment and confirmation with the partner", "Guides for travellers worldwide"],
+ "routes_h": "Popular flights right now", "routes_sub": "Current times and prices with Aviasales",
  "routes": ["Casablanca → Istanbul", "Casablanca → Paris", "Marrakech → London", "Tangier → Madrid", "Casablanca → Jeddah", "Casablanca → Dubai"],
  "compare": "See flights",
  "promo_h": "Find your flight in one click", "promo_p": "Full-service and low-cost airlines: find the best price, then buy directly from the airline or agency.", "promo_btn": "Search flights",
@@ -84,12 +84,12 @@ S["guides"] = {
  "title": "Your first cruise from Morocco: practical guide | Voyagy",
  "desc": "Departure ports, Schengen visa, budget and tips for a successful first Mediterranean cruise from Morocco.",
  "kicker": "Cruise guide", "sub": "Ports, visas, budget and bookings, step by step.",
- "body": lambda box: f"""<p>A Mediterranean cruise lets you see several countries in a week while unpacking only once. For a Moroccan traveller, the key is to prepare three things well: the departure port, the visa and the full budget.</p>
+ "body": lambda box: f"""<p>A Mediterranean cruise lets you see several countries in a week while unpacking only once. To make the most of it, the key is to prepare three things well: the departure port, the visa and the full budget.</p>
 <h2>1. Choose your departure port</h2>
 <p>Most Western Mediterranean cruises leave from major European ports: Barcelona, Marseille, Genoa or Civitavecchia (near Rome). Some cruise lines also call at Casablanca or Tangier on seasonal itineraries: check this year's itineraries before booking your flights.</p>
 {box("Find my cruise", "Discover itineraries, dates and cabins in the Mediterranean.", "expedia_croisieres", "See cruises")}
 <h2>2. The visa: check it first</h2>
-<p>Boarding in a European Union port generally requires a Schengen visa for Moroccan citizens. If the itinerary stops outside the Schengen area, also check those countries' rules and how many entries your visa allows. Apply early: processing times vary with the season.</p>
+<p>Boarding in a European Union port requires a Schengen visa for many nationalities, including Moroccan citizens. If the itinerary stops outside the Schengen area, also check those countries' rules and how many entries your visa allows. Apply early: processing times vary with the season.</p>
 <h2>3. The full budget, not just the cabin</h2>
 <div class="tblw"><table><thead><tr><th>Item</th><th>What to plan</th></tr></thead><tbody>
 <tr><td>The cruise</td><td>Cabin, port taxes, meals on board included</td></tr>
@@ -119,23 +119,23 @@ S["guides"] = {
  "title": "Travel eSIM: stay connected without roaming | Voyagy",
  "desc": "How a travel eSIM works, how to check your phone is compatible and how to install it before you leave.",
  "kicker": "Practical tips", "sub": "Set up in minutes, before you leave.",
- "body": lambda box: f"""<p>An eSIM is a digital SIM card: you buy a data plan online, scan a QR code, and your phone connects to the local network as soon as you land. Your Moroccan SIM card stays in place for calls and texts.</p>
+ "body": lambda box: f"""<p>An eSIM is a digital SIM card: you buy a data plan online, scan a QR code, and your phone connects to the local network as soon as you land. Your usual SIM card stays in place for calls and texts.</p>
 <h2>1. Check that your phone is compatible</h2>
 <p>Most recent smartphones support eSIM. Check your settings ("Add cellular plan" or "SIM manager"). The phone must also be unlocked.</p>
 <h2>2. Choose the right plan</h2>
 <p>Single country or regional plan (Europe, for example, for a cruise with several stops). Estimate your usage: maps, messaging and social media use little data; video uses a lot.</p>
 {box("Buy a travel eSIM", "Plans by country or region, activated in minutes.", "airalo", "See eSIM plans")}
 <h2>3. Install it before you leave</h2>
-<p>Install the eSIM at home over Wi-Fi, then turn on data for that line when you land. Remember to turn off data roaming on your Moroccan SIM to avoid surprises.</p>
+<p>Install the eSIM at home over Wi-Fi, then turn on data for that line when you land. Remember to turn off data roaming on your usual SIM to avoid surprises.</p>
 <h2>4. What about activities?</h2>
 <p>To book tours and tickets in Asia or Europe, Klook offers a wide choice. <a data-aff="klook" href="#">See Klook</a>.</p>"""},
 }
 
 S["legal"] = {
 "a-propos.html": ("About", "About Voyagy", """<p>Voyagy started from a simple idea: bring together in one place everything a traveller needs, before, during and after the trip.</p>
-<p>We are starting with practical guides for Moroccan travellers heading abroad, and for visitors discovering Morocco. Our experience comes from the cruise industry and travel content.</p>
+<p>Our practical guides are written for travellers worldwide, whether they leave from Morocco or anywhere else. Our experience comes from the cruise industry and travel content.</p>
 <p>Our long-term goal: an app that plans and organises your trip from A to Z.</p>"""),
-"affiliation.html": ("Affiliate links", "How Voyagy is funded", """<p>Some links on this site are affiliate links. If you book a flight, hotel, car, transfer, activity, cruise, insurance, VPN or eSIM after clicking one of them, Voyagy may receive a commission from the partner. The price stays the same for you.</p>
+"affiliation.html": ("Our partners", "Our travel partners", """<p>Some links on this site are affiliate links. If you book a flight, hotel, car, transfer, activity, cruise, insurance, VPN or eSIM after clicking one of them, Voyagy may receive a commission from the partner. The price stays the same for you.</p>
 <p>Voyagy is not a travel agency. We do not sell, collect payment for or confirm any booking: the contract, payment and customer service are handled directly by the partner you book with.</p>
 <p>Our recommendations stay independent: we only recommend what we would suggest to a friend.</p>"""),
 "confidentialite.html": ("Privacy", "Privacy policy", """<p>Voyagy does not ask you to create an account and does not collect payment data.</p>
@@ -151,7 +151,7 @@ S["ui"]["nav"]["blog"] = "Blog"
 S["ui"]["bnav"][4] = "Blog"
 S["ui"]["consent"] = ("We use Google Analytics to understand which pages are useful. Do you accept audience measurement?", "Accept", "Decline")
 S["blog"] = {
- "title": "Travel blog: guides and tips | Voyagy", "desc": "All Voyagy blog articles: cruises, destinations, flights, hotels and practical tips for travellers to and from Morocco.",
+ "title": "Travel blog: guides and tips | Voyagy", "desc": "All Voyagy blog articles: cruises, destinations, flights, hotels and practical tips for travellers worldwide.",
  "h1": "The Voyagy blog", "sub": "Guides, trip ideas and practical tips.", "filter": "Filter by topic", "all": "All",
  "cats": {"cruise": "Cruises", "destination": "Destinations", "flights": "Flights", "hotels": "Hotels", "tips": "Practical tips"},
  "guide": "Complete guide", "min": "min read", "empty": "No articles on this topic yet.", "back": "All articles", "cta": "See the offer",
@@ -178,7 +178,7 @@ S["home"].update(title='Voyagy – your personal travel guide', desc='Voyagy is 
 S["faq"][0] = ('How does Voyagy help me choose?', 'Voyagy is your guide: our articles and tools help you compare the options (season, visa, budget, neighbourhood). Once you have chosen, you book and pay directly with the partner (Booking.com, GetYourGuide, Expedia, Airalo…), who sends you the confirmation.')
 S["dest"]["sub"] = 'Where to go, where to stay, what to book: your guide to choosing well.'
 S["blog"].update(sub='Tips from your guide to help you choose simply.', cta='Compare the options')
-S["legal"]["a-propos.html"] = S["legal"]["a-propos.html"][:2] + ('<p>Voyagy is your personal travel guide. Our idea is simple: give you the right benchmarks so you can find the best choices yourself, easily and stress-free.</p>\n<p>Our guides answer the real questions of Moroccan travellers and visitors to Morocco: when to go, which visa, what budget, where to stay, what to book. Our tools help you compare in a few clicks.</p>\n<p>Every choice stays yours: you compare, you choose, then you book directly with the partner that suits you. Our experience comes from the world of cruises and travel content.</p>\n<p>Our ambition: that every trip starts with a simple, confident decision.</p>',)
+S["legal"]["a-propos.html"] = S["legal"]["a-propos.html"][:2] + ('<p>Voyagy is your personal travel guide. Our idea is simple: give you the right benchmarks so you can find the best choices yourself, easily and stress-free.</p>\n<p>Our guides answer the real questions of travellers worldwide: when to go, which visa, what budget, where to stay, what to book. Our tools help you compare in a few clicks.</p>\n<p>Every choice stays yours: you compare, you choose, then you book directly with the partner that suits you. Our experience comes from the world of cruises and travel content.</p>\n<p>Our ambition: that every trip starts with a simple, confident decision.</p>',)
 S["legal"]["affiliation.html"] = S["legal"]["affiliation.html"][:2] + ('<p>Some links on this site are affiliate links. If you book a flight, hotel, car, transfer, activity, cruise, insurance, VPN or eSIM after clicking one of them, Voyagy may receive a commission from the partner. The price stays the same for you.</p>\n<p>Voyagy guides you and helps you compare. Booking, payment and customer service are handled directly by the partner you choose.</p>\n<p>Our recommendations stay independent: we only recommend what we would suggest to a friend.</p>',)
 import re as _re
 _c = S["legal"]["contact.html"]

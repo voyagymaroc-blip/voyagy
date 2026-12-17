@@ -42,6 +42,8 @@ from travel_data import DEST, MONTHS
 from transport import CARS, TRANSFERS, names
 from seamap import LAND, cover
 from vh_pages import build_vh, build_credits
+from lines_pages import build_lines, LINE_PAGES, X as LINES_X
+from itin_pages import build_itins, ITIN_PAGES
 from tools_pages import build_tools, home_where, home_budget, home_cruises, home_why, home_prep, flight_map, TOOL_PAGES
 os.makedirs(OUT + "/assets/img", exist_ok=True)
 for f in ["style.css", "tools.css", "affiliates.js", "site.js", "tools.js", "handoff.js", "assistant.js"]:
@@ -59,7 +61,9 @@ shutil.rmtree(OUT + "/admin/cms", ignore_errors=True)
 open(OUT + "/_headers", "w", newline="\n").write(
     "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n"
     "  Permissions-Policy: camera=(), microphone=(), geolocation=()\n"
-    "/admin/*\n  X-Robots-Tag: noindex, nofollow\n  X-Frame-Options: DENY\n  Cache-Control: no-store\n")
+    "/admin/*\n  X-Robots-Tag: noindex, nofollow\n  X-Frame-Options: DENY\n  Cache-Control: no-store\n"
+    # le tableau de bord ne charge que ses propres scripts, et ne parle qu'au script Google
+    "  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://open.er-api.com https://script.google.com https://script.googleusercontent.com; frame-src https://lookerstudio.google.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'\n")
 # Cloudflare Pages : seule l'adresse /api/* passe par une fonction (l'assistant) ; tout le reste est servi directement, sans quota
 open(OUT + "/_routes.json", "w", newline="\n").write('{"version": 1, "include": ["/api/*"], "exclude": []}\n')
 
@@ -69,6 +73,8 @@ DOMAIN = (os.environ.get("VOYAGY_DOMAIN") or "https://voyagy.ma").rstrip("/")   
 TP_SCRIPT = re.sub(r"<!--.*?-->", "", open(SRC + "/travelpayouts.html", encoding="utf-8").read(), flags=re.S).strip()
 LANGS = os.environ.get("VOYAGY_LANGS", "fr,ar,en,es").split(",")  # le français reste à la racine
 LC = {c: importlib.import_module("content_" + c).S for c in LANGS}
+from legal_pages import legal_page, FILE as LEGAL_FILE
+for _c in LANGS: LC[_c]["legal"][LEGAL_FILE] = legal_page(_c, DOMAIN)   # mentions légales et conditions d'utilisation
 # Réseaux sociaux Voyagy (pied de page de toutes les pages, À propos, Contact, données Google)
 SOCIAL = [
  ("Instagram", "https://www.instagram.com/voyagymaroc/", '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>'),
@@ -92,7 +98,7 @@ def ai_catalog():
              ("vols.html", "Recherche de vols"), ("visa.html", "Visas pour un passeport marocain, pays par pays"), ("budget.html", "Calculateur de budget"),
              ("croisieres.html", "Croisières accessibles depuis le Maroc"), ("croisiere-depuis-le-maroc.html", "Guide : partir en croisière depuis le Maroc"),
              ("transport.html", "Location de voiture et transferts aéroport"), ("avant-de-partir.html", "Avant de partir : assurance, eSIM, VPN"),
-             ("esim-voyage.html", "Guide eSIM de voyage"), ("que-faire-a-marrakech.html", "Que faire à Marrakech"), ("affiliation.html", "Comment fonctionne Voyagy")]
+             ("esim-voyage.html", "Guide eSIM de voyage"), ("que-faire-a-marrakech.html", "Que faire à Marrakech"), ("affiliation.html", "Liens partenaires")]
     pages += [(f"voyage-{d['slug']}.html", "Fiche destination : " + d["name"]["fr"]) for d in DEST]
     return {
      "departures": [{"city": c, "iata": i} for c, i in F["home"]["from_list"]],
@@ -127,8 +133,39 @@ NAV = [("vols.html", "flights", "plane"), ("hotels.html", "hotels", "bed"),
        ("blog.html", "blog", "pen")]   # Visa et Budget : pied de page et fiches destination
 GUIDES = ["croisiere-depuis-le-maroc.html", "que-faire-a-marrakech.html", "esim-voyage.html"]
 PIMG = ["caraibes", "souk", "h-city"]
+CUR_OPTS = "".join(f'<option value="{c}">{c}</option>' for c in ["MAD", "EUR", "USD", "GBP", "CAD", "CHF", "AED", "SAR", "QAR", "TRY"])   # même liste que V.CURS (affiliates.js)
 CR_LINK = {"fr": "Crédits photos", "ar": "حقوق الصور", "en": "Photo credits", "es": "Créditos fotográficos"}
-PAGES = ["index.html", "vols.html", "hotels.html", "destinations.html", "blog.html", "planifier.html"] + GUIDES + ["a-propos.html", "affiliation.html", "confidentialite.html", "contact.html", "credits-photos.html"] + TOOL_PAGES
+
+_SKIP = re.compile(r"(<script\b.*?</script>|<style\b.*?</style>|<title>.*?</title>|<option\b.*?</option>|<textarea\b.*?</textarea>|<[^>]+>)", re.S | re.I)
+def nbsp_fr(doc):
+    """Typographie française : espace insécable avant ? ! : ; » et après « (jamais de signe seul en début de ligne)."""
+    out = []
+    for i, part in enumerate(_SKIP.split(doc)):
+        if i % 2 == 0:
+            part = re.sub(r" ([?!:;»])", "\u00a0\\1", part)
+            part = part.replace("« ", "«\u00a0")
+        out.append(part)
+    return "".join(out)
+
+# Montants : chaque somme en euros ou en dirhams est repérée pour afficher son équivalent dans la devise du visiteur (site.js)
+_NUM = r"\d{1,3}(?:[ \u00a0\u202f.,]\d{3})+|\d+"
+_CUR = {"€": "EUR", "euros": "EUR", "euro": "EUR", "يورو": "EUR", "EUR": "EUR", "DH": "MAD", "MAD": "MAD", "درهم": "MAD", "dirhams": "MAD", "dírhams": "MAD"}
+_AMT = re.compile(r"(?:(€|MAD) ?(" + _NUM + r")(?![\d]))|(?:(?<![\d.,])(" + _NUM + r")[ \u00a0\u202f]?(€|euros?|يورو|EUR|DH|MAD|درهم|dírhams|dirhams)(?![\w]))")
+def _amt(m):
+    sym, num = (m.group(1), m.group(2)) if m.group(1) else (m.group(4), m.group(3))
+    v = re.sub(r"[ \u00a0\u202f.,]", "", num)
+    return f'<span class="amt" data-v="{v}" data-c="{_CUR[sym]}">{m.group(0)}</span>'
+def tag_amounts(doc):
+    out = []
+    for i, part in enumerate(_SKIP.split(doc)):
+        out.append(_AMT.sub(_amt, part) if i % 2 == 0 else part)
+    return "".join(out)
+
+CURASK = {"fr": ("Choisissez votre devise : les montants du site s'afficheront aussi dans cette devise.", "Valider"),
+          "ar": ("اختر عملتك: ستظهر مبالغ الموقع أيضاً بهذه العملة.", "تأكيد"),
+          "en": ("Choose your currency: amounts on the site will also be shown in it.", "Confirm"),
+          "es": ("Elija su moneda: los importes del sitio también se mostrarán en ella.", "Confirmar")}
+PAGES = ["index.html", "vols.html", "hotels.html", "destinations.html", "blog.html", "planifier.html"] + GUIDES + ["a-propos.html", "affiliation.html", "confidentialite.html", "contact.html", "mentions-legales.html", "credits-photos.html"] + TOOL_PAGES + LINE_PAGES + ITIN_PAGES
 GUIDE_CAT = ["cruise", "destination", "tips"]
 BLOG = os.path.join(ROOT, "content", "blog")
 # Publication programmée : un article daté dans le futur n'apparaît nulle part avant sa date.
@@ -248,11 +285,11 @@ def build(lang):
 <meta name="theme-color" content="#013885">
 {TP_SCRIPT}
 </head>
-<body data-consent="{U['consent'][0]}" data-consent-yes="{U['consent'][1]}" data-consent-no="{U['consent'][2]}">
-<div class="tb"><div class="wrap"><span class="trust">{"".join(f"<span>{t}</span>" for t in U["trust"])}</span><span class="tbr"><a href="affiliation.html">{U["how"]}</a><a data-contact="whatsapp" data-hide-self href="#">WhatsApp</a></span></div></div>
+<body data-curask="{CURASK[lang][0]}" data-curask-ok="{CURASK[lang][1]}" data-consent="{U['consent'][0]}" data-consent-yes="{U['consent'][1]}" data-consent-no="{U['consent'][2]}">
+<div class="tb"><div class="wrap"><span class="trust">{"".join(f"<span>{t}</span>" for t in U["trust"])}</span><span class="tbr"><a href="a-propos.html">{U["how"]}</a><a data-contact="whatsapp" data-hide-self href="#">WhatsApp</a></span></div></div>
 <header class="top"><div class="wrap"><a class="logo" href="index.html"><img src="{P}assets/logo-compact.png" alt="Voyagy" width="715" height="183"></a>
 <nav id="menu" aria-label="{U['nav_aria']}">{nav}</nav>
-<div class="hact"><div class="lang"><button type="button" id="langbtn" aria-expanded="false" aria-controls="langmenu" aria-label="{U['lang_aria']}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/></svg>{S['short']}</button><div class="langmenu" id="langmenu" hidden>{langs}</div></div>
+<div class="hact"><div class="lang"><button type="button" id="langbtn" aria-expanded="false" aria-controls="langmenu" aria-label="{U['lang_aria']}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/></svg>{S['short']}<span class="curlab" data-cur-label></span></button><div class="langmenu" id="langmenu" hidden>{langs}<label class="cursel">{TT['cur_lbl']}<select id="cursel">{CUR_OPTS}</select></label></div></div>
 <a class="btn hcta" href="planifier.html">{U['cta']}</a>
 <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="{U['menu']}"><span></span><span></span><span></span></button></div></div></header>
 <main>
@@ -262,8 +299,8 @@ def build(lang):
 <div class="wrap fwrap">
 <div><a class="logo" href="index.html"><img src="{P}assets/logo-white.png" alt="Voyagy" width="720" height="355" loading="lazy"></a><p>{U['tagline']}</p>{social()}</div>
 <div><strong>{U['f_guides']}</strong>{"".join(f'<a href="{g}">{S["posts"][i][2]}</a>' for i, g in enumerate(GUIDES))}<a href="blog.html">{U["nav"]["blog"]}</a><a href="planifier.html">{U["cta"]}</a></div>
-<div><strong>{TT["nav_where"]}</strong><a href="destinations.html">{U["nav"]["destinations"]}</a><a href="visa.html">{TT["v_h1"]}</a><a href="budget.html">{TT["bud_btn"]}</a><a href="croisieres.html">{U["nav"]["cruises"]}</a><a href="transport.html">{TT["k_nav"]}</a><a href="avant-de-partir.html">{TT["p_nav"]}</a></div>
-<div><strong>Voyagy</strong><a href="a-propos.html">{S['legal']['a-propos.html'][0]}</a><a href="affiliation.html">{S['legal']['affiliation.html'][0]}</a><a href="confidentialite.html">{S['legal']['confidentialite.html'][0]}</a><a href="contact.html">{S['legal']['contact.html'][0]}</a><a href="credits-photos.html">{CR_LINK[lang]}</a></div>
+<div><strong>{TT["nav_where"]}</strong><a href="destinations.html">{U["nav"]["destinations"]}</a><a href="visa.html">{TT["v_h1"]}</a><a href="budget.html">{TT["bud_btn"]}</a><a href="croisieres.html">{U["nav"]["cruises"]}</a><a href="compagnies-croisiere.html">{LINES_X["compare"][["fr","ar","en","es"].index(lang)]}</a><a href="transport.html">{TT["k_nav"]}</a><a href="avant-de-partir.html">{TT["p_nav"]}</a></div>
+<div><strong>Voyagy</strong><a href="a-propos.html">{S['legal']['a-propos.html'][0]}</a><a href="affiliation.html">{S['legal']['affiliation.html'][0]}</a><a href="confidentialite.html">{S['legal']['confidentialite.html'][0]}</a><a href="contact.html">{S['legal']['contact.html'][0]}</a><a href="mentions-legales.html">{S['legal']['mentions-legales.html'][0]}</a><a href="credits-photos.html">{CR_LINK[lang]}</a></div>
 <div class="fnl"><strong>{TT['nl_title']}</strong><p>{TT['nl_sub']}</p>
 <form class="nl-f" id="nl" novalidate data-ok="{html.escape(TT['nl_ok'])}" data-err="{html.escape(TT['nl_err'])}" data-okmail="{html.escape(TT['nl_ok_mail'])}">
 <div class="fnl-row"><input type="email" name="email" required autocomplete="email" placeholder="{TT['nl_ph']}" aria-label="{TT['nl_ph']}"><button class="btn" type="submit">{TT['nl_btn']}</button></div>
@@ -281,6 +318,9 @@ def build(lang):
 {ORG_LD if fname == "index.html" else ""}
 </body>
 </html>"""
+        if lang in ("fr", "ar"):
+            doc = nbsp_fr(doc)
+        doc = tag_amounts(doc)
         open(os.path.join(dest, fname), "w", encoding="utf-8").write(doc)
 
     def box(title, text, key, label):
@@ -289,10 +329,11 @@ def build(lang):
 
     cards = "".join(f'<a class="post" href="{g}"><img class="art" src="{P}assets/img/{PIMG[i]}.jpg" alt="" loading="lazy"><div class="t"><h3>{S["posts"][i][0]}</h3><p>{S["posts"][i][1]}</p></div></a>' for i, g in enumerate(GUIDES))
     city_tiles = "".join(f'<a class="city" data-city="{q}" href="#"><img src="{P}assets/img/{img}.jpg" alt="{S["cities"][i]}" loading="lazy"><span>{S["cities"][i]}<small>{U["see_hotels"]}</small></span></a>' for i, (q, img) in enumerate(CITY))
-    faq = "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in S["faq"])
+    FAQS = S["faq"][:3] + [TT["faq_cur"], TT["faq_pay"]] + S["faq"][3:]   # devises et paiement
+    faq = "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQS)
     H = S["home"]
     faq_ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in S["faq"]]}, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQS]}, ensure_ascii=False).replace("</", "<\\/") + "</script>"
     prev_g, next_g = ("&#8594;", "&#8592;") if rtl else ("&#8592;", "&#8594;")
     def cnav(t):
         return f'<div class="cnav"><button type="button" data-for="{t}" data-dir="-1" aria-label="{U["prev"]}">{prev_g}</button><button type="button" data-for="{t}" data-dir="1" aria-label="{U["next"]}">{next_g}</button></div>'
@@ -380,6 +421,9 @@ def build(lang):
 <section class="band ptn"><div class="wrap"><div class="hd"><div><h2>{TT['pt_h']}</h2><span class="small">{TT['pt_sub']}</span></div></div>
 <ul class="ptn-grid">{ptn}</ul></div></section>
 
+<section class="band sand" id="paiement"><div class="wrap"><div class="hd"><div><h2>{TT['pay_h']}</h2><span class="small">{TT['pay_sub']}</span></div></div>
+<ul class="why prep pay">{"".join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in TT['pay'])}</ul></div></section>
+
 {home_prep(lang)}
 
 {home_why(lang, ICO)}
@@ -403,7 +447,7 @@ def build(lang):
 
     # ---------- Pages légales
     lt, lh, lb = S["legal"]["confidentialite.html"]
-    S["legal"]["confidentialite.html"] = (lt, lh, (re.sub(r"<p>(Le formulaire « Planifier|استمارة «خطّط|The \"Plan my trip\"|El formulario «Planificar)[^\n]*?</p>\n", f"<p>{TT['pv_form']}</p>\n<p>{TT['pv_stats']}</p>\n", lb, count=1) if API else lb) + f"<p>{TT['privacy']}</p><p>{TT['nl_priv']}</p>" + (f"<p>{TT['ai_priv']}</p>" if AI_ON else ""))
+    S["legal"]["confidentialite.html"] = (lt, lh, (re.sub(r"<p>(Le formulaire « Planifier|استمارة «خطّط|The \"Plan my trip\"|El formulario «Planificar)[^\n]*?</p>\n", f"<p>{TT['pv_form']}</p>\n<p>{TT['pv_stats']}</p>\n", lb, count=1) if API else lb) + f"<p>{TT['privacy']}</p><p>{TT['pv_rates']}</p><p>{TT['nl_priv']}</p>" + (f"<p>{TT['ai_priv']}</p>" if AI_ON else ""))
     for f, (t, h1, body) in S["legal"].items():
         soc = f'<h2>{TT["soc_h"]}</h2>{social("soc big", True)}' if f in ("a-propos.html", "contact.html") else ""
         page(f, t + " | Voyagy", t, f'<section class="band"><article><h1>{h1}</h1>{body}{soc}</article></section>', f)
@@ -495,6 +539,8 @@ def build(lang):
 </div></section>""", "planifier.html")
 
     build_tools(lang, P, page, head_bg, DISC, url)
+    build_lines(lang, P, page, head_bg, url, TT["crumb_home"])
+    build_itins(lang, P, page, head_bg, url, TT["crumb_home"])
 
 for c in LANGS:
     build(c)

@@ -127,6 +127,18 @@
     const fmt = n => nf.format(Math.round(n)), cur = { ar: " درهم" }[lang] || " DH";
     const money = n => lang === "en" ? "MAD " + fmt(n) : fmt(n) + cur;
     const el = k => $("b-" + k), num = k => Math.max(0, Number(el(k).value) || 0);
+    // Équivalent dans la devise du visiteur (taux indicatif du jour, open.er-api.com) : les montants restent saisis en dirhams
+    let rates = null, last = [0, 0];
+    const cv = $("b-conv"), V = window.VOYAGY;
+    const conv = (total, pp) => {
+      last = [total, pp]; if (!cv) return;
+      const c = V && V.currency ? V.currency() : "MAD", r = rates && rates[c];
+      cv.hidden = c === "MAD" || !r; if (cv.hidden) return;
+      const f = new Intl.NumberFormat(loc, { style: "currency", currency: c, maximumFractionDigits: 0 });
+      cv.textContent = "≈ " + f.format(total * r) + " · " + f.format(pp * r) + " " + cv.dataset.pp + " — " + cv.dataset.note;
+    };
+    if (cv) fetch("https://open.er-api.com/v6/latest/MAD").then(r => r.json()).then(j => { if (j && j.rates) { rates = j.rates; conv(...last); } }).catch(() => {});
+    document.addEventListener("voyagy:currency", () => conv(...last));
     const bars = el("bars"), msg = el("msg");
     bars.innerHTML = M.seg.map(() => "<li><span></span><b></b></li>").join("");
     const iso = x => x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0");
@@ -144,6 +156,7 @@
       const sub = parts.reduce((a, b) => a + b, 0); parts.push(sub * num("safe") / 100);
       const total = sub + parts[6], pp = total / pax, dst = dests.find(x => x.s === el("dest").value);
       el("total").textContent = money(total); el("pp").textContent = money(pp); el("day").textContent = money(pp / days);
+      conv(total, pp);
       const top = Math.max(...parts, 1);
       [...bars.children].forEach((li, i) => { li.style.setProperty("--w", parts[i] / top * 100 + "%"); li.children[0].textContent = M.seg[i]; li.children[1].textContent = money(parts[i]); li.hidden = !parts[i]; });
       const noFlight = !num("flight") && !(dst && dst.ma); el("nofl").hidden = !noFlight;

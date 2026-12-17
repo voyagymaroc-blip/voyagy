@@ -1,9 +1,9 @@
 S = {
 "name": "Français", "short": "FR", "dir": "ltr", "locale": "fr_FR",
 "ui": {
- "search_meta": "Voyagy : idées et guides de voyage pour voyageurs marocains et visiteurs du Maroc. Vols, hôtels, croisières, activités et eSIM chez des partenaires de réservation.",
+ "search_meta": "Voyagy : idées et guides de voyage pour voyageurs du monde entier, au départ du Maroc comme d'ailleurs. Vols, hôtels, croisières, activités et eSIM chez des partenaires de réservation.",
  "trust": ["Des idées de voyage toute l'année", "Réservation chez des partenaires reconnus"],
- "how": "Comment ça marche ?",
+ "how": "Qui sommes-nous",
  "nav": {"flights": "Vols", "hotels": "Hôtels", "cruises": "Croisières", "activities": "Activités", "esim": "eSIM", "destinations": "Destinations"},
  "nav_aria": "Services", "lang_aria": "Langue : français", "cta": "Planifier mon voyage", "menu": "Menu",
  "tagline": "Tout ce dont le voyageur a besoin, avant, pendant et après le voyage.",
@@ -26,15 +26,15 @@ S = {
             ("Canaries et Madère", "Tenerife, Lanzarote, Funchal", "7 nuits en moyenne")],
 "faq": [("Comment réserver avec Voyagy ?", "Choisissez votre destination, puis cliquez sur le vol, l'hôtel ou l'activité qui vous plaît. Vous réservez et payez directement chez nos partenaires (Booking.com, GetYourGuide, Expedia, Airalo…), qui vous envoient la confirmation."),
         ("Le prix est-il plus cher en passant par Voyagy ?", "Non. Le prix est celui affiché par le partenaire. Voyagy peut recevoir une commission de sa part, sans frais pour vous."),
-        ("Puis-je payer avec une carte bancaire marocaine ?", "Cela dépend du partenaire et de votre carte. Les cartes marocaines activées pour les paiements internationaux sont souvent acceptées ; vérifiez le plafond e-commerce auprès de votre banque."),
+        ("Puis-je payer avec ma carte bancaire ?", "Oui, en général : Visa et Mastercard sont acceptées par nos partenaires dans le monde entier. Avec une carte marocaine, activez les paiements internationaux et vérifiez votre plafond e-commerce auprès de votre banque."),
         ("Comment fonctionne la recherche de vols ?", "La recherche affiche les vols et les prix du moment via Aviasales. Vous achetez votre billet directement sur le site de la compagnie ou de l'agence choisie, qui vous envoie le billet électronique."),
         ("Qui contacter pour annuler ou modifier une réservation ?", "Le partenaire chez qui vous avez réservé : ses coordonnées figurent dans votre e-mail de confirmation."),
-        ("Faut-il un visa pour une croisière en Méditerranée ?", "Pour embarquer dans un port de l'Union européenne, les citoyens marocains ont en général besoin d'un visa Schengen. Consultez notre guide croisière et les sources officielles.")],
+        ("Faut-il un visa pour une croisière en Méditerranée ?", "Pour embarquer dans un port de l'Union européenne, de nombreuses nationalités, dont les citoyens marocains, ont besoin d'un visa Schengen. Consultez notre guide croisière et les sources officielles.")],
 "home": {
  "title": "Voyagy – vols, hôtels, croisières et activités",
- "desc": "Voyagy aide les voyageurs marocains et les visiteurs du Maroc à préparer leur voyage : vols, hôtels, croisières, activités et eSIM, avec des guides pratiques.",
+ "desc": "Voyagy aide les voyageurs du monde entier à préparer leur voyage : vols, hôtels, croisières, activités et eSIM, avec des guides pratiques.",
  "h1": "Voyagez malin, du billet d'avion à l'hôtel.",
- "lead": "Billets d'avion, hôtels, croisières, activités et eSIM : réservez chez des partenaires reconnus, avec des guides pensés pour les voyageurs marocains.",
+ "lead": "Billets d'avion, hôtels, croisières, activités et eSIM : réservez chez des partenaires reconnus, avec des guides pensés pour les voyageurs du monde entier.",
  "tabs_aria": "Type de recherche", "tabs": ["Vols", "Hôtels", "Activités", "Croisières", "eSIM"],
  "trip_aria": "Type de trajet", "rt": "Aller-retour", "ow": "Aller simple",
  "from": "De", "to": "À", "to_ph": "Ville ou code, ex. Istanbul", "out": "Aller", "ret": "Retour", "pax": "Passagers", "search": "Rechercher",
@@ -47,8 +47,8 @@ S = {
  "advice": "Conseil", "advice_txt": "Départs fréquents de Barcelone, Marseille et Gênes.", "read_guide": "Lire le guide", "cruise_btn": "Voir les croisières",
  "country": "Pays de destination", "country_ph": "Ex. Turquie, France, Espagne", "esim_btn": "Voir les forfaits eSIM",
  "popular": "Populaires :",
- "perks": ["Prix affichés par le partenaire, sans frais ajoutés", "Paiement et confirmation chez le partenaire", "Guides pour voyageurs marocains"],
- "routes_h": "Vols populaires depuis le Maroc", "routes_sub": "Horaires et prix du moment avec Aviasales",
+ "perks": ["Prix affichés par le partenaire, sans frais ajoutés", "Paiement et confirmation chez le partenaire", "Guides pour voyageurs du monde entier"],
+ "routes_h": "Vols populaires du moment", "routes_sub": "Horaires et prix du moment avec Aviasales",
  "routes": ["Casablanca → Istanbul", "Casablanca → Paris", "Marrakech → Londres", "Tanger → Madrid", "Casablanca → Djeddah", "Casablanca → Dubaï"],
  "compare": "Voir les vols",
  "promo_h": "Trouvez votre vol en un seul clic", "promo_p": "Compagnies classiques et low-cost : trouvez le meilleur prix, puis achetez directement chez la compagnie ou l'agence.", "promo_btn": "Rechercher un vol",
@@ -84,12 +84,12 @@ S["guides"] = {
  "title": "Première croisière depuis le Maroc : guide pratique | Voyagy",
  "desc": "Ports d'embarquement, visa Schengen, budget et conseils pour réussir sa première croisière en Méditerranée depuis le Maroc.",
  "kicker": "Guide croisière", "sub": "Ports, visa, budget et réservations, étape par étape.",
- "body": lambda box: f"""<p>Une croisière en Méditerranée permet de voir plusieurs pays en une semaine, en ne défaisant sa valise qu'une fois. Pour un voyageur marocain, la clé est de bien préparer trois choses : le port de départ, le visa et le budget complet.</p>
+ "body": lambda box: f"""<p>Une croisière en Méditerranée permet de voir plusieurs pays en une semaine, en ne défaisant sa valise qu'une fois. Pour la réussir, la clé est de bien préparer trois choses : le port de départ, le visa et le budget complet.</p>
 <h2>1. Choisir son port d'embarquement</h2>
 <p>La plupart des croisières en Méditerranée occidentale partent de grands ports européens : Barcelone, Marseille, Gênes ou Civitavecchia (près de Rome). Certaines compagnies font aussi escale à Casablanca ou à Tanger sur des itinéraires saisonniers : vérifiez les itinéraires de l'année avant de réserver vos vols.</p>
 {box("Trouver ma croisière", "Découvrez les itinéraires, les dates et les cabines en Méditerranée.", "expedia_croisieres", "Voir les croisières")}
 <h2>2. Le visa : à vérifier en premier</h2>
-<p>Embarquer dans un port de l'Union européenne demande en général un visa Schengen pour les citoyens marocains. Si l'itinéraire fait escale hors de l'espace Schengen, vérifiez aussi les règles de ces pays et le nombre d'entrées autorisées par votre visa. Faites la demande tôt : les délais varient selon la saison.</p>
+<p>Embarquer dans un port de l'Union européenne demande un visa Schengen pour de nombreuses nationalités, dont les citoyens marocains. Si l'itinéraire fait escale hors de l'espace Schengen, vérifiez aussi les règles de ces pays et le nombre d'entrées autorisées par votre visa. Faites la demande tôt : les délais varient selon la saison.</p>
 <h2>3. Le budget complet, pas seulement la cabine</h2>
 <div class="tblw"><table><thead><tr><th>Poste</th><th>À prévoir</th></tr></thead><tbody>
 <tr><td>La croisière</td><td>Cabine, taxes portuaires, repas à bord inclus</td></tr>
@@ -119,23 +119,23 @@ S["guides"] = {
  "title": "eSIM en voyage : rester connecté sans itinérance | Voyagy",
  "desc": "Comment fonctionne une eSIM de voyage, comment vérifier la compatibilité de votre téléphone et l'installer avant le départ.",
  "kicker": "Conseils pratiques", "sub": "Installation en quelques minutes, avant de partir.",
- "body": lambda box: f"""<p>Une eSIM est une carte SIM numérique : vous achetez un forfait de données en ligne, vous scannez un QR code, et votre téléphone se connecte au réseau local dès l'arrivée. Votre carte SIM marocaine reste en place pour les appels et les SMS.</p>
+ "body": lambda box: f"""<p>Une eSIM est une carte SIM numérique : vous achetez un forfait de données en ligne, vous scannez un QR code, et votre téléphone se connecte au réseau local dès l'arrivée. Votre carte SIM habituelle reste en place pour les appels et les SMS.</p>
 <h2>1. Vérifier que votre téléphone est compatible</h2>
 <p>La plupart des smartphones récents acceptent l'eSIM. Vérifiez dans les réglages (« Ajouter un forfait cellulaire » ou « Gestionnaire de SIM »). Le téléphone doit aussi être débloqué.</p>
 <h2>2. Choisir le bon forfait</h2>
 <p>Pays unique ou forfait régional (Europe, par exemple, pour une croisière avec plusieurs escales). Estimez votre consommation : cartes, messageries et réseaux sociaux consomment peu ; la vidéo consomme beaucoup.</p>
 {box("Acheter une eSIM de voyage", "Forfaits par pays ou par région, activés en quelques minutes.", "airalo", "Voir les forfaits eSIM")}
 <h2>3. L'installer avant le départ</h2>
-<p>Installez l'eSIM chez vous avec le Wi-Fi, puis activez les données sur cette ligne à l'atterrissage. Pensez à désactiver l'itinérance des données sur votre SIM marocaine pour éviter les mauvaises surprises.</p>
+<p>Installez l'eSIM chez vous avec le Wi-Fi, puis activez les données sur cette ligne à l'atterrissage. Pensez à désactiver l'itinérance des données sur votre SIM habituelle pour éviter les mauvaises surprises.</p>
 <h2>4. Et pour les activités ?</h2>
 <p>Pour réserver des visites et des billets en Asie ou en Europe, Klook propose un large choix. <a data-aff="klook" href="#">Voir Klook</a>.</p>"""},
 }
 
 S["legal"] = {
 "a-propos.html": ("À propos", "À propos de Voyagy", """<p>Voyagy est né d'une idée simple : réunir en un seul endroit tout ce dont un voyageur a besoin, avant, pendant et après son voyage.</p>
-<p>Nous commençons par des guides pratiques pour les voyageurs marocains qui partent à l'étranger, et pour les visiteurs qui découvrent le Maroc. Notre expérience vient du monde de la croisière et du contenu de voyage.</p>
+<p>Nos guides pratiques s'adressent aux voyageurs du monde entier, qu'ils partent du Maroc ou d'ailleurs. Notre expérience vient du monde de la croisière et du contenu de voyage.</p>
 <p>Notre objectif à terme : une application qui planifie et organise votre voyage de A à Z.</p>"""),
-"affiliation.html": ("Liens affiliés", "Comment Voyagy est financé", """<p>Certains liens de ce site sont des liens affiliés. Si vous réservez un vol, un hôtel, une voiture, un transfert, une activité, une croisière, une assurance, un VPN ou une eSIM après avoir cliqué sur l'un d'eux, Voyagy peut recevoir une commission du partenaire. Le prix reste le même pour vous.</p>
+"affiliation.html": ("Nos partenaires", "Nos partenaires de voyage", """<p>Certains liens de ce site sont des liens affiliés. Si vous réservez un vol, un hôtel, une voiture, un transfert, une activité, une croisière, une assurance, un VPN ou une eSIM après avoir cliqué sur l'un d'eux, Voyagy peut recevoir une commission du partenaire. Le prix reste le même pour vous.</p>
 <p>Voyagy n'est pas une agence de voyage. Nous ne vendons, n'encaissons et ne confirmons aucune réservation : le contrat, le paiement et le service client sont gérés directement par le partenaire chez qui vous réservez.</p>
 <p>Nos recommandations restent indépendantes : nous ne recommandons que ce que nous conseillerions à un proche.</p>"""),
 "confidentialite.html": ("Confidentialité", "Politique de confidentialité", """<p>Voyagy ne vous demande pas de créer de compte et ne collecte pas de données de paiement.</p>
@@ -151,7 +151,7 @@ S["ui"]["nav"]["blog"] = "Blog"
 S["ui"]["bnav"][4] = "Blog"
 S["ui"]["consent"] = ("Nous utilisons Google Analytics pour savoir quelles pages sont utiles. Acceptez-vous la mesure d'audience ?", "Accepter", "Refuser")
 S["blog"] = {
- "title": "Blog voyage : guides et conseils | Voyagy", "desc": "Tous les articles du blog Voyagy : croisières, destinations, vols, hôtels et conseils pratiques pour voyageurs marocains.",
+ "title": "Blog voyage : guides et conseils | Voyagy", "desc": "Tous les articles du blog Voyagy : croisières, destinations, vols, hôtels et conseils pratiques pour voyageurs du monde entier.",
  "h1": "Le blog Voyagy", "sub": "Guides, idées de voyage et conseils pratiques.", "filter": "Filtrer par thème", "all": "Tout",
  "cats": {"cruise": "Croisières", "destination": "Destinations", "flights": "Vols", "hotels": "Hôtels", "tips": "Conseils pratiques"},
  "guide": "Guide complet", "min": "min de lecture", "empty": "Aucun article dans ce thème pour le moment.", "back": "Tous les articles", "cta": "Voir l'offre",
@@ -178,7 +178,7 @@ S["home"].update(title='Voyagy – votre guide de voyage personnel', desc="Voyag
 S["faq"][0] = ("Comment Voyagy m'aide-t-il à choisir ?", 'Voyagy est votre guide : nos articles et nos outils vous aident à comparer les options (saison, visa, budget, quartier). Une fois votre choix fait, vous réservez et payez directement chez le partenaire (Booking.com, GetYourGuide, Expedia, Airalo…), qui vous envoie la confirmation.')
 S["dest"]["sub"] = 'Où partir, où dormir, quoi réserver : votre guide pour bien choisir.'
 S["blog"].update(sub='Les conseils de votre guide pour choisir simplement.', cta='Comparer les options')
-S["legal"]["a-propos.html"] = S["legal"]["a-propos.html"][:2] + ('<p>Voyagy est votre guide de voyage personnel. Notre idée est simple : vous donner les bons repères pour trouver vous-même les meilleurs choix, facilement et sans stress.</p>\n<p>Nos guides répondent aux vraies questions des voyageurs marocains et des visiteurs du Maroc : quand partir, quel visa, quel budget, où dormir, quoi réserver. Nos outils vous aident à comparer en quelques clics.</p>\n<p>Vous gardez toujours la main : vous comparez, vous choisissez, puis vous réservez directement chez le partenaire qui vous convient. Notre expérience vient du monde de la croisière et du contenu de voyage.</p>\n<p>Notre ambition : que chaque voyage commence par une décision simple et sereine.</p>',)
+S["legal"]["a-propos.html"] = S["legal"]["a-propos.html"][:2] + ('<p>Voyagy est votre guide de voyage personnel. Notre idée est simple : vous donner les bons repères pour trouver vous-même les meilleurs choix, facilement et sans stress.</p>\n<p>Nos guides répondent aux vraies questions des voyageurs du monde entier : quand partir, quel visa, quel budget, où dormir, quoi réserver. Nos outils vous aident à comparer en quelques clics.</p>\n<p>Vous gardez toujours la main : vous comparez, vous choisissez, puis vous réservez directement chez le partenaire qui vous convient. Notre expérience vient du monde de la croisière et du contenu de voyage.</p>\n<p>Notre ambition : que chaque voyage commence par une décision simple et sereine.</p>',)
 S["legal"]["affiliation.html"] = S["legal"]["affiliation.html"][:2] + ("<p>Certains liens de ce site sont des liens affiliés. Si vous réservez un vol, un hôtel, une voiture, un transfert, une activité, une croisière, une assurance, un VPN ou une eSIM après avoir cliqué sur l'un d'eux, Voyagy peut recevoir une commission du partenaire. Le prix reste le même pour vous.</p>\n<p>Voyagy vous guide et vous aide à comparer. La réservation, le paiement et le service client se font directement chez le partenaire que vous choisissez.</p>\n<p>Nos recommandations restent indépendantes : nous ne recommandons que ce que nous conseillerions à un proche.</p>",)
 import re as _re
 _c = S["legal"]["contact.html"]

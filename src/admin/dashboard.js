@@ -44,7 +44,13 @@
     }
     if (!key()) { $("#keybox").hidden = false; leads = []; return false; }
     try { leads = (await api({ action: "list" })).leads || []; $("#keybox").hidden = true; return true; }
-    catch (e) { $("#keybox").hidden = false; $("#keyerr").hidden = false; leads = []; return false; }
+    catch (e) {
+      const MSG = { cle: "Clé refusée. Vérifiez la valeur ADMIN_KEY du script Google.", bloque: "Trop d'essais avec une clé fausse : l'accès est bloqué 15 minutes par sécurité. Réessayez plus tard.",
+        cle_courte: "Par sécurité, la clé ADMIN_KEY doit contenir au moins 16 caractères. Choisissez une phrase plus longue dans le script Google." };
+      $("#keyerr").textContent = MSG[e.message] || "Script injoignable. Vérifiez votre connexion et l'adresse leadsEndpoint.";
+      if (MSG[e.message]) sessionStorage.removeItem(KEYS);
+      $("#keybox").hidden = false; $("#keyerr").hidden = false; leads = []; return false;
+    }
   };
   const saveLead = async (id, patch) => {
     const l = leads.find(x => String(x.id) === String(id)); if (!l) return;
@@ -95,6 +101,18 @@
   const alertBox = t => { const p = document.createElement("p"); p.className = "err"; p.textContent = t; $("#lead-list").prepend(p); setTimeout(() => p.remove(), 5000); };
   $("#savekey").addEventListener("click", async () => { sessionStorage.setItem(KEYS, $("#adminkey").value.trim()); $("#keyerr").hidden = true; await loadLeads(); renderAll(); loadTp(); if (key() && $("#keybox").hidden) window.VA.onLogin.forEach(f => f()); });
   $("#reload").addEventListener("click", async () => { await loadLeads(); renderAll(); });
+
+  /* ---------- Sécurité : déconnexion, et déconnexion automatique après 30 minutes sans activité ---------- */
+  const logout = () => { sessionStorage.removeItem(KEYS); location.reload(); };
+  if (!DEMO) {
+    const lo = $("#logout"), IDLE = 30 * 60 * 1000;
+    let last = Date.now();
+    const on = () => { lo.hidden = !key(); };
+    on(); window.VA.onLogin.push(on);
+    lo.addEventListener("click", logout);
+    for (const ev of ["click", "keydown", "scroll", "pointermove"]) addEventListener(ev, () => { last = Date.now(); }, { passive: true });
+    setInterval(() => { if (key() && Date.now() - last > IDLE) logout(); }, 60 * 1000);
+  }
   $("#export").addEventListener("click", () => {
     const cols = ["date", "statut", "nom", "telephone", "email", "destination", "date_depart", "nuits", "voyageurs", "budget", "services", "message", "lang", "note"];
     const csv = [cols.join(";")].concat(leads.map(l => cols.map(c => '"' + String(l[c] ?? "").replace(/"/g, '""') + '"').join(";"))).join("\n");

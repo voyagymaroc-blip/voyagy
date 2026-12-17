@@ -1,9 +1,9 @@
 S = {
 "name": "Español", "short": "ES", "dir": "ltr", "locale": "es_ES",
 "ui": {
- "search_meta": "Voyagy: ideas y guías de viaje para viajeros marroquíes y visitantes de Marruecos. Vuelos, hoteles, cruceros, actividades y eSIM de socios de reserva.",
+ "search_meta": "Voyagy: ideas y guías de viaje para viajeros de todo el mundo, salgan de Marruecos o de cualquier otro lugar. Vuelos, hoteles, cruceros, actividades y eSIM de socios de reserva.",
  "trust": ["Ideas de viaje todo el año", "Reserva con socios reconocidos"],
- "how": "¿Cómo funciona?",
+ "how": "Quiénes somos",
  "nav": {"flights": "Vuelos", "hotels": "Hoteles", "cruises": "Cruceros", "activities": "Actividades", "esim": "eSIM", "destinations": "Destinos"},
  "nav_aria": "Servicios", "lang_aria": "Idioma: español", "cta": "Planificar mi viaje", "menu": "Menú",
  "tagline": "Todo lo que el viajero necesita, antes, durante y después del viaje.",
@@ -26,15 +26,15 @@ S = {
             ("Canarias y Madeira", "Tenerife, Lanzarote, Funchal", "7 noches de media")],
 "faq": [("¿Cómo reservo con Voyagy?", "Elige tu destino y haz clic en el vuelo, hotel o actividad que te guste. Reservas y pagas directamente con nuestros socios (Booking.com, GetYourGuide, Expedia, Airalo…), que te envían la confirmación."),
         ("¿El precio es más caro si paso por Voyagy?", "No. El precio es el que muestra el socio. Voyagy puede recibir una comisión de su parte, sin coste para ti."),
-        ("¿Puedo pagar con una tarjeta bancaria marroquí?", "Depende del socio y de tu tarjeta. Las tarjetas marroquíes activadas para pagos internacionales suelen aceptarse; consulta tu límite de compras en línea con tu banco."),
+        ("¿Puedo pagar con mi tarjeta bancaria?", "Normalmente sí: nuestros socios aceptan Visa y Mastercard en todo el mundo. Con una tarjeta marroquí, active los pagos internacionales y consulte su límite de compras en línea con su banco."),
         ("¿Cómo funciona la búsqueda de vuelos?", "La búsqueda muestra los vuelos y precios actuales a través de Aviasales. Compras el billete directamente en la web de la aerolínea o agencia que elijas, que te envía el billete electrónico."),
         ("¿A quién contacto para cancelar o modificar una reserva?", "Al socio con el que reservaste: sus datos de contacto están en tu correo de confirmación."),
-        ("¿Necesito visado para un crucero por el Mediterráneo?", "Para embarcar en un puerto de la Unión Europea, los ciudadanos marroquíes suelen necesitar un visado Schengen. Consulta nuestra guía de cruceros y las fuentes oficiales.")],
+        ("¿Necesito visado para un crucero por el Mediterráneo?", "Para embarcar en un puerto de la Unión Europea, muchas nacionalidades, entre ellas la marroquí, necesitan un visado Schengen. Consulta nuestra guía de cruceros y las fuentes oficiales.")],
 "home": {
  "title": "Voyagy – vuelos, hoteles, cruceros y actividades",
- "desc": "Voyagy ayuda a los viajeros marroquíes y a quienes visitan Marruecos a preparar su viaje: vuelos, hoteles, cruceros, actividades y eSIM, con guías prácticas.",
+ "desc": "Voyagy ayuda a los viajeros de todo el mundo a preparar su viaje: vuelos, hoteles, cruceros, actividades y eSIM, con guías prácticas.",
  "h1": "Viaja con cabeza, del vuelo al hotel.",
- "lead": "Vuelos, hoteles, cruceros, actividades y eSIM: reserva con socios reconocidos, con guías pensadas para viajar desde y hacia Marruecos.",
+ "lead": "Vuelos, hoteles, cruceros, actividades y eSIM: reserva con socios reconocidos, con guías pensadas para viajeros de todo el mundo.",
  "tabs_aria": "Tipo de búsqueda", "tabs": ["Vuelos", "Hoteles", "Actividades", "Cruceros", "eSIM"],
  "trip_aria": "Tipo de viaje", "rt": "Ida y vuelta", "ow": "Solo ida",
  "from": "Desde", "to": "A", "to_ph": "Ej. Estambul", "out": "Ida", "ret": "Vuelta", "pax": "Pasajeros", "search": "Buscar",
@@ -47,8 +47,8 @@ S = {
  "advice": "Consejo", "advice_txt": "Salidas frecuentes desde Barcelona, Marsella y Génova.", "read_guide": "Leer la guía", "cruise_btn": "Ver cruceros",
  "country": "País de destino", "country_ph": "Ej. Turquía, Francia, España", "esim_btn": "Ver planes eSIM",
  "popular": "Populares:",
- "perks": ["Precios del socio, sin cargos añadidos", "Pago y confirmación con el socio", "Guías para viajar desde y hacia Marruecos"],
- "routes_h": "Vuelos populares desde Marruecos", "routes_sub": "Horarios y precios actuales con Aviasales",
+ "perks": ["Precios del socio, sin cargos añadidos", "Pago y confirmación con el socio", "Guías para viajeros de todo el mundo"],
+ "routes_h": "Vuelos populares del momento", "routes_sub": "Horarios y precios actuales con Aviasales",
  "routes": ["Casablanca → Estambul", "Casablanca → París", "Marrakech → Londres", "Tánger → Madrid", "Casablanca → Yeda", "Casablanca → Dubái"],
  "compare": "Ver vuelos",
  "promo_h": "Encuentra tu vuelo con un solo clic", "promo_p": "Aerolíneas tradicionales y de bajo coste: encuentra el mejor precio y compra directamente a la aerolínea o agencia.", "promo_btn": "Buscar un vuelo",
@@ -84,12 +84,12 @@ S["guides"] = {
  "title": "Tu primer crucero desde Marruecos: guía práctica | Voyagy",
  "desc": "Puertos de embarque, visado Schengen, presupuesto y consejos para tu primer crucero por el Mediterráneo desde Marruecos.",
  "kicker": "Guía de cruceros", "sub": "Puertos, visado, presupuesto y reservas, paso a paso.",
- "body": lambda box: f"""<p>Un crucero por el Mediterráneo permite ver varios países en una semana deshaciendo la maleta una sola vez. Para un viajero marroquí, la clave es preparar bien tres cosas: el puerto de salida, el visado y el presupuesto completo.</p>
+ "body": lambda box: f"""<p>Un crucero por el Mediterráneo permite ver varios países en una semana deshaciendo la maleta una sola vez. Para disfrutarlo, la clave es preparar bien tres cosas: el puerto de salida, el visado y el presupuesto completo.</p>
 <h2>1. Elegir el puerto de embarque</h2>
 <p>La mayoría de los cruceros por el Mediterráneo occidental salen de grandes puertos europeos: Barcelona, Marsella, Génova o Civitavecchia (cerca de Roma). Algunas navieras también hacen escala en Casablanca o Tánger en itinerarios de temporada: consulta los itinerarios del año antes de reservar los vuelos.</p>
 {box("Encontrar mi crucero", "Descubre itinerarios, fechas y camarotes en el Mediterráneo.", "expedia_croisieres", "Ver cruceros")}
 <h2>2. El visado: compruébalo primero</h2>
-<p>Embarcar en un puerto de la Unión Europea suele requerir un visado Schengen para los ciudadanos marroquíes. Si el itinerario hace escala fuera del espacio Schengen, comprueba también las normas de esos países y el número de entradas que permite tu visado. Solicítalo con tiempo: los plazos varían según la temporada.</p>
+<p>Embarcar en un puerto de la Unión Europea requiere un visado Schengen para muchas nacionalidades, entre ellas la marroquí. Si el itinerario hace escala fuera del espacio Schengen, comprueba también las normas de esos países y el número de entradas que permite tu visado. Solicítalo con tiempo: los plazos varían según la temporada.</p>
 <h2>3. El presupuesto completo, no solo el camarote</h2>
 <div class="tblw"><table><thead><tr><th>Concepto</th><th>Qué prever</th></tr></thead><tbody>
 <tr><td>El crucero</td><td>Camarote, tasas portuarias, comidas a bordo incluidas</td></tr>
@@ -119,23 +119,23 @@ S["guides"] = {
  "title": "eSIM de viaje: conectado sin itinerancia | Voyagy",
  "desc": "Cómo funciona una eSIM de viaje, cómo comprobar que tu teléfono es compatible e instalarla antes de salir.",
  "kicker": "Consejos prácticos", "sub": "Se instala en minutos, antes de salir.",
- "body": lambda box: f"""<p>Una eSIM es una tarjeta SIM digital: compras un plan de datos en línea, escaneas un código QR y tu teléfono se conecta a la red local nada más llegar. Tu tarjeta SIM marroquí sigue activa para llamadas y SMS.</p>
+ "body": lambda box: f"""<p>Una eSIM es una tarjeta SIM digital: compras un plan de datos en línea, escaneas un código QR y tu teléfono se conecta a la red local nada más llegar. Tu tarjeta SIM habitual sigue activa para llamadas y SMS.</p>
 <h2>1. Comprobar que tu teléfono es compatible</h2>
 <p>La mayoría de los smartphones recientes admiten eSIM. Míralo en los ajustes («Añadir plan móvil» o «Gestor de SIM»). El teléfono también debe estar liberado.</p>
 <h2>2. Elegir el plan adecuado</h2>
 <p>Un solo país o un plan regional (Europa, por ejemplo, para un crucero con varias escalas). Calcula tu consumo: mapas, mensajería y redes sociales gastan poco; el vídeo gasta mucho.</p>
 {box("Comprar una eSIM de viaje", "Planes por país o región, activos en minutos.", "airalo", "Ver planes eSIM")}
 <h2>3. Instalarla antes de salir</h2>
-<p>Instala la eSIM en casa con wifi y activa los datos de esa línea al aterrizar. Recuerda desactivar la itinerancia de datos de tu SIM marroquí para evitar sorpresas.</p>
+<p>Instala la eSIM en casa con wifi y activa los datos de esa línea al aterrizar. Recuerda desactivar la itinerancia de datos de tu SIM habitual para evitar sorpresas.</p>
 <h2>4. ¿Y las actividades?</h2>
 <p>Para reservar visitas y entradas en Asia o Europa, Klook ofrece una amplia selección. <a data-aff="klook" href="#">Ver Klook</a>.</p>"""},
 }
 
 S["legal"] = {
 "a-propos.html": ("Quiénes somos", "Sobre Voyagy", """<p>Voyagy nació de una idea sencilla: reunir en un solo lugar todo lo que un viajero necesita, antes, durante y después de su viaje.</p>
-<p>Empezamos con guías prácticas para los viajeros marroquíes que salen al extranjero y para quienes descubren Marruecos. Nuestra experiencia viene del mundo de los cruceros y del contenido de viajes.</p>
+<p>Nuestras guías prácticas están pensadas para viajeros de todo el mundo, salgan de Marruecos o de cualquier otro lugar. Nuestra experiencia viene del mundo de los cruceros y del contenido de viajes.</p>
 <p>Nuestro objetivo a largo plazo: una aplicación que planifique y organice tu viaje de principio a fin.</p>"""),
-"affiliation.html": ("Enlaces de afiliado", "Cómo se financia Voyagy", """<p>Algunos enlaces de este sitio son enlaces de afiliado. Si reservas un vuelo, hotel, coche, traslado, actividad, crucero, seguro, VPN o eSIM tras hacer clic en uno de ellos, Voyagy puede recibir una comisión del socio. El precio sigue siendo el mismo para ti.</p>
+"affiliation.html": ("Nuestros socios", "Nuestros socios de viaje", """<p>Algunos enlaces de este sitio son enlaces de afiliado. Si reservas un vuelo, hotel, coche, traslado, actividad, crucero, seguro, VPN o eSIM tras hacer clic en uno de ellos, Voyagy puede recibir una comisión del socio. El precio sigue siendo el mismo para ti.</p>
 <p>Voyagy no es una agencia de viajes. No vendemos, no cobramos y no confirmamos ninguna reserva: el contrato, el pago y la atención al cliente los gestiona directamente el socio con el que reservas.</p>
 <p>Nuestras recomendaciones son independientes: solo recomendamos lo que aconsejaríamos a un amigo.</p>"""),
 "confidentialite.html": ("Privacidad", "Política de privacidad", """<p>Voyagy no te pide crear una cuenta y no recoge datos de pago.</p>
@@ -151,7 +151,7 @@ S["ui"]["nav"]["blog"] = "Blog"
 S["ui"]["bnav"][4] = "Blog"
 S["ui"]["consent"] = ("Usamos Google Analytics para saber qué páginas son útiles. ¿Aceptas la medición de audiencia?", "Aceptar", "Rechazar")
 S["blog"] = {
- "title": "Blog de viajes: guías y consejos | Voyagy", "desc": "Todos los artículos del blog de Voyagy: cruceros, destinos, vuelos, hoteles y consejos prácticos para viajar desde y hacia Marruecos.",
+ "title": "Blog de viajes: guías y consejos | Voyagy", "desc": "Todos los artículos del blog de Voyagy: cruceros, destinos, vuelos, hoteles y consejos prácticos para viajeros de todo el mundo.",
  "h1": "El blog de Voyagy", "sub": "Guías, ideas de viaje y consejos prácticos.", "filter": "Filtrar por tema", "all": "Todo",
  "cats": {"cruise": "Cruceros", "destination": "Destinos", "flights": "Vuelos", "hotels": "Hoteles", "tips": "Consejos prácticos"},
  "guide": "Guía completa", "min": "min de lectura", "empty": "Todavía no hay artículos sobre este tema.", "back": "Todos los artículos", "cta": "Ver la oferta",
@@ -178,7 +178,7 @@ S["home"].update(title='Voyagy – su guía de viaje personal', desc='Voyagy es 
 S["faq"][0] = ('¿Cómo me ayuda Voyagy a elegir?', 'Voyagy es su guía: nuestros artículos y herramientas le ayudan a comparar las opciones (temporada, visado, presupuesto, barrio). Una vez elegido, reserva y paga directamente con el socio (Booking.com, GetYourGuide, Expedia, Airalo…), que le envía la confirmación.')
 S["dest"]["sub"] = 'Adónde ir, dónde dormir, qué reservar: su guía para elegir bien.'
 S["blog"].update(sub='Los consejos de su guía para elegir con sencillez.', cta='Comparar las opciones')
-S["legal"]["a-propos.html"] = S["legal"]["a-propos.html"][:2] + ('<p>Voyagy es su guía de viaje personal. Nuestra idea es sencilla: darle las referencias correctas para que encuentre usted mismo las mejores opciones, fácilmente y sin estrés.</p>\n<p>Nuestras guías responden a las preguntas reales de los viajeros marroquíes y de quienes visitan Marruecos: cuándo ir, qué visado, qué presupuesto, dónde dormir, qué reservar. Nuestras herramientas le ayudan a comparar en pocos clics.</p>\n<p>Cada decisión es suya: compara, elige y reserva directamente con el socio que le conviene. Nuestra experiencia viene del mundo de los cruceros y del contenido de viajes.</p>\n<p>Nuestra ambición: que cada viaje empiece con una decisión sencilla y serena.</p>',)
+S["legal"]["a-propos.html"] = S["legal"]["a-propos.html"][:2] + ('<p>Voyagy es su guía de viaje personal. Nuestra idea es sencilla: darle las referencias correctas para que encuentre usted mismo las mejores opciones, fácilmente y sin estrés.</p>\n<p>Nuestras guías responden a las preguntas reales de los viajeros de todo el mundo: cuándo ir, qué visado, qué presupuesto, dónde dormir, qué reservar. Nuestras herramientas le ayudan a comparar en pocos clics.</p>\n<p>Cada decisión es suya: compara, elige y reserva directamente con el socio que le conviene. Nuestra experiencia viene del mundo de los cruceros y del contenido de viajes.</p>\n<p>Nuestra ambición: que cada viaje empiece con una decisión sencilla y serena.</p>',)
 S["legal"]["affiliation.html"] = S["legal"]["affiliation.html"][:2] + ('<p>Algunos enlaces de este sitio son enlaces de afiliado. Si reserva un vuelo, hotel, coche, traslado, actividad, crucero, seguro, VPN o eSIM tras hacer clic en uno de ellos, Voyagy puede recibir una comisión del socio. El precio es el mismo para usted.</p>\n<p>Voyagy le guía y le ayuda a comparar. La reserva, el pago y la atención al cliente se gestionan directamente con el socio que elija.</p>\n<p>Nuestras recomendaciones son independientes: solo recomendamos lo que aconsejaríamos a un amigo.</p>',)
 import re as _re
 _c = S["legal"]["contact.html"]

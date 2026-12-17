@@ -139,6 +139,93 @@
   if (lb && lm) {
     lb.addEventListener("click", e => { e.stopPropagation(); const o = lm.hidden; lm.hidden = !o; lb.setAttribute("aria-expanded", String(o)); });
     document.addEventListener("click", () => { lm.hidden = true; lb.setAttribute("aria-expanded", "false"); });
+    lm.addEventListener("click", e => e.stopPropagation());
+  }
+
+  // Devise : affichée à côté de la langue, envoyée aux partenaires, utilisée par le calculateur de budget
+  const cs = document.getElementById("cursel"), V0 = window.VOYAGY;
+  if (cs && V0 && V0.currency) {
+    const lang = document.documentElement.lang;
+    let dn = null; try { dn = new Intl.DisplayNames([lang], { type: "currency" }); } catch (e) {}
+    for (const o of cs.options) if (dn) o.textContent = o.value + " – " + dn.of(o.value);
+    const label = () => { for (const s of document.querySelectorAll("[data-cur-label]")) s.textContent = V0.currency(); };
+    cs.value = V0.currency(); label();
+    cs.addEventListener("change", () => {
+      try { localStorage.setItem("voyagy-cur", cs.value); } catch (e) {}
+      label(); V0.applyLinks && V0.applyLinks();
+      document.dispatchEvent(new CustomEvent("voyagy:currency", { detail: cs.value }));
+    });
+    // Première visite : on propose de confirmer ou de choisir la devise
+    let chosen = null; try { chosen = localStorage.getItem("voyagy-cur"); } catch (e) {}
+    const bd = document.body.dataset;
+    if (!chosen && bd.curask) {
+      const box = document.createElement("div");
+      box.className = "curask"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", bd.curask);
+      box.innerHTML = '<p></p><div><select aria-label=""></select><button type="button" class="btn"></button></div>';
+      box.querySelector("p").textContent = bd.curask;
+      const sel = box.querySelector("select"); sel.innerHTML = cs.innerHTML; sel.value = V0.currency();
+      sel.setAttribute("aria-label", cs.closest("label") ? cs.closest("label").firstChild.textContent.trim() : "");
+      const ok = box.querySelector("button"); ok.textContent = bd.curaskOk || "OK";
+      ok.addEventListener("click", () => { cs.value = sel.value; cs.dispatchEvent(new Event("change")); box.remove(); });
+      document.body.appendChild(box);
+    }
+  }
+
+  // Taux de change indicatifs du jour (base euro), gardés 12 h dans le navigateur
+  let ratesP = null;
+  const getRates = () => ratesP || (ratesP = (() => {
+    try { const r = JSON.parse(localStorage.getItem("voyagy-rates") || "null"); if (r && Date.now() - r.t < 12 * 36e5) return Promise.resolve(r.rates); } catch (e) {}
+    return fetch("https://open.er-api.com/v6/latest/EUR").then(r => r.json()).then(j => {
+      if (!j || !j.rates) return null;
+      try { localStorage.setItem("voyagy-rates", JSON.stringify({ t: Date.now(), rates: j.rates })); } catch (e) {}
+      return j.rates;
+    }).catch(() => null);
+  })());
+  const loc = { fr: "fr-FR", ar: "ar-MA", en: "en-GB", es: "es-ES" }[document.documentElement.lang] || "fr-FR";
+  const money = (n, c) => { try { return new Intl.NumberFormat(loc, { style: "currency", currency: c, maximumFractionDigits: 0 }).format(n); } catch (e) { return Math.round(n) + " " + c; } };
+
+  // Montants : équivalent dans la devise du visiteur
+  const amts = document.querySelectorAll(".amt");
+  if (amts.length && V0 && V0.currency) {
+    const show = rates => {
+      const c = V0.currency();
+      for (const a of amts) {
+        let eq = a.nextElementSibling && a.nextElementSibling.classList.contains("amt-eq") ? a.nextElementSibling : null;
+        const from = a.dataset.c, v = Number(a.dataset.v);
+        if (!rates || from === c || !rates[from] || !rates[c] || !v) { if (eq) eq.remove(); continue; }
+        if (!eq) { eq = document.createElement("small"); eq.className = "amt-eq"; a.after(eq); }
+        eq.textContent = " (≈ " + money(v / rates[from] * rates[c], c) + ")";
+      }
+    };
+    getRates().then(show);
+    document.addEventListener("voyagy:currency", () => getRates().then(show));
+  }
+
+  // Prix des vols du moment (Aviasales via /api/prices), affichés dans la devise du visiteur
+  const rlinks = [...document.querySelectorAll("a[data-route]")].filter(a => /^[A-Z]{3}-[A-Z]{3}$/.test(a.dataset.route));
+  if (rlinks.length && V0 && V0.currency) {
+    const L = { fr: ["dès", "Prix aller-retour le plus bas trouvé récemment, à confirmer chez le partenaire"],
+                ar: ["ابتداءً من", "أدنى سعر ذهاب وإياب وُجد مؤخراً، يُؤكَّد لدى الشريك"],
+                en: ["from", "Lowest recent return fare found, to be confirmed with the partner"],
+                es: ["desde", "Precio de ida y vuelta más bajo encontrado recientemente, a confirmar con el socio"] }[document.documentElement.lang] || ["dès", ""];
+    const routes = [...new Set(rlinks.map(a => a.dataset.route))].slice(0, 24);
+    let prices = null;
+    const paint = rates => {
+      if (!prices) return;
+      const c = V0.currency();
+      for (const a of rlinks) {
+        const p = prices[a.dataset.route];
+        let b = a.querySelector(".fprice");
+        if (!p) { if (b) b.remove(); continue; }
+        const v = rates && rates[p.cur] && rates[c] ? p.price / rates[p.cur] * rates[c] : p.price;
+        const cur = rates && rates[p.cur] && rates[c] ? c : p.cur;
+        if (!b) { b = document.createElement("small"); b.className = "fprice"; b.title = L[1]; a.appendChild(b); }
+        b.textContent = L[0] + " " + money(v, cur);
+      }
+    };
+    fetch("/api/prices?routes=" + routes.join(","), { headers: { accept: "application/json" } })
+      .then(r => r.ok ? r.json() : null).then(j => { if (j && typeof j === "object") { prices = j; getRates().then(paint); } }).catch(() => {});
+    document.addEventListener("voyagy:currency", () => getRates().then(paint));
   }
   const MAP = { vols: "flight", "recherche-hotels": "hotel", activites: "act", voitures: "car", esim: "esim", croisieres: "cruise" };
   const openTab = () => {

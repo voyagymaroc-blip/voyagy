@@ -4,7 +4,7 @@
  * À coller dans Google Sheets > Extensions > Apps Script. Voir LISEZMOI.md dans ce dossier.
  *
  * Réglages (Paramètres du projet > Propriétés du script) :
- *   ADMIN_KEY     = une phrase secrète longue (connexion au tableau de bord)
+ *   ADMIN_KEY     = une phrase secrète longue, 16 caractères au moins (connexion au tableau de bord)
  *   DEPLOY_HOOK   = l'adresse « Deploy hook » de Cloudflare Pages (bouton « Mettre en ligne » et publication programmée)
  *   TP_TOKEN      = votre jeton API Travelpayouts (facultatif : commissions dans le tableau de bord)
  *   NOTIFY_EMAIL  = votre e-mail pour être prévenu à chaque demande (facultatif)
@@ -63,6 +63,25 @@ function publicArticles_() {
   });
 }
 
+// Sécurité de la clé : 16 caractères minimum, comparaison à temps constant,
+// et blocage de 15 minutes après 10 clés fausses (protège contre les essais en série).
+const MAX_ESSAIS = 10, BLOCAGE_S = 900;
+function same_(a, b) {
+  a = String(a || ''); b = String(b || '');
+  let diff = a.length ^ b.length;
+  for (let i = 0; i < Math.max(a.length, b.length); i++) diff |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
+  return diff === 0;
+}
+function auth_(d, props) {
+  const K = props.getProperty('ADMIN_KEY') || '';
+  if (K.length < 16) return 'cle_courte';
+  const cache = CacheService.getScriptCache(), n = Number(cache.get('essais') || 0);
+  if (n >= MAX_ESSAIS) return 'bloque';
+  if (same_(d.key, K)) return 'ok';
+  cache.put('essais', String(n + 1), BLOCAGE_S);
+  return 'cle';
+}
+
 function doPost(e) {
   let d;
   try { d = JSON.parse(e.postData.contents); } catch (x) { return out_({ ok: false, error: 'json' }); }
@@ -80,8 +99,8 @@ function doPost(e) {
 
   // ----- Public : statistiques Travelpayouts (lecture seule, clé exigée)
   if (d.action === 'stats') {
-    const K = props.getProperty('ADMIN_KEY');
-    if (!K || d.key !== K) return out_({ ok: false, error: 'cle' });
+    const st = auth_(d, props);
+    if (st !== 'ok') return out_({ ok: false, error: st });
     const token = props.getProperty('TP_TOKEN');
     if (!token) return out_({ ok: false, error: 'tp_absent' });
     try { return out_(tpStats_(token, [7, 30, 90].indexOf(d.days) < 0 ? 30 : d.days)); }
@@ -89,14 +108,14 @@ function doPost(e) {
   }
 
   // ----- Administration (clé exigée) : analyse, articles, mise en ligne
-  const KEY = props.getProperty('ADMIN_KEY');
-  const admin = !!KEY && d.key === KEY;
+  const PUBLIC = ['newsletter', 'create'];
+  const st = PUBLIC.indexOf(d.action) >= 0 ? 'public' : auth_(d, props), admin = st === 'ok';
   if (d.action === 'analytics') {
-    if (!admin) return out_({ ok: false, error: 'cle' });
+    if (!admin) return out_({ ok: false, error: st });
     return out_(analytics_([7, 30, 90].indexOf(d.days) < 0 ? 30 : d.days, props));
   }
   if (d.action === 'publish') {
-    if (!admin) return out_({ ok: false, error: 'cle' });
+    if (!admin) return out_({ ok: false, error: st });
     return out_(rebuild_(props));
   }
 
@@ -123,7 +142,7 @@ function doPost(e) {
         '\nBudget : ' + (d.budget || '') + '\nMessage : ' + (d.message || '') + '\n\nOuvrez le tableau de bord pour suivre cette demande.');
       return out_({ ok: true });
     }
-    if (!admin) return out_({ ok: false, error: 'cle' });
+    if (!admin) return out_({ ok: false, error: st });
 
     // ----- Articles
     if (d.action === 'articles_list') return out_({ ok: true, articles: rows_(textSheet_(ART, ART_HEAD)).list.map(r => {

@@ -7,7 +7,7 @@ et l'affichage des **commissions Travelpayouts**. Tout est rangé dans un seul G
 1. Créez un Google Sheets vide nommé « Voyagy – Back-office ».
 2. Menu **Extensions → Apps Script**. Effacez le contenu et collez tout le fichier `Code.gs`. Enregistrez.
 3. **Paramètres du projet** (roue dentée) → **Propriétés du script** → ajoutez :
-   - `ADMIN_KEY` : une longue phrase secrète (c'est le mot de passe du tableau de bord) ;
+   - `ADMIN_KEY` : une longue phrase secrète de **16 caractères au moins** (c'est le mot de passe du tableau de bord ; après 10 essais faux, la connexion est bloquée 15 minutes) ;
    - `DEPLOY_HOOK` : l'adresse *Deploy hook* de Cloudflare Pages (étape 3) ;
    - `TP_TOKEN` : votre jeton API Travelpayouts (facultatif, étape 4) ;
    - `NOTIFY_EMAIL` : votre e-mail pour être prévenu à chaque demande (facultatif).

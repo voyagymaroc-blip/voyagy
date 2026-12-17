@@ -343,3 +343,7 @@ html[lang=ar] .plan :is(input,textarea){font-family:Cairo,sans-serif}
 
 /* Pas de cadre gris/bleu quand on touche un lien ou un bouton sur mobile */
 a,button,[role="tab"]{-webkit-tap-highlight-color:transparent}
+.curask{position:fixed;z-index:30;top:84px;inset-inline-end:16px;width:min(360px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 36px #0003;padding:14px 16px}
+.curask p{margin:0 0 10px;font-size:.95rem}.curask div{display:flex;gap:8px}.curask select{flex:1;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;background:var(--bg);color:var(--ink)}
+.amt-eq{color:var(--mute);font-size:.88em;white-space:nowrap}
+.amt{white-space:nowrap}b>.amt-eq,strong>.amt-eq,b .amt-eq{display:block;font-size:.5em;font-weight:500;line-height:1.3}

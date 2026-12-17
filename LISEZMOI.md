@@ -133,11 +133,19 @@ de Cloudflare doit être enregistrée dans le script Google (`DEPLOY_HOOK`). San
 
 ## Protéger le tableau de bord (gratuit, conseillé)
 
-Les données (clients, commissions) sont déjà protégées par votre `ADMIN_KEY`. Pour qu'en plus personne d'autre ne puisse
-même ouvrir la page `/admin/` :
+Ce qui protège déjà le tableau de bord (rien à faire) :
+- La page `/admin/` ne contient aucune donnée : clients, articles et commissions ne s'affichent qu'avec votre `ADMIN_KEY`.
+- `ADMIN_KEY` doit faire **16 caractères au moins** (une phrase, ex. `Voyagy-Riad-Bleu-2027-Atlas!`), sinon le script refuse la connexion.
+- Après **10 clés fausses**, toute connexion est bloquée 15 minutes (contre les essais en série).
+- Bouton **« Se déconnecter »**, et déconnexion automatique après **30 minutes** sans activité. La clé disparaît aussi quand vous fermez l'onglet.
+- Google n'indexe pas `/admin/`, aucun autre site ne peut l'afficher, et la page ne charge que ses propres scripts (fichier `_headers`).
+
+Pour qu'en plus personne d'autre ne puisse même ouvrir la page `/admin/` (conseillé, gratuit) :
 1. Cloudflare → **Zero Trust** (offre gratuite, jusqu'à 50 personnes) → **Access → Applications → Add an application → Self-hosted**.
-2. Adresse : `voyagy.ma` + chemin `admin`. Règle : **Allow**, **Emails** = votre adresse e-mail.
+2. Adresse : `voyagy.ma` + chemin `admin` (ajoutez aussi `www.voyagy.ma` + `admin`). Règle : **Allow**, **Emails** = votre adresse e-mail.
 3. À chaque visite de `/admin/`, Cloudflare vous envoie un code par e-mail ; vous seul pouvez entrer.
+
+Ne donnez jamais votre `ADMIN_KEY` par message, et changez-la (Propriétés du script) si vous pensez qu'elle a été vue.
 
 ## Adresses des pages
 
@@ -175,6 +183,17 @@ par vos liens affiliés (suivi `langue__page__assistant_vol`, etc.).
 Protections déjà en place : seules les pages de votre site peuvent l'appeler, 20 questions au plus par visiteur et par 10 minutes,
 réponses courtes (coût maîtrisé). Seule l'adresse `/api/assistant` passe par la fonction (`_routes.json`) : le reste du site
 ne consomme pas le quota gratuit de Cloudflare (100 000 appels par jour).
+
+### Prix des vols mis à jour automatiquement
+
+- Le serveur : `functions/api/prices.js` (adresse `/api/prices`). Il demande à Aviasales (Travelpayouts) le prix
+  aller-retour le plus bas trouvé récemment pour chaque route affichée sur le site, et le garde 6 heures en cache.
+- Le navigateur affiche « dès … » sur les boutons de vols, converti dans la devise choisie par le visiteur (`src/site.js`).
+- **Pour l'activer** : Cloudflare → **Workers & Pages → votre projet → Settings → Variables and Secrets → Add** :
+  type **Secret**, nom `TP_TOKEN`, valeur = votre jeton API Travelpayouts (compte Travelpayouts → Profil → Jeton API).
+  Ne le mettez jamais dans les fichiers du site ni dans un message. Puis relancez un déploiement.
+- Tant que le jeton manque, aucun prix ne s'affiche et le site marche normalement.
+
 
 Modèle : Claude Opus 5.5 par défaut. Pour réduire le coût, ajoutez dans Cloudflare la variable `VOYAGY_AI_MODEL` = `claude-haiku-5-5`.
 Protections : 20 questions par visiteur toutes les 10 minutes, messages de 1 000 caractères au plus, réponses courtes.
