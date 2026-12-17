@@ -1,0 +1,12 @@
+# Créé par la construction (Cloudflare le refait tout seul)
+public/
+# Fichiers temporaires
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+# Vidéos des réseaux sociaux (trop lourdes pour GitHub)
+reels/
+.claude/

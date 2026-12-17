@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Voyagy – Tableau de bord</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="../index.html" title="Voir le site"><img src="../assets/logo-compact.png" alt="Voyagy" width="715" height="183"><span>Tableau de bord</span></a>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" aria-selected="true" data-view="overview">Vue d'ensemble</button>
+    <button role="tab" aria-selected="false" data-view="leads">Clients <b class="pill" id="new-count" hidden></b></button>
+    <button role="tab" aria-selected="false" data-view="affil">Affiliation</button>
+    <button role="tab" aria-selected="false" data-view="articles">Articles</button>
+    <button role="tab" aria-selected="false" data-view="stats">Statistiques</button>
+  </nav>
+  <button class="btn" type="button" data-new-article>+ Nouvel article</button>
+</header>
+
+<div class="demo" id="demo-banner" hidden>
+  <strong>Mode démonstration.</strong> Les clients affichés sont fictifs et les changements restent dans ce navigateur.
+  Pour recevoir les vraies demandes, activez Google Sheets (voir « À activer » ci-dessous).
+</div>
+
+<main>
+<!-- ================= Vue d'ensemble ================= -->
+<section id="v-overview" class="view">
+  <h1>Bonjour 👋</h1>
+  <p class="mute">Le point sur vos demandes clients, vos articles et la configuration du site.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="card" id="ov-audience" hidden></div>
+  <div class="grid2">
+    <div class="card"><div class="ch"><h2>Dernières demandes</h2><button class="lnk" data-go="leads">Tout voir</button></div><div id="last-leads"></div></div>
+    <div class="card"><h2>À activer</h2><p class="mute small">Tout est gratuit. Chaque ligne passe au vert quand le réglage est fait.</p><ul class="todo" id="todo"></ul></div>
+  </div>
+</section>
+
+<!-- ================= Clients ================= -->
+<section id="v-leads" class="view" hidden>
+  <div class="ch"><div><h1>Suivi des clients</h1><p class="mute">Demandes reçues via « Planifier mon voyage ». Voyagy conseille ; la réservation et le paiement se font chez le partenaire.</p></div>
+    <div class="acts"><button class="btn alt" id="reload">Actualiser</button><button class="btn alt" id="export">Exporter (CSV)</button></div></div>
+  <div class="filters"><div class="chips" id="status-chips"></div><input id="q" type="search" placeholder="Rechercher un nom, une destination…" aria-label="Rechercher"></div>
+  <div class="keybox" id="keybox" hidden>
+    <label>Clé d'accès administrateur<input id="adminkey" type="password" autocomplete="current-password"></label>
+    <button class="btn" id="savekey">Se connecter</button>
+    <p class="mute small">C'est la valeur <code>ADMIN_KEY</code> que vous avez choisie dans le script Google. Elle reste dans cet onglet du navigateur.</p>
+    <p class="err" id="keyerr" hidden>Clé refusée ou script injoignable.</p>
+  </div>
+  <div id="lead-list"></div>
+</section>
+
+<!-- ================= Affiliation ================= -->
+<section id="v-affil" class="view" hidden>
+  <div class="ch"><div><h1>Affiliation</h1><p class="mute">Un lien par partenaire suffit : le site l'adapte à chaque ville, vol, hôtel et activité.</p></div></div>
+  <div class="ch"><h2>Vos résultats Travelpayouts</h2><div class="acts"><div class="chips" id="tp-days" role="group" aria-label="Période"><button class="chip" data-d="7" aria-pressed="false">7 jours</button><button class="chip" data-d="30" aria-pressed="true">30 jours</button><button class="chip" data-d="90" aria-pressed="false">90 jours</button></div></div></div>
+  <div id="tp" aria-live="polite"></div>
+  <h2>Vos liens</h2>
+  <div class="card" style="overflow-x:auto"><table class="tbl"><thead><tr><th>Partenaire</th><th>État</th><th>À faire</th><th></th></tr></thead><tbody id="aff-list"></tbody></table>
+  <p class="mute small">« Branché » veut dire que le lien a le bon format. Seul votre compte partenaire confirme qu'un clic ou une commission est bien enregistré.</p></div>
+</section>
+
+<!-- ================= Articles ================= -->
+<section id="v-articles" class="view" hidden>
+  <div class="ch"><div><h1>Articles du blog</h1><p class="mute">Écrivez, traduisez et publiez vos articles ici. « Mettre en ligne » reconstruit le site : les pages sont prêtes pour Google en 1 à 2 minutes.</p></div>
+    <div class="acts"><button class="btn" type="button" data-new-article>+ Nouvel article</button><button class="btn alt" type="button" id="st-publish">Mettre le site à jour</button></div></div>
+  <p class="pubmsg" id="st-pubmsg" role="status" hidden></p>
+  <div class="kpis" id="art-kpis"></div>
+
+  <div class="card editor" id="st-editor" hidden>
+    <div class="ch"><h2 id="ed-h">Nouvel article</h2><button class="lnk" type="button" id="ed-close">Fermer</button></div>
+    <div class="ed-top">
+      <div class="fld"><label>Titre<input id="ed-title" maxlength="160" placeholder="Ex. Week-end à Chefchaouen : le guide"></label><span class="cnt" id="ed-url"></span></div>
+      <div class="fld"><label>Date<input id="ed-date" type="date"></label><span class="cnt">Une date future programme la publication.</span></div>
+    </div>
+    <div class="fld"><span class="lbl">Image (PNG ou JPEG)</span>
+      <label class="drop" id="ed-drop"><input type="file" id="ed-file" accept="image/png,image/jpeg"><img id="ed-thumb" alt="" hidden><span id="ed-droptxt">Cliquez ici ou glissez une image (PNG ou JPEG)</span></label>
+      <button class="lnk danger" type="button" id="ed-imgdel" hidden>Retirer l'image</button></div>
+    <div class="fld"><span class="lbl">Texte de l'article</span>
+      <div class="tools" role="toolbar" aria-label="Mise en forme">
+        <button type="button" data-md="## ">Titre</button><button type="button" data-md="### ">Sous-titre</button><button type="button" data-wrap="**">Gras</button><button type="button" data-md="- ">Liste</button>
+        <span class="sp"></span><button type="button" id="ed-prev" aria-pressed="false">Aperçu</button>
+      </div>
+      <textarea id="ed-body" rows="18" spellcheck="true" aria-label="Texte de l'article" placeholder="Écrivez ici. Une ligne vide sépare les paragraphes."></textarea>
+      <div class="preview" id="ed-preview" hidden></div></div>
+    <div class="ed-foot">
+      <button class="btn" type="button" id="ed-pub">Publier</button>
+      <button class="btn alt" type="button" id="ed-draft">Enregistrer en brouillon</button>
+      <span class="mute small" id="ed-msg" role="status"></span>
+      <span class="sp"></span>
+      <button class="lnk danger" type="button" id="ed-del" hidden>Supprimer l'article</button>
+    </div>
+  </div>
+
+  <div class="card"><h2>Vos articles</h2><div id="st-list"></div></div>
+  <div class="card"><h2>Guides et articles du site</h2><div id="art-list"></div><p class="mute small" id="art-gen"></p></div>
+</section>
+
+<!-- ================= Statistiques ================= -->
+<section id="v-stats" class="view" hidden>
+  <div class="ch"><div><h1>Performance du site</h1><p class="mute">Pages vues, clics vers les partenaires, demandes et newsletter, mesurés sans cookie par votre back-office.</p></div>
+    <div class="acts"><div class="chips" id="an-days" role="group" aria-label="Période"><button class="chip" data-d="7" aria-pressed="false">7 jours</button><button class="chip" data-d="30" aria-pressed="true">30 jours</button><button class="chip" data-d="90" aria-pressed="false">90 jours</button></div><button class="btn alt" type="button" id="an-reload">Actualiser</button></div></div>
+  <div id="an" aria-live="polite"></div>
+  <h2 class="sep">Google Analytics et Search Console (facultatif)</h2>
+  <div id="looker"></div>
+  <div class="grid3" id="shortcuts"></div>
+</section>
+</main>
+
+<script src="../assets/affiliates.js"></script>
+<script src="config.js"></script>
+<script src="dashboard.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>

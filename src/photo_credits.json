@@ -1,0 +1,530 @@
+{
+ "bakou": {
+  "file": "File:Vista de Baku, Azerbaiyán, 2016-09-26, DD 138.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Vista_de_Baku,_Azerbaiy%C3%A1n,_2016-09-26,_DD_138.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Diego Delso"
+ },
+ "bali": {
+  "file": "File:Brantan Bali Pura-Ulun-Danu-Bratan-01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Brantan_Bali_Pura-Ulun-Danu-Bratan-01.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "CEphoto, Uwe Aranas"
+ },
+ "bangkok": {
+  "file": "File:Templo Wat Arun, Bangkok, Tailandia, 2013-08-22, DD 30.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Templo_Wat_Arun,_Bangkok,_Tailandia,_2013-08-22,_DD_30.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Diego Delso"
+ },
+ "caraibes": {
+  "file": "File:El Amor Beach, Coche Island (4).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:El_Amor_Beach,_Coche_Island_(4).jpg",
+  "license": "CC0",
+  "author": "Wilfredo Rodríguez (Wilfredor)"
+ },
+ "dakar": {
+  "file": "File:Au pieds du monument de la renaissance africaine.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Au_pieds_du_monument_de_la_renaissance_africaine.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Bigfall91"
+ },
+ "djeddah": {
+  "file": "File:Jeddah Waterfront, Western Saudi Arabia (2026).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Jeddah_Waterfront,_Western_Saudi_Arabia_(2026).jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Unknown author"
+ },
+ "doha": {
+  "file": "File:Doha Skyline 10.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Doha_Skyline_10.jpg",
+  "license": "CC BY 4.0",
+  "author": "Zairon"
+ },
+ "fes": {
+  "file": "File:Medina of Fes, Marocco.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Medina_of_Fes,_Marocco.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Petar Milošević"
+ },
+ "h-barcelone": {
+  "file": "File:Hotel Majestic - 20230324 193430.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hotel_Majestic_-_20230324_193430.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Pere López Brosa"
+ },
+ "h-city": {
+  "file": "File:Restaurant room of Amantaka luxury Resort & Hotel in Luang Prabang Laos.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Basile Morin"
+ },
+ "h-dubai": {
+  "file": "File:Dubai - JW Marriot marquis Dubai - Outdoor Swimming Pool 6th floor - JW ماريوت ماركيز دبي - حوض سباحة داخلي 6th الكلمة - panoramio (1).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dubai_-_JW_Marriot_marquis_Dubai_-_Outdoor_Swimming_Pool_6th_floor_-_JW_%D9%85%D8%A7%D8%B1%D9%8A%D9%88%D8%AA_%D9%85%D8%A7%D8%B1%D9%83%D9%8A%D8%B2_%D8%AF%D8%A8%D9%8A_-_%D8%AD%D9%88%D8%B6_%D8%B3%D8%A8%D8%A7%D8%AD%D8%A9_%D8%AF%D8%A7%D8%AE%D9%84%D9%8A_6th_%D8%A7%D9%84%D9%83%D9%84%D9%85%D8%A9_-_panoramio_(1).jpg",
+  "license": "CC BY 3.0",
+  "author": "giggel"
+ },
+ "h-istanbul": {
+  "file": "File:Four Seasons Sultanahmet March 2008b.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Four_Seasons_Sultanahmet_March_2008b.JPG",
+  "license": "CC BY-SA 4.0",
+  "author": "Gryffindor"
+ },
+ "h-mer": {
+  "file": "File:Chalets facing the seaside and swimming pool.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chalets_facing_the_seaside_and_swimming_pool.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Cerevisae"
+ },
+ "h-desert": {
+  "file": "File:Berber camp at Merzouga - Flickr - gailhampshire (1).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Berber_camp_at_Merzouga_-_Flickr_-_gailhampshire_(1).jpg",
+  "license": "CC BY 2.0",
+  "author": "gailhampshire from Cradley, Malvern, U.K"
+ },
+ "h-paris": {
+  "file": "File:The view from my room Hotel InterContinental Paris Le Grand - panoramio.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:The_view_from_my_room_Hotel_InterContinental_Paris_Le_Grand_-_panoramio.jpg",
+  "license": "CC BY 3.0",
+  "author": "7777777kz"
+ },
+ "h-riad": {
+  "file": "File:Riad in Fez (lookup up) (2351328862).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Riad_in_Fez_(lookup_up)_(2351328862).jpg",
+  "license": "CC BY-SA 2.0",
+  "author": "Christopher Fraser from London, UK"
+ },
+ "hong-kong": {
+  "file": "File:International Commerce Centre on Victoria Harbour.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:International_Commerce_Centre_on_Victoria_Harbour.jpg",
+  "license": "CC0",
+  "author": "Wilfredo Rodríguez (Wilfredor)"
+ },
+ "kuala-lumpur": {
+  "file": "File:The Twins SE Asia 2019 (49171985716).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Twins_SE_Asia_2019_(49171985716).jpg",
+  "license": "CC BY 2.0",
+  "author": "James Kerwin from Tbilisi"
+ },
+ "le-caire": {
+  "file": "File:All Gizah Pyramids.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg",
+  "license": "CC BY-SA 2.0",
+  "author": "Ricardo Liberato"
+ },
+ "londres": {
+  "file": "File:Tower Bridge London Dusk Feb 2006.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tower_Bridge_London_Dusk_Feb_2006.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Diliff"
+ },
+ "madrid": {
+  "file": "File:Palacio de Comunicaciones - 47.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Palacio_de_Comunicaciones_-_47.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Carlos Delgado"
+ },
+ "maldives": {
+  "file": "File:Diamonds Thudufushi Beach and Water Villas, May 2017 -09.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Diamonds_Thudufushi_Beach_and_Water_Villas,_May_2017_-09.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Martin Falbisoner"
+ },
+ "maurice": {
+  "file": "File:Mauritius beach.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mauritius_beach.jpg",
+  "license": "CC0",
+  "author": "Dennis Sylvester Hurd"
+ },
+ "medine": {
+  "file": "File:Umbrellas at Prophet's Mosque in Medina.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Umbrellas_at_Prophet%27s_Mosque_in_Medina.jpg",
+  "license": "CC BY 2.0",
+  "author": "Ahmed Sadoon"
+ },
+ "nador": {
+  "file": "File:Lagune Marchica.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lagune_Marchica.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Houssain tork"
+ },
+ "nairobi": {
+  "file": "File:Buffalo Nairobi Skyline Savannah Kenya May19 R1600769.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Buffalo_Nairobi_Skyline_Savannah_Kenya_May19_R1600769.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "This Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, but please mention me as the author.  I would"
+ },
+ "petra": {
+  "file": "File:Al-Khazneh (The Treasury) 2, Petra, Jordan.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Al-Khazneh_(The_Treasury)_2,_Petra,_Jordan.jpg",
+  "license": "CC BY 4.0",
+  "author": "Vyacheslav Argenberg"
+ },
+ "rabat": {
+  "file": "File:Hassan Tower 01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hassan_Tower_01.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Bernard Gagnon"
+ },
+ "rio": {
+  "file": "File:Sugarloaf Cable Car viewed from Rio de Janeiro, Brazil.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sugarloaf_Cable_Car_viewed_from_Rio_de_Janeiro,_Brazil.jpg",
+  "license": "CC0",
+  "author": "Wilfredo Rodríguez (Wilfredor)"
+ },
+ "rome": {
+  "file": "File:Colosseum in Rome-April 2007-1- copie 2B.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome-April_2007-1-_copie_2B.jpg",
+  "license": "CC BY-SA 2.5",
+  "author": "Diliff"
+ },
+ "singapour": {
+  "file": "File:ArtScience Museum, Marina Bay Sands, Singapore.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:ArtScience_Museum,_Marina_Bay_Sands,_Singapore.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Basile Morin"
+ },
+ "tanger": {
+  "file": "File:Ancien Medina, Tangier, Morocco - panoramio (14).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ancien_Medina,_Tangier,_Morocco_-_panoramio_(14).jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "logopop"
+ },
+ "zanzibar": {
+  "file": "File:White sandy beach at Nungwi, Zanzibar.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:White_sandy_beach_at_Nungwi,_Zanzibar.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "ObonyoML"
+ },
+ "blog-aeroports-du-maroc-guide": {
+  "file": "File:Entrance of the Airport of Marrakech.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Entrance_of_the_Airport_of_Marrakech.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Reda Kerbush"
+ },
+ "blog-agadir-taghazout-soleil-surf": {
+  "file": "File:Agadir beach 1989.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Agadir_beach_1989.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "JopkeB"
+ },
+ "blog-arrivee-a-l-hotel-ce-qu-il-faut-savoir": {
+  "file": "File:Reception lounge at Amantaka luxury Resort & Hotel at blue hour in Luang Prabang Laos.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Reception_lounge_at_Amantaka_luxury_Resort_%26_Hotel_at_blue_hour_in_Luang_Prabang_Laos.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Basile Morin"
+ },
+ "blog-appartement-ou-hotel": {
+  "file": "File:Living room in apartment of Condomínio do Edifício Zaher, Le Blond, Rio de Janeiro, Brazil.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Living_room_in_apartment_of_Condom%C3%ADnio_do_Edif%C3%ADcio_Zaher,_Le_Blond,_Rio_de_Janeiro,_Brazil.jpg",
+  "license": "CC0",
+  "author": "Wilfredo Rodríguez (Wilfredor)"
+ },
+ "blog-assurance-voyage-comment-choisir": {
+  "file": "File:Airport - Flickr - hernanpba.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Airport_-_Flickr_-_hernanpba.jpg",
+  "license": "CC BY-SA 2.0",
+  "author": "Hernán Piñera from Marbella"
+ },
+ "blog-bali-10-jours-itineraire": {
+  "file": "File:Rice terraces, Bali.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Rice_terraces,_Bali.jpg",
+  "license": "CC BY 4.0",
+  "author": "Vyacheslav Argenberg"
+ },
+ "blog-billet-avion-pas-cher-maroc": {
+  "file": "File:Royal Air Maroc Boeing 787-8 CN-RGC MD3.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Royal_Air_Maroc_Boeing_787-8_CN-RGC_MD3.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Acroterion"
+ },
+ "blog-budget-croisiere-depenses-a-bord": {
+  "file": "File:Seabourn Quest (ship), Sète, Hérault 01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Seabourn_Quest_(ship),_S%C3%A8te,_H%C3%A9rault_01.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Christian Ferrer"
+ },
+ "blog-chefchaouen-2-jours": {
+  "file": "File:Inhabitants of the blue city 3.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Inhabitants_of_the_blue_city_3.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Sergey Pesterev"
+ },
+ "blog-choisir-le-quartier-de-son-hotel": {
+  "file": "File:Viborg by night 2014-11-04 exposure fused.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Viborg_by_night_2014-11-04_exposure_fused.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Slaunger"
+ },
+ "blog-choisir-sa-cabine-de-croisiere": {
+  "file": "File:Balconies Cruise Ship Southampton 2016.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Balconies_Cruise_Ship_Southampton_2016.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Kyriondaniel"
+ },
+ "blog-compagnies-low-cost-depuis-le-maroc": {
+  "file": "File:Boarding Ryanair Boeing 737.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Boarding_Ryanair_Boeing_737.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Davidi Vardi"
+ },
+ "blog-croisiere-canaries-hiver": {
+  "file": "File:Teide Canadas.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Teide_Canadas.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Ingo Mehling"
+ },
+ "blog-croisiere-en-couple-itineraire-romantique": {
+  "file": "File:Restaurant at sunset, Fira, Santorini, Greece (approx. GPS location) julesvernex2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Restaurant_at_sunset,_Fira,_Santorini,_Greece_(approx._GPS_location)_julesvernex2.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Jules Verne Times Two"
+ },
+ "blog-croisiere-en-famille-avec-enfants": {
+  "file": "File:Norwegian Epic water chute 2.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Norwegian_Epic_water_chute_2.JPG",
+  "license": "CC BY-SA 3.0",
+  "author": "This image photographed by Brian Burnell with permission was uploaded to Commons by George Hutchinson.To see his entire "
+ },
+ "blog-croisiere-fjords-norvege": {
+  "file": "File:Geirangerfjord from Ørnesvingen, 2013 June.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Geirangerfjord_from_%C3%98rnesvingen,_2013_June.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Ximonic (Simo Räsänen)"
+ },
+ "blog-croisiere-halal-priere-ramadan": {
+  "file": "File:Iftar dates selection.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Iftar_dates_selection.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Dashauvarkina8"
+ },
+ "blog-croisiere-mediterranee-meilleures-escales": {
+  "file": "File:Dubrovnik Old Town 1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dubrovnik_Old_Town_1.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "kallerna"
+ },
+ "blog-croisieres-escale-au-maroc": {
+  "file": "File:View from the Medina of Tangier to the Iberia district 2026-11-17 1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:View_from_the_Medina_of_Tangier_to_the_Iberia_district_2026-11-17_1.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Gugganij"
+ },
+ "blog-doha-escale-48-heures": {
+  "file": "File:Souq Waqif, Doha, Catar, 2013-08-05, DD 107.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Souq_Waqif,_Doha,_Catar,_2013-08-05,_DD_107.JPG",
+  "license": "CC BY-SA 3.0",
+  "author": "Diego Delso"
+ },
+ "blog-embarquement-croisiere-jour-j": {
+  "file": "File:Christina O gangway and Lifeboat 2 Port of Rhodes 1 August 2025.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Christina_O_gangway_and_Lifeboat_2_Port_of_Rhodes_1_August_2025.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Pjotr Mahhonin"
+ },
+ "blog-enregistrement-en-ligne-carte-embarquement": {
+  "file": "File:Check in Kiosks at London City Airport 2025-01-23.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Check_in_Kiosks_at_London_City_Airport_2025-01-23.jpg",
+  "license": "CC BY-SA 2.0",
+  "author": "DaveLevy"
+ },
+ "blog-fes-2-jours-medina": {
+  "file": "File:Bab Bou Jeloud Frame Minaret Fes Nov25 A7CR 09127-8 HDR3.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bab_Bou_Jeloud_Frame_Minaret_Fes_Nov25_A7CR_09127-8_HDR3.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "This Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, but please mention me as the author.  I would"
+ },
+ "blog-hotel-pour-famille-criteres": {
+  "file": "File:Swimming pool of Khan Pool Suite in Amantaka luxury Resort & Hotel in Luang Prabang Laos.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Swimming_pool_of_Khan_Pool_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Basile Morin"
+ },
+ "blog-hotels-halal-friendly": {
+  "file": "File:Citadel of Alanya Castle (Foreground), Kleopatra Beach (Background), Alanya, Türkiye, 2024.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Citadel_of_Alanya_Castle_(Foreground),_Kleopatra_Beach_(Background),_Alanya,_T%C3%BCrkiye,_2024.jpg",
+  "license": "CC0",
+  "author": "Julian Lupyan"
+ },
+ "blog-istanbul-5-jours-itineraire": {
+  "file": "File:Hagia Sophia Mars 2013.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_Mars_2013.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Arild Vågen"
+ },
+ "blog-le-caire-4-jours-pyramides": {
+  "file": "File:Giza Pyramids during \"Forever is Now\" exhibition.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Giza_Pyramids_during_%22Forever_is_Now%22_exhibition.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Mona Hassan Abo-Abda"
+ },
+ "blog-lire-les-avis-hotel": {
+  "file": "File:Bed in hotel room 2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bed_in_hotel_room_2.jpg",
+  "license": "CC0",
+  "author": "Kurt Kaiser"
+ },
+ "blog-meilleure-periode-croisiere-par-destination": {
+  "file": "File:White Sea–Baltic Canal. Cruise ship A. S. Popov P7120615 2200.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:White_Sea%E2%80%93Baltic_Canal._Cruise_ship_A._S._Popov_P7120615_2200.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Alexxx1979"
+ },
+ "blog-pays-sans-visa-marocains": {
+  "file": "File:Ukraine entry stamp Boryspil.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ukraine_entry_stamp_Boryspil.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Cpenyak787"
+ },
+ "blog-petra-wadi-rum-jordanie": {
+  "file": "File:The Monastery, Petra, Jordan8.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Monastery,_Petra,_Jordan8.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Diego Delso"
+ },
+ "blog-quand-reserver-billet-avion": {
+  "file": "File:Shree Airlines De Havilland Canada Dash 8-400 aircraft - (9N-ANE) Taking off from Tribhuvan International Airport (TIA)-070A2297.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Shree_Airlines_De_Havilland_Canada_Dash_8-400_aircraft_-_(9N-ANE)_Taking_off_from_Tribhuvan_International_Airport_(TIA)-070A2297.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Bijay Chaurasia"
+ },
+ "blog-retard-annulation-vol-vos-droits": {
+  "file": "File:Bergen Airport Flesland, Norway 2019-11-21 Passengers waiting Gate B16 B17 Widerøe Counter Screens Seating (utgang, avgangshall) etcDSC01019.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bergen_Airport_Flesland,_Norway_2019-11-21_Passengers_waiting_Gate_B16_B17_Wider%C3%B8e_Counter_Screens_Seating_(utgang,_avgangshall)_etcDSC01019.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Wolfmann"
+ },
+ "blog-riad-ou-hotel-au-maroc": {
+  "file": "File:Riad Layalina Fes Patio and Pool 02.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Riad_Layalina_Fes_Patio_and_Pool_02.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Riad Layalina"
+ },
+ "blog-singapour-3-jours": {
+  "file": "File:Puente Helix, museo ArtScience y hotel Marina Bay Sands, Marina Bay, Singapur, 2023-08-17, DD 67-69 HDR.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Puente_Helix,_museo_ArtScience_y_hotel_Marina_Bay_Sands,_Marina_Bay,_Singapur,_2023-08-17,_DD_67-69_HDR.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Diego Delso"
+ },
+ "blog-visa-documents-croisiere-marocains": {
+  "file": "File:Three Cruise Ships and two sailing ships (40523195091).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Three_Cruise_Ships_and_two_sailing_ships_(40523195091).jpg",
+  "license": "CC BY 2.0",
+  "author": "Mike McBey"
+ },
+ "blog-visa-thailande-marocains": {
+  "file": "File:Temple of the Emerald Buddha.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Temple_of_the_Emerald_Buddha.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Nawit science"
+ },
+ "blog-vol-direct-ou-avec-escale": {
+  "file": "File:İstanbul Havalimanı Airport 2019 16.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%C4%B0stanbul_Havaliman%C4%B1_Airport_2019_16.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Arne Müseler"
+ },
+ "blog-bagage-cabine-compagnies-low-cost": {
+  "file": "File:Paris Air Show 2019, Le Bourget (SIAE1097).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Paris_Air_Show_2019,_Le_Bourget_(SIAE1097).jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Matti Blume"
+ },
+ "blog-barcelone-week-end": {
+  "file": "File:Sagrada Familia March 2015-10a.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sagrada_Familia_March_2015-10a.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Alvesgaspar"
+ },
+ "blog-croisiere-caraibes-depuis-le-maroc": {
+  "file": "File:Cruise Ships Port Everglades Hollywood Florida.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cruise_Ships_Port_Everglades_Hollywood_Florida.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "EgorovaSvetlana"
+ },
+ "blog-croisiere-golfe-dubai-hiver": {
+  "file": "File:Sheikh Zayed Grand Mosque @ Abu Dhabi (15856602738).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sheikh_Zayed_Grand_Mosque_@_Abu_Dhabi_(15856602738).jpg",
+  "license": "CC BY 2.0",
+  "author": "Guilhem Vellut from Annecy, France"
+ },
+ "blog-croisiere-iles-grecques": {
+  "file": "File:Windmills in Mykonos 02.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Windmills_in_Mykonos_02.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Bernard Gagnon"
+ },
+ "blog-croisiere-sur-le-nil-louxor-assouan": {
+  "file": "File:Aswan Nile R67.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Aswan_Nile_R67.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Marc Ryckaert"
+ },
+ "blog-dakar-4-jours-senegal": {
+  "file": "File:Lac Rose in Senegal.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lac_Rose_in_Senegal.jpg",
+  "license": "CC BY-SA 2.0",
+  "author": "Arnault"
+ },
+ "blog-dotation-touristique-maroc-2026": {
+  "file": "File:Back 100 Dirham.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Back_100_Dirham.jpg",
+  "license": "CC BY 2.0",
+  "author": "Michelle Ward"
+ },
+ "blog-dubai-4-jours-itineraire": {
+  "file": "File:Dubai Creek from an abra 3.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dubai_Creek_from_an_abra_3.jpg",
+  "license": "Public domain",
+  "author": "CT Cooper"
+ },
+ "blog-excursions-croisiere-reserver-ou-visiter-seul": {
+  "file": "File:Forum (Pompeii) and the Vesuvio.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Forum_(Pompeii)_and_the_Vesuvio.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Commonists"
+ },
+ "blog-hotel-lune-de-miel-criteres": {
+  "file": "File:Overwater bungalows Avillion Resort (6349811210).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Overwater_bungalows_Avillion_Resort_(6349811210).jpg",
+  "license": "CC BY 2.0",
+  "author": "Simon_sees from Australia"
+ },
+ "blog-kuala-lumpur-malaisie-sans-visa": {
+  "file": "File:2016 Kuala Lumpur, Petronas Towers (27).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:2016_Kuala_Lumpur,_Petronas_Towers_(27).jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Marcin Konsek"
+ },
+ "blog-maldives-petit-budget": {
+  "file": "File:Maafushi island.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Maafushi_island.jpg",
+  "license": "CC BY 2.0",
+  "author": "Nattu from Male', Maldives"
+ },
+ "blog-maurice-voyage-de-noces": {
+  "file": "File:Le Morne Peninsula in Mauritius (53697779236).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Le_Morne_Peninsula_in_Mauritius_(53697779236).jpg",
+  "license": "CC BY 2.0",
+  "author": "\"dronepicr\""
+ },
+ "blog-merzouga-3-jours-itineraire": {
+  "file": "File:Erg Chebbi sunset.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Erg_Chebbi_sunset.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Thomas Fuhrmann"
+ },
+ "blog-paris-4-jours-premier-voyage": {
+  "file": "File:Paris, Sacré-Cœur de Montmartre -- 2014 -- 1193.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Paris,_Sacr%C3%A9-C%C5%93ur_de_Montmartre_--_2014_--_1193.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Dietmar Rabich"
+ },
+ "blog-premier-voyage-en-avion-guide": {
+  "file": "File:Aerial view of clouds from airplane window (229).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_clouds_from_airplane_window_(229).jpg",
+  "license": "CC0",
+  "author": "Gkm563"
+ }
+}

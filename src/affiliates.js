@@ -1,0 +1,120 @@
+/* =====================================================================
+   VOYAGY – LIENS AFFILIÉS ET RÉGLAGES (le seul fichier à modifier)
+   ---------------------------------------------------------------------
+   UN SEUL LIEN PAR PARTENAIRE suffit. Pour chaque partenaire :
+   1. Travelpayouts > votre projet > le partenaire > créer un lien.
+   2. Demandez le lien LONG (pas le lien raccourci) : il contient « u= ».
+   3. Collez-le entre les guillemets ci-dessous, puis republiez le site.
+   Le site l'adapte tout seul à chaque ville, vol, hôtel ou activité.
+   Vérification : ouvrez /admin/ > « Affiliation ».
+   Suivi : chaque lien Travelpayouts porte un SubID « langue__page__bouton », ajouté tout seul.
+   Pour le lire : Travelpayouts > Reports > Performance > grouper par SubID.
+   Vide = le bouton fonctionne, mais SANS commission.
+   ===================================================================== */
+window.VOYAGY = {
+  partners: {
+    aviasales: "",      // Vols
+    booking: "",        // Hôtels
+    getyourguide: "",   // Activités
+    airalo: "",         // eSIM
+    klook: "",          // Activités Asie / Europe
+    discovercars: "",   // Voitures (Discover Cars)
+    kiwitaxi: "",       // Transferts avec chauffeur (Kiwitaxi)
+    ekta: "",           // Assurance voyage (EKTA)
+    nordvpn: "",        // VPN : hors Travelpayouts (nordvpn.com/fr/affiliate). Vide = VPN caché sur le site
+    expedia: ""         // Croisières (Expedia Travel Creator : collez le lien tel quel)
+  },
+
+  // ---- White Label (recherche de vols sous votre nom, type « Widget ») : le numéro wl_id donné par Travelpayouts
+  // (White Label > WL Web > votre widget > code : « main.js?wl_id=12345 » → collez 12345). Vide = formulaire du site.
+  whiteLabelId: "",
+
+  // Facultatif : un lien précis pour un bouton précis (il passe avant le lien du partenaire).
+  // Ex. gyg_agafay: "https://..."   Noms possibles : voir PAGES plus bas.
+  links: {},
+
+  // Coordonnées affichées sur la page Contact (laissez vide pour masquer)
+  contactEmail: "voyagymaroc@gmail.com",
+  whatsappChannel: "",
+
+  // ---- Statistiques (gratuit) : identifiant Google Analytics 4, ex. "G-XXXXXXXXXX".
+  // Vide = aucune mesure. Les visiteurs doivent d'abord accepter (bandeau en bas de page).
+  ga4Id: "",
+
+  // ---- Demandes « Planifier mon voyage » (gratuit) : adresse de votre script Google
+  // (voir integrations/google-apps-script/LISEZMOI.md), ex. "https://script.google.com/macros/s/.../exec".
+  // Les demandes arrivent dans votre Google Sheets et dans le tableau de bord /admin/.
+  leadsEndpoint: ""
+};
+
+/* ---------- Ne rien modifier sous cette ligne ---------- */
+{
+  const V = window.VOYAGY;
+  const PAGES = {
+    aviasales: ["aviasales", "https://www.aviasales.com/"],
+    gyg_marrakech: ["getyourguide", "https://www.getyourguide.com/s/?q=Marrakech"],
+    gyg_barcelone: ["getyourguide", "https://www.getyourguide.com/s/?q=Barcelona"],
+    gyg_agafay: ["getyourguide", "https://www.getyourguide.com/s/?q=Agafay"],
+    booking_marrakech: ["booking", "https://www.booking.com/searchresults.html?ss=Marrakech"],
+    booking_marseille: ["booking", "https://www.booking.com/searchresults.html?ss=Marseille"],
+    booking_genes: ["booking", "https://www.booking.com/searchresults.html?ss=Genoa"],
+    booking_barcelone: ["booking", "https://www.booking.com/searchresults.html?ss=Barcelona"],
+    airalo: ["airalo", "https://www.airalo.com/"],
+    klook: ["klook", "https://www.klook.com/"],
+    discovercars: ["discovercars", "https://www.discovercars.com/"],
+    kiwitaxi: ["kiwitaxi", "https://kiwitaxi.com/"],
+    ekta: ["ekta", "https://ektatraveling.com/"],
+    nordvpn: ["nordvpn", "https://nordvpn.com/"],
+    expedia_croisieres: ["expedia", "https://www.expedia.com/Cruises"]
+  };
+  const U = /([?&]u=)[^&#]*/;
+  const asIs = k => k === "expedia" || k === "nordvpn";   // programmes hors Travelpayouts : lien collé tel quel
+  const raw = k => String((V.partners || {})[k] || "").trim();
+  const valid = s => /^https:\/\/[^\s"'<>]+$/.test(s);
+
+  // État d'un partenaire : empty (vide), bad (pas un lien), short (sans « u= » : ne s'adapte pas aux villes), ok
+  V.state = k => { const l = raw(k); return !l ? "empty" : !valid(l) ? "bad" : asIs(k) || U.test(l) ? "ok" : "short"; };
+  // SubID Travelpayouts : lettres latines, chiffres et « _ » seulement. Lien long : marker=ID.subid ; lien court : ?sub_id=
+  const clean = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+  V.subid = place => {
+    const page = location.pathname.split("/").pop().replace(/\.html$/, "") || "index";
+    return [document.documentElement.lang, page, place].map(clean).filter(Boolean).join("__").slice(0, 100);
+  };
+  V.track = (link, place) => {
+    const id = V.subid(place);
+    if (/[?&]marker=\d+/.test(link)) return link.replace(/([?&]marker=\d+)[^&#]*/, "$1." + id);
+    if (/^https:\/\/([\w-]+\.)?tp\.(st|media)\//.test(link)) { const x = new URL(link); x.searchParams.set("sub_id", id); return x.href; }
+    return link;
+  };
+  // Adresse du partenaire transformée en lien affilié quand c'est possible
+  V.wrap = (k, url, place) => V.state(k) === "ok" && !asIs(k) ? V.track(raw(k).replace(U, (m, a) => a + encodeURIComponent(url)), place || k) : url;
+  // Lien d'un bouton nommé (data-aff)
+  V.link = key => {
+    const own = String((V.links || {})[key] || "").trim();
+    if (valid(own)) return V.track(own, key);
+    const p = PAGES[key]; if (!p) return "#";
+    const home = key === p[0] || p[0] === "expedia", st = V.state(p[0]);
+    return home && (st === "short" || asIs(p[0]) && st === "ok") ? V.track(raw(p[0]), key) : V.wrap(p[0], p[1], key);
+  };
+
+  // White Label : chargé seulement sur la page qui l'accueille
+  const wl = String(V.whiteLabelId || "").trim(), box = document.querySelector("[data-wl]");
+  V.wlOn = /^\d+$/.test(wl);
+  if (box && V.wlOn) {
+    box.hidden = false; for (const el of document.querySelectorAll("[data-wl-off]")) el.hidden = true;
+    const sc = document.createElement("script"); sc.async = true; sc.type = "module";
+    sc.src = "https://tpwgts.com/wl_web/main.js?wl_id=" + wl; document.head.appendChild(sc);
+  }
+  for (const el of document.querySelectorAll("[data-needs]")) el.hidden = V.state(el.dataset.needs) !== "ok";
+  for (const a of document.querySelectorAll("a[data-aff]")) {
+    a.href = V.link(a.dataset.aff); a.target = "_blank"; a.rel = "sponsored nofollow noopener";
+  }
+  const e = V.contactEmail, w = V.whatsappChannel;
+  for (const el of document.querySelectorAll("[data-contact=email]")) {
+    if (e) { el.textContent = e; el.href = "mailto:" + e; } else el.closest("li")?.remove();
+  }
+  for (const el of document.querySelectorAll("[data-contact=whatsapp]")) {
+    if (w) { el.href = w; el.target = "_blank"; el.rel = "noopener"; }
+    else (el.closest("[data-hide-empty]") || el).remove();
+  }
+}

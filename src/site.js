@@ -1,0 +1,304 @@
+{
+  const V = window.VOYAGY, wrap = V.wrap;
+  // Les recherches passent par un vrai lien de la page, comme un clic normal : nouvel onglet, et visible par le script Travelpayouts.
+  const go = url => {
+    const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "sponsored nofollow noopener"; a.hidden = true;
+    document.body.append(a); a.click(); setTimeout(() => a.remove(), 1000);
+  };
+  const enc = encodeURIComponent;
+  const hotel = (q, i, o, n) => wrap("booking", "https://www.booking.com/searchresults.html?ss=" + enc(q) +
+    (i ? "&checkin=" + i : "") + (o ? "&checkout=" + o : "") + "&group_adults=" + (n || 2));
+
+  // Voitures (page de la ville) et transferts (page du pays), dans la langue du visiteur quand le partenaire la propose
+  const LG = document.documentElement.lang;
+  const car = k => wrap("discovercars", "https://www.discovercars.com/" + (LG === "en" ? "" : LG + "/") + k, "voiture_" + k.split("/").pop());
+  const ride = k => wrap("kiwitaxi", "https://kiwitaxi.com/" + (LG === "ar" ? "en" : LG) + "/" + k, "transfert_" + k);
+
+  // Menu mobile
+  const b = document.getElementById("burger"), m = document.getElementById("menu");
+  if (b && m) b.addEventListener("click", () => { const o = b.getAttribute("aria-expanded") === "true"; b.setAttribute("aria-expanded", String(!o)); m.classList.toggle("open", !o); });
+
+  // Onglets de recherche
+  const tabs = [...document.querySelectorAll("[role=tab][data-tab]")];
+  const show = t => {
+    for (const x of tabs) x.setAttribute("aria-selected", String(x.dataset.tab === t));
+    for (const f of document.querySelectorAll("form.sf")) f.hidden = f.dataset.tab !== t;
+  };
+  for (const x of tabs) x.addEventListener("click", () => show(x.dataset.tab));
+
+  // Dates par défaut : dans 14 jours, 3 nuits
+  const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  const hi = document.getElementById("h-in"), ho = document.getElementById("h-out");
+  if (hi && ho) {
+    const a = new Date(); a.setDate(a.getDate() + 14); const z = new Date(a); z.setDate(z.getDate() + 3);
+    hi.value = iso(a); ho.value = iso(z); hi.min = iso(new Date());
+    hi.addEventListener("change", () => { if (ho.value <= hi.value) { const d = new Date(hi.value + "T12:00"); d.setDate(d.getDate() + 1); ho.value = iso(d); } });
+  }
+
+  const on = (id, fn) => { const f = document.getElementById(id); if (f) f.addEventListener("submit", e => { e.preventDefault(); fn(); }); };
+  const val = id => (document.getElementById(id)?.value || "").trim();
+  on("f-hotel", () => go(hotel(val("h-dest"), val("h-in"), val("h-out"), val("h-n"))));
+  on("f-act", () => go(wrap("getyourguide", "https://www.getyourguide.com/s/?q=" + enc(val("a-dest")))));
+  on("f-cruise", () => go(V.link("expedia_croisieres")));
+  const kr = document.getElementById("k-ride"), isRide = () => !!kr?.checked;
+  for (const r of document.querySelectorAll("input[name=move]")) r.addEventListener("change", () => {
+    document.getElementById("k-cityl").hidden = isRide(); document.getElementById("k-countryl").hidden = !isRide();
+    const bt = document.querySelector("#f-car .btn"); bt.textContent = isRide() ? bt.dataset.rideLabel : bt.dataset.rent;
+  });
+  on("f-car", () => go(isRide() ? ride(val("k-country")) : car(val("k-city"))));
+  on("f-esim", () => go(V.link("airalo")));
+
+  // Vols (format Aviasales : ORIG + JJMM + DEST + JJMM retour + nb adultes)
+  const flat = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[أإآ]/g, "ا").trim();
+  const code = v => {
+    const m = v.toUpperCase().match(/\(([A-Z]{3})\)\s*$/) || v.trim().toUpperCase().match(/^([A-Z]{3})$/);
+    if (m) return m[1];
+    // nom de ville tapé sans choisir dans la liste
+    const o = v.trim() && [...document.querySelectorAll("#dl-from option,#dl-to option")].find(x => flat(x.value.replace(/\s*\([A-Z]{3}\)$/, "")) === flat(v));
+    return o ? o.value.match(/\(([A-Z]{3})\)$/)[1] : "";
+  };
+  const ddmm = d => d ? d.slice(8, 10) + d.slice(5, 7) : "";
+  const flight = (o, d, out, ret, n) => wrap("aviasales", "https://www.aviasales.com/search/" + o + ddmm(out) + d + ddmm(ret) + (n || 1));
+  window.voyagyLinks = { flight, hotel };
+  const vo = document.getElementById("v-out"), vr = document.getElementById("v-ret"), rl = document.getElementById("v-retl");
+  if (vo && vr) {
+    const a = new Date(); a.setDate(a.getDate() + 21); const z = new Date(a); z.setDate(z.getDate() + 7);
+    vo.value = iso(a); vr.value = iso(z); vo.min = vr.min = iso(new Date());
+    vo.addEventListener("change", () => { if (vr.value && vr.value < vo.value) vr.value = vo.value; });
+    for (const r of document.querySelectorAll("input[name=trip]")) r.addEventListener("change", () => {
+      const ow = document.getElementById("t-ow").checked; rl.style.visibility = ow ? "hidden" : "visible"; vr.disabled = ow;
+    });
+  }
+  on("f-flight", () => {
+    const o = code(val("v-from")), d = code(val("v-to")), err = document.getElementById("v-err");
+    if (!o || !d || o === d) { err.hidden = false; return; }
+    err.hidden = true;
+    const ow = document.getElementById("t-ow").checked;
+    go(flight(o, d, val("v-out"), ow ? "" : val("v-ret"), val("v-n")));
+  });
+  for (const a of document.querySelectorAll("[data-route]")) {
+    const [o, d] = a.dataset.route.split("-");
+    const x = new Date(); x.setDate(x.getDate() + 30); const y = new Date(x); y.setDate(y.getDate() + 7);
+    a.href = flight(o, d, iso(x), iso(y), 1); a.target = "_blank"; a.rel = "sponsored nofollow noopener";
+  }
+
+  // Villes populaires
+  for (const a of document.querySelectorAll("[data-q]")) a.addEventListener("click", e => {
+    e.preventDefault(); const q = a.dataset.q;
+    const active = document.querySelector("[role=tab][aria-selected=true]")?.dataset.tab || "hotel";
+    const label = a.dataset.label || q;
+    if (active === "flight" && a.dataset.iata) { document.getElementById("v-to").value = label + " (" + a.dataset.iata + ")"; }
+    else if (active === "car") {
+      const o = !isRide() && [...document.getElementById("k-city").options].find(x => x.value.endsWith("/" + q.toLowerCase()));
+      if (o) o.selected = true;
+    }
+    else if (active === "act") { document.getElementById("a-dest").value = label; } else { show("hotel"); document.getElementById("h-dest").value = label; }
+  });
+  for (const a of document.querySelectorAll("[data-act]")) {
+    a.href = wrap("getyourguide", "https://www.getyourguide.com/s/?q=" + enc(a.dataset.act)); a.target = "_blank"; a.rel = "sponsored nofollow noopener";
+  }
+  for (const a of document.querySelectorAll("a[data-car],a[data-ride]")) {
+    a.href = a.dataset.car ? car(a.dataset.car) : ride(a.dataset.ride); a.target = "_blank"; a.rel = "sponsored nofollow noopener";
+  }
+  for (const a of document.querySelectorAll("[data-city]")) {
+    a.href = hotel(a.dataset.city); a.target = "_blank"; a.rel = "sponsored nofollow noopener";
+  }
+}
+
+/* ===== Version moderne ===== */
+{
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Header qui rétrécit
+  const hdr = document.querySelector("header.top");
+  const onScroll = () => hdr && hdr.classList.toggle("small", scrollY > 40);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  // Carrousels
+  for (const b of document.querySelectorAll(".cnav button")) b.addEventListener("click", () => {
+    const t = document.getElementById(b.dataset.for); if (!t) return;
+    const step = (t.firstElementChild?.getBoundingClientRect().width || 280) + 18;
+    t.scrollBy({ left: step * Number(b.dataset.dir) * (document.dir === "rtl" ? -1 : 1), behavior: reduce ? "auto" : "smooth" });
+  });
+  for (const t of document.querySelectorAll(".track")) t.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); t.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * 300 }); }
+  });
+  // Navigation mobile : page active
+  const here = location.pathname.split("/").pop() || "index.html";
+  for (const a of document.querySelectorAll(".bnav a")) if (a.getAttribute("href") === here) a.setAttribute("aria-current", "page");
+  // Apparition au défilement
+  if (!reduce && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("js");
+    const els = document.querySelectorAll(".steps li, .posts>*");
+    const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }, { rootMargin: "0px 0px -8% 0px" });
+    els.forEach((el, i) => { el.setAttribute("data-rv", ""); el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
+  }
+}
+
+/* ===== En-tête : langue + onglets par ancre ===== */
+{
+  const lb = document.getElementById("langbtn"), lm = document.getElementById("langmenu");
+  if (lb && lm) {
+    lb.addEventListener("click", e => { e.stopPropagation(); const o = lm.hidden; lm.hidden = !o; lb.setAttribute("aria-expanded", String(o)); });
+    document.addEventListener("click", () => { lm.hidden = true; lb.setAttribute("aria-expanded", "false"); });
+  }
+  const MAP = { vols: "flight", "recherche-hotels": "hotel", activites: "act", voitures: "car", esim: "esim", croisieres: "cruise" };
+  const openTab = () => {
+    const t = MAP[location.hash.slice(1)]; const s = document.getElementById("search");
+    if (!t || !s) return;
+    document.getElementById("tab-" + t)?.click();
+    s.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+  };
+  addEventListener("hashchange", openTab); if (location.hash) setTimeout(openTab, 50);
+  const m = document.getElementById("menu");
+  if (m) for (const a of m.querySelectorAll("a")) a.addEventListener("click", () => { m.classList.remove("open"); document.getElementById("burger")?.setAttribute("aria-expanded", "false"); });
+}
+
+/* ===== Langue : mémoriser le choix ===== */
+{
+  const KEY = "voyagy-lang", LANGS = ["fr", "ar", "en", "es"];
+  const store = { get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } },
+                  set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} } };
+  for (const a of document.querySelectorAll("[data-setlang]")) a.addEventListener("click", () => store.set(a.dataset.setlang));
+  // Retour sur le site depuis l'extérieur (lien, favori) : on rouvre la langue choisie la dernière fois.
+  // Aucune détection automatique : les moteurs de recherche voient toujours chaque langue à sa propre adresse.
+  const cur = document.documentElement.lang, saved = store.get();
+  let internal = false; try { internal = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+  if (saved && saved !== cur && LANGS.includes(saved) && !internal && !/[?&]lang=keep/.test(location.search)) {
+    const alt = document.querySelector('[data-setlang="' + saved + '"]');
+    if (alt) location.replace(alt.href + location.hash);
+  }
+}
+
+/* ===== Blog : filtre par thème ===== */
+{
+  const chips = document.querySelectorAll(".chips .chip"), posts = document.querySelectorAll(".blist .bpost"), empty = document.querySelector(".bempty");
+  for (const c of chips) c.addEventListener("click", () => {
+    for (const x of chips) x.setAttribute("aria-pressed", String(x === c));
+    let n = 0;
+    for (const p of posts) { const show = !c.dataset.filter || p.dataset.cat === c.dataset.filter; p.hidden = !show; if (show) n++; }
+    if (empty) empty.hidden = n > 0;
+  });
+}
+
+/* ===== Mesure d'audience (Google Analytics 4, seulement après accord) ===== */
+{
+  const V = window.VOYAGY || {}, id = (V.ga4Id || "").trim(), KEY = "voyagy-consent";
+  const get = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+  const set = v => { try { localStorage.setItem(KEY, v); } catch (e) {} };
+  const load = () => {
+    if (window.gtag) return;
+    const s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date()); gtag("config", id, { anonymize_ip: true });
+  };
+  if (id) {
+    const c = get();
+    if (c === "yes") load();
+    else if (c !== "no") {
+      const b = document.body.dataset, bar = document.createElement("div");
+      bar.className = "consent"; bar.setAttribute("role", "dialog");
+      bar.innerHTML = '<p></p><div><button type="button" class="btn" data-c="yes"></button><button type="button" class="btn alt" data-c="no"></button></div>';
+      bar.querySelector("p").textContent = b.consent || "";
+      bar.querySelector('[data-c=yes]').textContent = b.consentYes || "OK";
+      bar.querySelector('[data-c=no]').textContent = b.consentNo || "Non";
+      bar.addEventListener("click", e => { const v = e.target.dataset && e.target.dataset.c; if (!v) return; set(v); bar.remove(); if (v === "yes") load(); });
+      document.body.appendChild(bar);
+    }
+  }
+  // Événements utiles au tableau de bord : clics vers les partenaires, recherches, demandes
+  // + mesure anonyme Voyagy (back-office Google Sheets) : sans cookie, sans identifiant, sans adresse IP
+  const ep = (V.leadsEndpoint || "").trim(), T = { page_view: "view", affiliate_click: "click", partner_search: "search", generate_lead: "lead", sign_up: "newsletter" };
+  const src = (() => {
+    try { const u = new URLSearchParams(location.search).get("utm_source"); if (u) return u.slice(0, 40);
+      const r = document.referrer && new URL(document.referrer).hostname.replace(/^www\./, ""); return r && r !== location.hostname ? r : "direct"; } catch (e) { return "direct"; }
+  })();
+  const own = (name, p) => {
+    if (!ep || !T[name] || /^\/admin\//.test(location.pathname) || navigator.webdriver) return;
+    const x = { t: T[name], p: location.pathname.replace(/(index)?\.html$/, ""), l: document.documentElement.lang, pa: (p && (p.partner || p.search_type || p.method)) || "", it: (p && (p.item || p.destination)) || "", s: src, d: matchMedia("(max-width:760px)").matches ? "m" : "o" };
+    const body = JSON.stringify({ action: "track", e: [x] });
+    try { if (!(navigator.sendBeacon && navigator.sendBeacon(ep, new Blob([body], { type: "text/plain;charset=utf-8" })))) fetch(ep, { method: "POST", body, keepalive: true, mode: "no-cors" }); } catch (e) {}
+  };
+  const ev = (name, p) => { own(name, p); if (window.gtag) gtag("event", name, Object.assign({ language: document.documentElement.lang, page_path: location.pathname }, p)); };
+  own("page_view");
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("[data-aff],[data-route],[data-city],[data-act],a[data-car],a[data-ride]");
+    if (a) ev("affiliate_click", { partner: a.dataset.aff || (a.dataset.route ? "aviasales" : a.dataset.act ? "getyourguide" : a.dataset.car ? "discovercars" : a.dataset.ride ? "kiwitaxi" : "booking"), item: a.dataset.aff || a.dataset.car || a.dataset.ride || a.dataset.route || a.dataset.act || a.dataset.city });
+  });
+  for (const f of document.querySelectorAll("form.sf")) f.addEventListener("submit", () => ev("partner_search", { search_type: f.dataset.tab }));
+  window.voyagyEvent = ev;
+}
+
+/* ===== Formulaire « Planifier mon voyage » : envoi au back-office (Google Sheets) si leadsEndpoint est réglé, sinon e-mail préparé ===== */
+{
+  const f = document.getElementById("plan");
+  if (f) f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const V = window.VOYAGY || {}, ep = (V.leadsEndpoint || "").trim(), ok = document.getElementById("plan-ok"), err = document.getElementById("plan-err");
+    ok.hidden = err.hidden = true;
+    if (f.site && f.site.value) return;                          // robot
+    for (const el of f.querySelectorAll("[required]")) if (!el.value.trim()) { el.focus(); el.reportValidity(); return; }
+    if (f.email.value && !f.email.checkValidity()) { f.email.reportValidity(); return; }
+    const dest = (f.elements.destination || {}).value || "";
+    if (ep) {
+      if (f.consentement && !f.consentement.checked) { err.textContent = f.dataset.need; err.hidden = false; return; }
+      const d = { action: "create", consentement: "oui", lang: document.documentElement.lang, page: location.pathname };
+      for (const k of ["nom", "telephone", "email", "destination", "date_depart", "nuits", "voyageurs", "budget", "message"]) d[k] = String((f.elements[k] || {}).value || "").trim();
+      d.services = [...f.querySelectorAll('input[name="services"]:checked')].map(c => c.value).join(", ");
+      const btn = f.querySelector('button[type="submit"]'); btn.disabled = true;
+      try {
+        const r = await fetch(ep, { method: "POST", headers: { "content-type": "text/plain;charset=utf-8" }, body: JSON.stringify(d) });
+        const j = await r.json(); if (!j.ok) throw new Error(j.error);
+        f.reset(); ok.hidden = false; ok.scrollIntoView({ block: "center", behavior: "smooth" });
+        window.voyagyEvent && window.voyagyEvent("generate_lead", { destination: dest });
+      } catch (x) { err.textContent = f.dataset.err; err.hidden = false; }
+      btn.disabled = false;
+      return;
+    }
+    const lines = [], seen = new Set();
+    for (const el of f.elements) {
+      if (!el.name || seen.has(el.name) || el.name === "site" || el.name === "consentement") continue;
+      seen.add(el.name);
+      let v;
+      if (el.type === "checkbox") v = [...f.querySelectorAll(`input[name="${el.name}"]:checked`)].map(c => c.nextElementSibling ? c.nextElementSibling.textContent.trim() : c.value).join(", ");
+      else v = String(el.value || "").trim();
+      if (!v) continue;
+      const box = el.closest("fieldset"), lab = el.closest("label");
+      const name = box && el.type === "checkbox" ? box.querySelector("legend").textContent : lab ? lab.firstChild.textContent : el.name;
+      lines.push(name.trim() + " : " + v);
+    }
+    location.href = "mailto:" + f.dataset.mail + "?subject=" + encodeURIComponent(f.dataset.subject || "") + "&body=" + encodeURIComponent(lines.join("\n"));
+    ok.hidden = false;
+    window.voyagyEvent && window.voyagyEvent("generate_lead", { destination: dest });
+  });
+}
+
+/* ===== Lettre Voyagy (newsletter) : Google Sheets si leadsEndpoint est réglé, sinon e-mail préparé ===== */
+{
+  const f = document.getElementById("nl");
+  if (f) f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const V = window.VOYAGY || {}, msg = f.querySelector(".nl-msg"), btn = f.querySelector("button");
+    const email = f.email.value.trim(), say = (t, ok) => { msg.textContent = t; msg.hidden = false; msg.classList.toggle("ok", !!ok); };
+    if (f.site.value) return;                                    // robot
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { f.email.focus(); f.email.reportValidity(); return; }
+    if (f.consent && !f.consent.checked) return say(f.dataset.need);
+    const ep = (V.leadsEndpoint || "").trim(), lang = document.documentElement.lang;
+    const prenom = (f.prenom ? f.prenom.value.trim() : ""), dsel = f.depart, depart = dsel && dsel.value ? dsel.value + " – " + dsel.options[dsel.selectedIndex].text.split(" : ").pop() : "";
+    const envies = [...f.querySelectorAll('input[name="envies"]:checked')].map(c => c.value + " (" + c.nextElementSibling.textContent + ")");
+    if (!ep) {
+      if (!V.contactEmail) return say(f.dataset.err);
+      location.href = "mailto:" + V.contactEmail + "?subject=" + encodeURIComponent("Inscription à la lettre Voyagy") + "&body=" + encodeURIComponent("Bonjour,\n\nJe souhaite recevoir la lettre Voyagy.\n\nMon e-mail : " + email + (prenom ? "\nPrénom : " + prenom : "") + "\nDépart : " + (depart || "peu importe") + "\nEnvies : " + (envies.join(", ") || "tout") + "\nLangue : " + lang + "\nPage : " + location.pathname + "\n\nJ'accepte de la recevoir et je peux me désinscrire à tout moment.");
+      return say(f.dataset.okmail, true);
+    }
+    btn.disabled = true;
+    try {
+      const r = await fetch(ep, { method: "POST", headers: { "content-type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "newsletter", email, prenom, depart, envies: envies.join(", "), lang, page: location.pathname, consentement: "oui" }) });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error);
+      f.reset(); say(f.dataset.ok, true);
+      window.voyagyEvent && window.voyagyEvent("sign_up", { method: "newsletter" });
+    } catch (x) { say(f.dataset.err); }
+    btn.disabled = false;
+  });
+}
