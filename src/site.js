@@ -159,15 +159,47 @@
     let chosen = null; try { chosen = localStorage.getItem("voyagy-cur"); } catch (e) {}
     const bd = document.body.dataset;
     if (!chosen && bd.curask) {
+      const [title, sub, use, other, close] = bd.curask.split("|");
+      const sym = c => { try { return new Intl.NumberFormat(document.documentElement.lang, { style: "currency", currency: c, currencyDisplay: "narrowSymbol" }).formatToParts(0).find(x => x.type === "currency").value; } catch (e) { return c; } };
+      const name = c => { const o = [...cs.options].find(x => x.value === c); return o ? o.textContent.replace(/^[A-Z]{3}\s*–\s*/, "") : c; };
+      let cur = V0.currency();
       const box = document.createElement("div");
-      box.className = "curask"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", bd.curask);
-      box.innerHTML = '<p></p><div><select aria-label=""></select><button type="button" class="btn"></button></div>';
-      box.querySelector("p").textContent = bd.curask;
-      const sel = box.querySelector("select"); sel.innerHTML = cs.innerHTML; sel.value = V0.currency();
-      sel.setAttribute("aria-label", cs.closest("label") ? cs.closest("label").firstChild.textContent.trim() : "");
-      const ok = box.querySelector("button"); ok.textContent = bd.curaskOk || "OK";
-      ok.addEventListener("click", () => { cs.value = sel.value; cs.dispatchEvent(new Event("change")); box.remove(); });
-      document.body.appendChild(box);
+      box.className = "curask"; box.setAttribute("role", "dialog"); box.setAttribute("aria-labelledby", "curask-t");
+      box.innerHTML = '<button type="button" class="ca-x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+        '<div class="ca-h"><span class="ca-sym"></span><div><strong id="curask-t"></strong><p></p></div></div>' +
+        '<button type="button" class="btn ca-use"></button>' +
+        '<button type="button" class="ca-more" aria-expanded="false"></button>' +
+        '<div class="ca-grid" hidden></div>';
+      box.querySelector(".ca-x").setAttribute("aria-label", close);
+      box.querySelector("strong").textContent = title;
+      box.querySelector("p").textContent = sub;
+      box.querySelector(".ca-more").textContent = other;
+      const grid = box.querySelector(".ca-grid");
+      for (const o of cs.options) {
+        const b = document.createElement("button"); b.type = "button"; b.className = "ca-c"; b.dataset.c = o.value;
+        b.innerHTML = "<b></b><span></span>"; b.querySelector("b").textContent = o.value; b.querySelector("span").textContent = name(o.value);
+        grid.appendChild(b);
+      }
+      const paint = () => {
+        box.querySelector(".ca-sym").textContent = sym(cur);
+        box.querySelector(".ca-use").textContent = use + " " + cur + " · " + name(cur);
+        for (const b of grid.children) b.setAttribute("aria-pressed", b.dataset.c === cur);
+      };
+      const done = c => {
+        cs.value = c; cs.dispatchEvent(new Event("change"));
+        box.classList.add("out"); setTimeout(() => box.remove(), 200);
+        document.removeEventListener("keydown", esc);
+      };
+      const esc = e => { if (e.key === "Escape") done(cur); };
+      document.addEventListener("keydown", esc);
+      box.querySelector(".ca-x").addEventListener("click", () => done(cur));
+      box.querySelector(".ca-use").addEventListener("click", () => done(cur));
+      box.querySelector(".ca-more").addEventListener("click", e => {
+        const open = grid.hidden; grid.hidden = !open; e.currentTarget.setAttribute("aria-expanded", open);
+      });
+      grid.addEventListener("click", e => { const b = e.target.closest(".ca-c"); if (b) { cur = b.dataset.c; paint(); done(cur); } });
+      paint();
+      setTimeout(() => document.body.appendChild(box), 900);
     }
   }
 

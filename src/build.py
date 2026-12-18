@@ -48,6 +48,9 @@ from tools_pages import build_tools, home_where, home_budget, home_cruises, home
 os.makedirs(OUT + "/assets/img", exist_ok=True)
 for f in ["style.css", "tools.css", "affiliates.js", "site.js", "tools.js", "handoff.js", "assistant.js"]:
     shutil.copy(SRC + "/" + f, OUT + "/assets/" + f)
+# Numéro de version des fichiers : le navigateur recharge style et scripts dès qu'ils changent
+import hashlib as _hl
+AV = {f: _hl.md5(open(SRC + "/" + f, "rb").read()).hexdigest()[:8] for f in ["style.css", "tools.css", "affiliates.js", "site.js", "tools.js", "handoff.js", "assistant.js"]}
 for f in ["logo.png", "logo-compact.png", "logo-white.png", "favicon.png", "apple-touch-icon.png"]:
     shutil.copy(SRC + "/logo/" + f, OUT + "/assets/" + f)
 shutil.copy(SRC + "/logo/src.png", OUT + "/assets/logo-original.png")
@@ -161,10 +164,10 @@ def tag_amounts(doc):
         out.append(_AMT.sub(_amt, part) if i % 2 == 0 else part)
     return "".join(out)
 
-CURASK = {"fr": ("Choisissez votre devise : les montants du site s'afficheront aussi dans cette devise.", "Valider"),
-          "ar": ("اختر عملتك: ستظهر مبالغ الموقع أيضاً بهذه العملة.", "تأكيد"),
-          "en": ("Choose your currency: amounts on the site will also be shown in it.", "Confirm"),
-          "es": ("Elija su moneda: los importes del sitio también se mostrarán en ella.", "Confirmar")}
+CURASK = {"fr": "Votre devise|Les prix du site s'afficheront aussi dans cette devise.|Utiliser|Choisir une autre devise|Fermer",
+          "ar": "عملتك|ستظهر أسعار الموقع أيضاً بهذه العملة.|استخدام|اختيار عملة أخرى|إغلاق",
+          "en": "Your currency|Prices on the site will also be shown in this currency.|Use|Choose another currency|Close",
+          "es": "Su moneda|Los precios del sitio también se mostrarán en esta moneda.|Usar|Elegir otra moneda|Cerrar"}
 PAGES = ["index.html", "vols.html", "hotels.html", "destinations.html", "blog.html", "planifier.html"] + GUIDES + ["a-propos.html", "affiliation.html", "confidentialite.html", "contact.html", "mentions-legales.html", "credits-photos.html"] + TOOL_PAGES + LINE_PAGES + ITIN_PAGES
 GUIDE_CAT = ["cruise", "destination", "tips"]
 BLOG = os.path.join(ROOT, "content", "blog")
@@ -242,7 +245,7 @@ def build(lang):
 <form class="ai-f" id="ai-form"><input id="ai-q" maxlength="1000" autocomplete="off" placeholder="{TT['ai_ph']}" aria-label="{TT['ai_ph']}"><button class="btn" type="submit">{TT['ai_send']}</button></form>
 <p class="ai-note">{TT['ai_note']}</p>
 </section></div>
-<script src="{P}assets/assistant.js"></script>""" if AI_ON else ""
+<script src="{P}assets/assistant.js?v={AV['assistant.js']}"></script>""" if AI_ON else ""
     U["nav"].update(where=TT["nav_where"], visa=TT["nav_visa"], budget=TT["nav_budget"])
     def head_bg(img):
         return f'background-image:linear-gradient({D},#002a6bee,#01388599),url({P}assets/img/{img}.jpg)'
@@ -278,14 +281,14 @@ def build(lang):
 {head}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{P}assets/style.css">
-<link rel="stylesheet" href="{P}assets/tools.css">
+<link rel="stylesheet" href="{P}assets/style.css?v={AV['style.css']}">
+<link rel="stylesheet" href="{P}assets/tools.css?v={AV['tools.css']}">
 <link rel="icon" type="image/png" href="{P}assets/favicon.png">
 <link rel="apple-touch-icon" href="{P}assets/apple-touch-icon.png">
 <meta name="theme-color" content="#013885">
 {TP_SCRIPT}
 </head>
-<body data-curask="{CURASK[lang][0]}" data-curask-ok="{CURASK[lang][1]}" data-consent="{U['consent'][0]}" data-consent-yes="{U['consent'][1]}" data-consent-no="{U['consent'][2]}">
+<body data-curask="{CURASK[lang]}" data-consent="{U['consent'][0]}" data-consent-yes="{U['consent'][1]}" data-consent-no="{U['consent'][2]}">
 <div class="tb"><div class="wrap"><span class="trust">{"".join(f"<span>{t}</span>" for t in U["trust"])}</span><span class="tbr"><a href="a-propos.html">{U["how"]}</a><a data-contact="whatsapp" data-hide-self href="#">WhatsApp</a></span></div></div>
 <header class="top"><div class="wrap"><a class="logo" href="index.html"><img src="{P}assets/logo-compact.png" alt="Voyagy" width="715" height="183"></a>
 <nav id="menu" aria-label="{U['nav_aria']}">{nav}</nav>
@@ -310,10 +313,10 @@ def build(lang):
 </div><p class="wrap small" style="color:#bcd0cf;padding-bottom:24px">{U['f_disc']}</p></footer>
 <nav class="bnav" aria-label="{U['bnav_aria']}">{bnav}</nav>
 <a class="wa" data-contact="whatsapp" data-hide-self href="#" aria-label="WhatsApp Voyagy">WhatsApp</a>
-<script src="{P}assets/affiliates.js"></script>
-<script src="{P}assets/site.js"></script>
-<script src="{P}assets/tools.js"></script>
-<script src="{P}assets/handoff.js"></script>
+<script src="{P}assets/affiliates.js?v={AV['affiliates.js']}"></script>
+<script src="{P}assets/site.js?v={AV['site.js']}"></script>
+<script src="{P}assets/tools.js?v={AV['tools.js']}"></script>
+<script src="{P}assets/handoff.js?v={AV['handoff.js']}"></script>
 {ai_box}
 {ORG_LD if fname == "index.html" else ""}
 </body>
