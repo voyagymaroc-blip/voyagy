@@ -61,6 +61,10 @@ if os.path.isdir(SRC + "/uploads"):                      # images ajoutées depu
 shutil.copytree(SRC + "/admin", OUT + "/admin", dirs_exist_ok=True)   # tableau de bord
 shutil.rmtree(OUT + "/admin/cms", ignore_errors=True)
 # Cloudflare Pages : en-têtes HTTP (l'espace admin n'est jamais indexé par Google)
+# Page « Planifier mon voyage » (demande par e-mail) : masquée tant que Voyagy ne répond pas aux visiteurs
+PLAN_ON = False
+if not PLAN_ON:   # ancienne adresse de la page e-mail -> calculateur de budget
+    open(OUT + "/_redirects", "w", newline="\n").write("".join(f"/{p}planifier.html /{p}budget.html 301\n/{p}planifier /{p}budget 301\n" for p in ["", "ar/", "en/", "es/"]))
 open(OUT + "/_headers", "w", newline="\n").write(
     "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n"
     "  Permissions-Policy: camera=(), microphone=(), geolocation=()\n"
@@ -97,7 +101,7 @@ def ai_catalog():
     from travel_data import CRUISES
     from transport import BY_DEST
     F = importlib.import_module("content_fr").S
-    pages = [("planifier.html", "Planifier mon voyage : préparer un e-mail pour Voyagy (voyagymaroc@gmail.com)"), ("destinations.html", "Où partir ? Idées par mois, budget et visa"),
+    pages = [("destinations.html", "Où partir ? Idées par mois, budget et visa"),
              ("vols.html", "Recherche de vols"), ("visa.html", "Visas pour un passeport marocain, pays par pays"), ("budget.html", "Calculateur de budget"),
              ("croisieres.html", "Croisières accessibles depuis le Maroc"), ("croisiere-depuis-le-maroc.html", "Guide : partir en croisière depuis le Maroc"),
              ("transport.html", "Location de voiture et transferts aéroport"), ("avant-de-partir.html", "Avant de partir : assurance, eSIM, VPN"),
@@ -168,7 +172,7 @@ CURASK = {"fr": "Votre devise|Les prix du site s'afficheront aussi dans cette de
           "ar": "عملتك|ستظهر أسعار الموقع أيضاً بهذه العملة.|استخدام|اختيار عملة أخرى|إغلاق",
           "en": "Your currency|Prices on the site will also be shown in this currency.|Use|Choose another currency|Close",
           "es": "Su moneda|Los precios del sitio también se mostrarán en esta moneda.|Usar|Elegir otra moneda|Cerrar"}
-PAGES = ["index.html", "vols.html", "hotels.html", "destinations.html", "blog.html", "planifier.html"] + GUIDES + ["a-propos.html", "affiliation.html", "confidentialite.html", "contact.html", "mentions-legales.html", "credits-photos.html"] + TOOL_PAGES + LINE_PAGES + ITIN_PAGES
+PAGES = ["index.html", "vols.html", "hotels.html", "destinations.html", "blog.html"] + GUIDES + ["a-propos.html", "affiliation.html", "confidentialite.html", "contact.html", "mentions-legales.html", "credits-photos.html"] + TOOL_PAGES + LINE_PAGES + ITIN_PAGES
 GUIDE_CAT = ["cruise", "destination", "tips"]
 BLOG = os.path.join(ROOT, "content", "blog")
 # Publication programmée : un article daté dans le futur n'apparaît nulle part avant sa date.
@@ -293,7 +297,7 @@ def build(lang):
 <header class="top"><div class="wrap"><a class="logo" href="index.html"><img src="{P}assets/logo-header.png" alt="Voyagy" width="720" height="272"></a>
 <nav id="menu" aria-label="{U['nav_aria']}">{nav}</nav>
 <div class="hact"><div class="lang"><button type="button" id="langbtn" aria-expanded="false" aria-controls="langmenu" aria-label="{U['lang_aria']}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/></svg>{S['short']}<span class="curlab" data-cur-label></span></button><div class="langmenu" id="langmenu" hidden>{langs}<label class="cursel">{TT['cur_lbl']}<select id="cursel">{CUR_OPTS}</select></label></div></div>
-<a class="btn hcta" href="planifier.html">{U['cta']}</a>
+<a class="btn hcta" href="budget.html">{U['cta']}</a>
 <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="{U['menu']}"><span></span><span></span><span></span></button></div></div></header>
 <main>
 {body}
@@ -301,7 +305,7 @@ def build(lang):
 <footer>
 <div class="wrap fwrap">
 <div><a class="logo" href="index.html"><img src="{P}assets/logo-white.png" alt="Voyagy" width="720" height="355" loading="lazy"></a><p>{U['tagline']}</p>{social()}</div>
-<div><strong>{U['f_guides']}</strong>{"".join(f'<a href="{g}">{S["posts"][i][2]}</a>' for i, g in enumerate(GUIDES))}<a href="blog.html">{U["nav"]["blog"]}</a><a href="planifier.html">{U["cta"]}</a></div>
+<div><strong>{U['f_guides']}</strong>{"".join(f'<a href="{g}">{S["posts"][i][2]}</a>' for i, g in enumerate(GUIDES))}<a href="blog.html">{U["nav"]["blog"]}</a></div>
 <div><strong>{TT["nav_where"]}</strong><a href="destinations.html">{U["nav"]["destinations"]}</a><a href="visa.html">{TT["v_h1"]}</a><a href="budget.html">{TT["bud_btn"]}</a><a href="croisieres.html">{U["nav"]["cruises"]}</a><a href="compagnies-croisiere.html">{LINES_X["compare"][["fr","ar","en","es"].index(lang)]}</a><a href="transport.html">{TT["k_nav"]}</a><a href="avant-de-partir.html">{TT["p_nav"]}</a></div>
 <div><strong>Voyagy</strong><a href="a-propos.html">{S['legal']['a-propos.html'][0]}</a><a href="affiliation.html">{S['legal']['affiliation.html'][0]}</a><a href="confidentialite.html">{S['legal']['confidentialite.html'][0]}</a><a href="contact.html">{S['legal']['contact.html'][0]}</a><a href="mentions-legales.html">{S['legal']['mentions-legales.html'][0]}</a><a href="credits-photos.html">{CR_LINK[lang]}</a></div>
 <div class="fnl"><strong>{TT['nl_title']}</strong><p>{TT['nl_sub']}</p>
@@ -517,7 +521,7 @@ def build(lang):
     consent = f'<label class="ck pconsent"><input type="checkbox" name="consentement" value="oui"> <span>{F["consent"]}</span></label>' if API else ""
     dest_names = html.escape(json.dumps({d["slug"]: d["name"][lang] for d in DEST}, ensure_ascii=False), quote=True)
     svc = "".join(f'<label class="ck"><input type="checkbox" name="services" value="{k}"> <span>{v}</span></label>' for k, v in F["services"])
-    page("planifier.html", F["title"], F["desc"], f"""<section class="band ahead" style="{head_bg('hero')}"><div class="wrap"><p class="meta">{F['kicker']}</p><h1>{F['h1']}</h1><p class="meta">{F['sub']}</p></div></section>
+    if PLAN_ON: page("planifier.html", F["title"], F["desc"], f"""<section class="band ahead" style="{head_bg('hero')}"><div class="wrap"><p class="meta">{F['kicker']}</p><h1>{F['h1']}</h1><p class="meta">{F['sub']}</p></div></section>
 <section class="band"><div class="wrap planw">
 <form class="plan" id="plan" novalidate data-need="{html.escape(TT['pl_need_ok'], quote=True)}" data-err="{html.escape(F['err'], quote=True)}" data-dests="{dest_names}" data-mail="voyagymaroc@gmail.com" data-subject="{html.escape(F['subject'], quote=True)}">
 <div class="pg">

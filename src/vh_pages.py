@@ -69,29 +69,29 @@ X = {
                ("Peut-on trouver des vols low cost depuis le Maroc ?", "Oui. La recherche affiche les compagnies low cost et régulières ensemble ; vérifiez bien les bagages inclus avant de comparer les prix."),
                ("Aller simple ou aller-retour ?", "Les deux sont possibles dans le formulaire. Comparez les deux : un aller-retour est parfois moins cher que deux allers simples."),
                ("Comment modifier ou annuler ma réservation ?", "Contactez directement la compagnie ou l'agence où vous avez payé : c'est elle qui gère le billet et ses conditions."),
-               ("Comment joindre Voyagy ?", "Par e-mail à voyagymaroc@gmail.com, pour vous orienter dans votre recherche. Nous ne gérons pas les réservations.")],
+               ("Comment bien préparer mon voyage ?", "Comparez les vols ici, puis utilisez nos outils gratuits : règles de visa, calculateur de budget et idées de destinations. La réservation se fait en toute simplicité chez le partenaire choisi.")],
               [("هل تبيع Voyagy تذاكر الطيران؟", "لا. Voyagy تقارن وترشدك: الحجز والدفع يتمّان على موقع شركة الطيران أو الوكالة التي تختارها، وهي التي ترسل لك التذكرة."),
                ("كيف أجد تذكرة رخيصة من الدار البيضاء؟", "ابحث بتواريخ مرنة، وقارن بين الرحلات المباشرة وذات التوقف، وانظر أيضاً إلى الرحلات من الرباط أو مراكش."),
                ("هل توجد رحلات منخفضة التكلفة من المغرب؟", "نعم. يعرض البحث الشركات المنخفضة التكلفة والنظامية معاً؛ تحقق من الأمتعة المشمولة قبل مقارنة الأسعار."),
                ("ذهاب فقط أم ذهاب وعودة؟", "كلاهما متاح في النموذج. قارن بينهما: الذهاب والعودة أرخص أحياناً من تذكرتي ذهاب."),
                ("كيف أعدّل حجزي أو ألغيه؟", "تواصل مباشرة مع شركة الطيران أو الوكالة التي دفعت لها: هي التي تدير التذكرة وشروطها."),
-               ("كيف أتواصل مع Voyagy؟", "عبر البريد voyagymaroc@gmail.com لإرشادك في بحثك. نحن لا ندير الحجوزات.")],
+               ("كيف أحضّر رحلتي جيداً؟", "قارن الرحلات هنا، ثم استخدم أدواتنا المجانية: قواعد التأشيرة وحاسبة الميزانية وأفكار الوجهات. يتم الحجز بكل بساطة لدى الشريك الذي تختاره.")],
               [("Does Voyagy sell plane tickets?", "No. Voyagy compares and guides you: booking and payment happen on the website of the airline or agency you choose, which sends you the ticket."),
                ("How do I find a cheap ticket from Casablanca?", "Search with flexible dates, compare direct and one-stop flights, and also look at departures from Rabat or Marrakech."),
                ("Are there low-cost flights from Morocco?", "Yes. The search shows low-cost and full-service airlines together; check the included baggage before comparing prices."),
                ("One way or return?", "Both are available in the form. Compare them: a return is sometimes cheaper than two one-way tickets."),
                ("How do I change or cancel my booking?", "Contact the airline or agency you paid directly: they manage the ticket and its conditions."),
-               ("How do I contact Voyagy?", "By e-mail at voyagymaroc@gmail.com, for guidance with your search. We do not handle bookings.")],
+               ("How do I prepare my trip well?", "Compare flights here, then use our free tools: visa rules, budget calculator and destination ideas. Booking is simple, directly with the partner you choose.")],
               [("¿Voyagy vende billetes de avión?", "No. Voyagy compara y le orienta: la reserva y el pago se hacen en la web de la aerolínea o agencia elegida, que le envía el billete."),
                ("¿Cómo encontrar un billete barato desde Casablanca?", "Busque con fechas flexibles, compare vuelos directos y con escala, y mire también salidas desde Rabat o Marrakech."),
                ("¿Hay vuelos low cost desde Marruecos?", "Sí. La búsqueda muestra aerolíneas low cost y regulares juntas; compruebe el equipaje incluido antes de comparar precios."),
                ("¿Solo ida o ida y vuelta?", "Ambos están en el formulario. Compárelos: una ida y vuelta a veces sale más barata que dos solo ida."),
                ("¿Cómo modifico o cancelo mi reserva?", "Contacte directamente con la aerolínea o agencia donde pagó: ella gestiona el billete y sus condiciones."),
-               ("¿Cómo contactar con Voyagy?", "Por e-mail en voyagymaroc@gmail.com, para orientarle en su búsqueda. No gestionamos reservas.")]),
+               ("¿Cómo preparar bien mi viaje?", "Compare vuelos aquí y use nuestras herramientas gratuitas: normas de visado, calculadora de presupuesto e ideas de destinos. La reserva se hace de forma sencilla con el socio que elija.")]),
     "faq_h": ("Questions fréquentes", "أسئلة شائعة", "Frequently asked questions", "Preguntas frecuentes"),
-    "faq_p": ("Une question sur votre voyage ? Écrivez-nous à voyagymaroc@gmail.com.", "سؤال عن رحلتك؟ راسلنا على voyagymaroc@gmail.com.",
-              "A question about your trip? Write to voyagymaroc@gmail.com.", "¿Una pregunta sobre su viaje? Escríbanos a voyagymaroc@gmail.com."),
-    "faq_b": ("Planifier mon voyage", "خطّط لرحلتي", "Plan my trip", "Planificar mi viaje"),
+    "faq_p": ("Comparez et décidez à votre rythme : nos outils gratuits vous aident à chaque étape.", "قارن وقرّر على راحتك: أدواتنا المجانية ترافقك في كل خطوة.",
+              "Compare and decide at your own pace: our free tools help you at every step.", "Compare y decida a su ritmo: nuestras herramientas gratuitas le ayudan en cada paso."),
+    "faq_b": ("Calculer mon budget", "احسب ميزانيتي", "Work out my budget", "Calcular mi presupuesto"),
     # ---------- Hôtels
     "h_title": ("Hôtels pas chers au Maroc et dans le monde : riads, Omra, plage | Voyagy", "فنادق رخيصة في المغرب والعالم: رياضات، عمرة، شاطئ | Voyagy",
                 "Cheap hotels in Morocco and worldwide: riads, Umrah, beach | Voyagy", "Hoteles baratos en Marruecos y el mundo: riads, Umrah, playa | Voyagy"),
@@ -268,7 +268,7 @@ def tips(lst):
 def faq_sec(x, qa):
     f = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in qa)
     return (f'<section class="band" id="faq"><div class="wrap faqw"><div><h2>{x["faq_h"]}</h2><p>{x["faq_p"]}</p>'
-            f'<a class="btn" href="planifier.html">{x["faq_b"]}</a></div><div class="faq">{f}</div></div></section>')
+            f'<a class="btn" href="budget.html">{x["faq_b"]}</a></div><div class="faq">{f}</div></div></section>')
 
 
 def ld(lang, t, url, fname, crumb, qa):

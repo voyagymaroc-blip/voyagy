@@ -256,7 +256,7 @@ def cruise_prep(t):
            "budget.html": '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2"/>',
            "avant-de-partir.html": '<path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
            "esim-voyage.html": '<path d="M5 9a10 10 0 0 1 14 0M8 12.5a5.5 5.5 0 0 1 8 0"/><circle cx="12" cy="16.5" r="1.2"/>',
-           "planifier.html": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'}
+           "destinations.html": '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'}
     cards = "".join(f'<a class="cpc" href="{h}"><span><svg viewBox="0 0 24 24" aria-hidden="true">{ico.get(h, "")}</svg></span><b>{x}</b><i aria-hidden="true">{"←" if t is T["ar"] else "→"}</i></a>' for h, x in t["cx_links"])
     return f'<section class="band sand" id="preparer"><div class="wrap"><h2>{t["cx_prep"]}</h2><p class="lead">{t["c_prep_p"]}</p><div class="cpcs">{cards}</div></div></section>'
 
@@ -324,7 +324,7 @@ def cruise_more(lang, t, P):
             f'<section class="band" id="ports"><div class="wrap"><h2>{t["c_pt_h"]}</h2><p class="lead">{t["c_pt_p"]}</p>{ports}</div></section>'
             f'<section class="band sand" id="compagnies"><div class="wrap"><h2>{t["c_co_h"]}</h2><p class="lead">{t["c_co_p"]}</p><div class="lns">{lines}</div><p class="lmore"><a href="compagnies-croisiere.html">{LX["compare"][LG.index(lang)]} {arrow}</a> · <a href="itineraires-croisiere.html">{LX["itins_all"][LG.index(lang)]} {arrow}</a></p><p class="small">{t["c_co_note"]}</p></div></section>'
             + cruise_prep(t) +
-            f'<section class="band" id="faq"><div class="wrap faqw"><div><h2>{t["w_faq_h"]}</h2><p>{t["w_cta_p"]}</p><a class="btn" href="planifier.html">{t["w_cta_b"]}</a></div><div class="faq">{faq}</div></div></section>')
+            f'<section class="band" id="faq"><div class="wrap faqw"><div><h2>{t["w_faq_h"]}</h2><p>{t["w_cta_p"]}</p><a class="btn" href="budget.html">{t["bud_btn"]}</a></div><div class="faq">{faq}</div></div></section>')
 
 
 def cruise_ld(lang, t, url):
@@ -365,7 +365,7 @@ def where_extra(lang, t):
     prep = col(t["w_prep_h"], [("visa.html", t["v_h1"]), ("budget.html", t["bud_btn"]), ("croisieres.html", t["cr_h"]), ("transport.html", t["k_nav"]), ("avant-de-partir.html", t["p_nav"])])
     faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in where_faq(lang, t))
     return (f'<section class="band sand"><div class="wrap"><h2>{t["w_more_h"]}</h2><div class="wmore">{moods}{prep}</div></div></section>'
-            f'<section class="band"><div class="wrap faqw"><div><h2>{t["w_faq_h"]}</h2><p>{t["w_cta_p"]}</p><a class="btn" href="planifier.html">{t["w_cta_b"]}</a></div><div class="faq">{faq}</div></div></section>')
+            f'<section class="band"><div class="wrap faqw"><div><h2>{t["w_faq_h"]}</h2><p>{t["w_cta_p"]}</p><a class="btn" href="budget.html">{t["bud_btn"]}</a></div><div class="faq">{faq}</div></div></section>')
 
 
 def where_ld(lang, t, url):
@@ -431,7 +431,7 @@ def build_tools(lang, P, page, head_bg, disc, url=None):
 <h2>{t['d_todo']}</h2><ul class="todo">{"".join(f"<li>{x}</li>" for x in d['todo'][lang])}</ul>
 <h2>{t['d_visa_h']}</h2>{note}<p>{t['d_v_' + st].format(n=days)}</p>{"" if st == "ma" else checked + f'<p><a href="visa.html">{t["d_allvisa"]}</a></p>'}
 </div><aside class="box bk"><h3>{t['d_book']}</h3>{fl}<a class="btn {'alt' if fl else ''}" data-city="{d['q']}" href="#">{t['d_hotels']}</a><a class="btn alt" data-act="{d['q']}" href="#">{t['d_acts']}</a>{move}
-<hr><a class="lnk" href="budget.html?d={d['slug']}">{t['bud_btn']}</a><a class="lnk" href="planifier.html?dest={d['slug']}">{t['d_plan']}</a>{disc}</aside></div></section>
+<hr><a class="lnk" href="budget.html?d={d['slug']}">{t['bud_btn']}</a>{disc}</aside></div></section>
 <section class="band sand"><div class="wrap"><div class="hd"><h2>{t['d_more']}</h2></div><div class="dgrid">{"".join(dest_card(x, lang, P) for x in rel)}</div></div></section>""", "destinations.html")
 
     # Visa

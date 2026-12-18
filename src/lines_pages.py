@@ -72,9 +72,9 @@ X = {
              "Information checked on {d} using public sources. Fleets and fares change: confirm with the partner before booking.",
              "Información comprobada el {d} en fuentes públicas. Las flotas y las tarifas cambian: confírmelo con el socio antes de reservar."),
  "faq_h": ("Questions fréquentes", "أسئلة شائعة", "Frequently asked questions", "Preguntas frecuentes"),
- "faq_p": ("Vous hésitez entre deux compagnies ? Décrivez votre projet, nous vous répondons par e-mail.", "مترددة بين شركتين؟ صف مشروعك وسنجيبك عبر البريد الإلكتروني.",
-           "Torn between two lines? Describe your plans and we'll reply by email.", "¿Duda entre dos navieras? Describa su proyecto y le responderemos por e-mail."),
- "faq_b": ("Planifier mon voyage", "خطّط لرحلتي", "Plan my trip", "Planificar mi viaje"),
+ "faq_p": ("Comparez les compagnies à votre rythme : fiches, itinéraires et budget, tout est gratuit.", "قارن بين الشركات على راحتك: بطاقات ومسارات وميزانية، وكل ذلك مجاناً.",
+           "Compare cruise lines at your own pace: profiles, itineraries and budget, all free.", "Compare navieras a su ritmo: fichas, itinerarios y presupuesto, todo gratis."),
+ "faq_b": ("Calculer mon budget", "احسب ميزانيتي", "Work out my budget", "Calcular mi presupuesto"),
  # Comparatif
  "hub_title": ("Compagnies de croisière : comparatif MSC, Costa, Royal Caribbean, Ponant et plus | Voyagy",
                "شركات الرحلات البحرية: مقارنة MSC وCosta وRoyal Caribbean وPonant وغيرها | Voyagy",
@@ -424,7 +424,7 @@ def build_lines(lang, P, page, head_bg, url, t_home):
     def faq(qa):
         f = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in qa)
         return (f'<section class="band" id="faq"><div class="wrap faqw"><div><h2>{x["faq_h"]}</h2><p>{x["faq_p"]}</p>'
-                f'<a class="btn" href="planifier.html">{x["faq_b"]}</a></div><div class="faq">{f}</div></div></section>')
+                f'<a class="btn" href="budget.html">{x["faq_b"]}</a></div><div class="faq">{f}</div></div></section>')
 
     def lcard(l, cur=None):
         return (f'<a class="lc{" on" if l is cur else ""}" href="{l["slug"]}"><img src="{P}assets/img/{l["img"]}.jpg" alt="" loading="lazy">'
