@@ -51,7 +51,7 @@ for f in ["style.css", "tools.css", "affiliates.js", "site.js", "tools.js", "han
 # Numéro de version des fichiers : le navigateur recharge style et scripts dès qu'ils changent
 import hashlib as _hl
 AV = {f: _hl.md5(open(SRC + "/" + f, "rb").read()).hexdigest()[:8] for f in ["style.css", "tools.css", "affiliates.js", "site.js", "tools.js", "handoff.js", "assistant.js"]}
-for f in ["logo.png", "logo-compact.png", "logo-white.png", "favicon.png", "apple-touch-icon.png"]:
+for f in ["logo.png", "logo-compact.png", "logo-header.png", "logo-white.png", "favicon.png", "apple-touch-icon.png"]:
     shutil.copy(SRC + "/logo/" + f, OUT + "/assets/" + f)
 shutil.copy(SRC + "/logo/src.png", OUT + "/assets/logo-original.png")
 for f in os.listdir(SRC + "/img"):
@@ -290,7 +290,7 @@ def build(lang):
 </head>
 <body data-curask="{CURASK[lang]}" data-consent="{U['consent'][0]}" data-consent-yes="{U['consent'][1]}" data-consent-no="{U['consent'][2]}">
 <div class="tb"><div class="wrap"><span class="trust">{"".join(f"<span>{t}</span>" for t in U["trust"])}</span><span class="tbr"><a href="a-propos.html">{U["how"]}</a><a data-contact="whatsapp" data-hide-self href="#">WhatsApp</a></span></div></div>
-<header class="top"><div class="wrap"><a class="logo" href="index.html"><img src="{P}assets/logo-compact.png" alt="Voyagy" width="715" height="183"></a>
+<header class="top"><div class="wrap"><a class="logo" href="index.html"><img src="{P}assets/logo-header.png" alt="Voyagy" width="720" height="272"></a>
 <nav id="menu" aria-label="{U['nav_aria']}">{nav}</nav>
 <div class="hact"><div class="lang"><button type="button" id="langbtn" aria-expanded="false" aria-controls="langmenu" aria-label="{U['lang_aria']}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/></svg>{S['short']}<span class="curlab" data-cur-label></span></button><div class="langmenu" id="langmenu" hidden>{langs}<label class="cursel">{TT['cur_lbl']}<select id="cursel">{CUR_OPTS}</select></label></div></div>
 <a class="btn hcta" href="planifier.html">{U['cta']}</a>

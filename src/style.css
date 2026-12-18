@@ -247,7 +247,7 @@ header.top.small .logo img{height:56px}
 .tbr{display:flex;gap:18px}.tbr a{color:#fff;text-decoration:none;opacity:.9}.tbr a:hover{opacity:1;text-decoration:underline}
 header.top .wrap{display:flex;align-items:center;gap:clamp(12px,2vw,28px);min-height:72px;flex-wrap:nowrap}
 .logo{flex:none}
-.logo img,header.top.small .logo img{height:40px;width:auto;margin:0}
+.logo img,header.top.small .logo img{height:62px;width:auto;margin:0}
 header.top.small .wrap{min-height:62px}
 #menu{display:flex;gap:2px;margin:0 auto;flex-wrap:nowrap}
 #menu a{display:flex;align-items:center;gap:7px;padding:10px 12px;border-radius:12px;border:0;font-size:15px;font-weight:600;color:#013885;white-space:nowrap;transition:background .2s}
@@ -276,7 +276,7 @@ header.top.small .wrap{min-height:62px}
   header.top .wrap{position:relative}
   .trust span:nth-child(n+2){display:none}
 }
-@media(max-width:600px){.hcta{display:none}.logo img,header.top.small .logo img{height:32px}header.top .wrap{min-height:62px}}
+@media(max-width:600px){.hcta{display:none}.logo img,header.top.small .logo img{height:46px}header.top .wrap{min-height:62px}}
 .hact{margin-left:auto}
 
 /* ===== Multilingue : menu de langue + arabe (RTL) ===== */
