@@ -472,7 +472,7 @@ def build_tools(lang, P, page, head_bg, disc, url=None):
 <aside class="bres"><p class="lab">{t['b_total']}</p><output id="b-total" for="bud" aria-live="polite"></output><p class="nofl" id="b-nofl" hidden>{t['b_noflight']}</p>
 <dl><div><dt>{t['b_pp']}</dt><dd id="b-pp"></dd></div><div><dt>{t['b_day']}</dt><dd id="b-day"></dd></div><div id="b-savew" hidden><dt>{t['b_save']}</dt><dd id="b-save"></dd></div></dl>
 <ul class="bars" id="b-bars"></ul><p id="b-msg" hidden></p><p id="b-allow" hidden>{t['b_allow']} <a href="visa.html">{t['nav_visa']}</a></p>
-<div class="acts"><a class="btn" id="b-send" href="planifier.html">{t['b_send']}</a><button type="button" class="btn alt" id="b-print">{t['b_print']}</button></div><p class="small">{t['b_local']}</p></aside>
+<div class="acts"><a class="btn" id="b-send" href="https://wa.me/" target="_blank" rel="noopener">{t['b_wa']}</a><button type="button" class="btn alt" id="b-print">{t['b_print']}</button></div><p class="small">{t['b_local']}</p></aside>
 <script type="application/json" id="b-data">{json.dumps({"d": data, "m": msg}, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script></div></section>""", "budget.html")
 
     # Croisières

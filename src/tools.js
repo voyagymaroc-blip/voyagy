@@ -176,6 +176,7 @@
       }
       const name = dst ? dst.n : M.other;
       const text = ["Voyagy – " + name, M.pax + " : " + pax + " · " + M.nights + " : " + nights, ...M.seg.map((s, i) => parts[i] ? s + " : " + money(parts[i]) : "").filter(Boolean), M.total + " : " + money(total), M.pp + " : " + money(pp), noFlight ? M.noflight : ""].filter(Boolean).join("\n");
+      el("send").href = "https://wa.me/?text=" + encodeURIComponent(text + "\n" + location.origin + location.pathname);
       bud.summary = { destination: dst ? dst.n : "", nuits: nights, voyageurs: pax, date_depart: date, budget: max || Math.round(total), message: text };
       try { localStorage.setItem(KEY, JSON.stringify(Object.assign(Object.fromEntries(IDS.map(k => [k, el(k).value])), { cur: ic }))); } catch (e) {}
     };
@@ -195,7 +196,6 @@
     });
     bud.addEventListener("input", calc); bud.addEventListener("change", calc); bud.addEventListener("submit", e => e.preventDefault());
     el("print").addEventListener("click", () => print());
-    el("send").addEventListener("click", () => { try { sessionStorage.setItem("voyagy-plan", JSON.stringify(bud.summary)); } catch (e) {} });
     unit(); calc();
     const sync = () => { if (want() !== ic && toCur(want())) calc(); };
     if (V && V.rates) V.rates().then(r => { R = r; sync(); });
