@@ -475,3 +475,4 @@ html[lang=ar] .mc-t b{font-family:Cairo,system-ui,sans-serif}
 .dv.it-map{height:auto;aspect-ratio:640/420;background:#dfeafb}
 .fprice{display:inline-block;margin-inline-start:8px;padding:2px 8px;border-radius:999px;background:#fdc112;color:#013885;font-weight:700;font-size:.8rem;white-space:nowrap;vertical-align:middle}
 .route.rimg .fprice{position:absolute;top:10px;inset-inline-end:10px;margin:0;box-shadow:0 2px 8px #0003}
+.bunit{font-weight:600;color:var(--mute);font-size:.9em}

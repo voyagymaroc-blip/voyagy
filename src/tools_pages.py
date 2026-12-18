@@ -458,18 +458,18 @@ def build_tools(lang, P, page, head_bg, disc, url=None):
     opts = "".join(f'<option value="{d["slug"]}">{d["name"][lang]}</option>' for d in DEST)
 
     def f(i_, label, v, step, extra=""):
-        return f'<label for="{i_}">{label}{extra}<input id="{i_}" type="number" inputmode="numeric" min="0" step="{step}" value="{v}"></label>'
+        return f'<label for="{i_}">{label}{extra}<input id="{i_}" type="number" inputmode="numeric" min="0" step="{step}" data-step="{step}" value="{v}"></label>'
     msg = {k: t["b_" + k] for k in ("under", "over", "total", "pp", "noflight")}
     msg.update(seg=t["b_s"], nights=t["b_nights"], pax=t["b_pax"], other=t["b_other"])
     page("budget.html", t["b_title"], t["b_desc"], head("souk", t["b_h1"], t["b_sub"]) + f"""
 <section class="band"><div class="wrap bw"><form class="plan" id="bud"><fieldset><legend>{t['b_trip']}</legend><div class="pg">
 <label for="b-dest">{t['b_dest']}<select id="b-dest">{opts}<option value="">{t['b_other']}</option></select></label>
 {f('b-pax', t['b_pax'], 2, 1)}{f('b-nights', t['b_nights'], 7, 1)}<label for="b-date">{t['b_date']}<input id="b-date" type="date"></label></div></fieldset>
-<fieldset><legend>{t['b_cost']}</legend><div class="chips" role="group" aria-label="{t['b_style']}"><span class="small">{t['b_style']}</span><button type="button" class="chip" data-st="eco" aria-pressed="false">{t['b_eco']}</button><button type="button" class="chip" data-st="mid" aria-pressed="true">{t['b_mid']}</button><button type="button" class="chip" data-st="top" aria-pressed="false">{t['b_top']}</button></div>
+<fieldset><legend>{t['b_cost']} <span class="bunit">(<span id="b-unit">MAD</span>)</span></legend><div class="chips" role="group" aria-label="{t['b_style']}"><span class="small">{t['b_style']}</span><button type="button" class="chip" data-st="eco" aria-pressed="false">{t['b_eco']}</button><button type="button" class="chip" data-st="mid" aria-pressed="true">{t['b_mid']}</button><button type="button" class="chip" data-st="top" aria-pressed="false">{t['b_top']}</button></div>
 <div class="pg"><div class="ff">{f('b-flight', t['b_flight'], '', 50)}<a class="lnk" id="b-see" href="#" target="_blank" rel="sponsored nofollow noopener">{t['b_see']}</a></div>
 {f('b-hotel', t['b_hotel'], 800, 50)}{f('b-food', t['b_food'], 300, 10)}{f('b-move', t['b_move'], 80, 10)}{f('b-acts', t['b_acts'], 800, 50)}{f('b-paper', t['b_paper'], 600, 50)}
 <label for="b-safe">{t['b_safe']}<select id="b-safe"><option value="0">0 %</option><option value="5">5 %</option><option value="10" selected>10 %</option><option value="15">15 %</option></select></label>{f('b-max', t['b_max'], '', 500)}</div></fieldset></form>
-<aside class="bres"><p class="lab">{t['b_total']}</p><output id="b-total" for="bud" aria-live="polite"></output><p class="bconv" id="b-conv" hidden data-note="{t['cur_rate']}" data-pp="{t['cur_pp']}"></p><p class="nofl" id="b-nofl" hidden>{t['b_noflight']}</p>
+<aside class="bres"><p class="lab">{t['b_total']}</p><output id="b-total" for="bud" aria-live="polite"></output><p class="nofl" id="b-nofl" hidden>{t['b_noflight']}</p>
 <dl><div><dt>{t['b_pp']}</dt><dd id="b-pp"></dd></div><div><dt>{t['b_day']}</dt><dd id="b-day"></dd></div><div id="b-savew" hidden><dt>{t['b_save']}</dt><dd id="b-save"></dd></div></dl>
 <ul class="bars" id="b-bars"></ul><p id="b-msg" hidden></p><p id="b-allow" hidden>{t['b_allow']} <a href="visa.html">{t['nav_visa']}</a></p>
 <div class="acts"><a class="btn" id="b-send" href="planifier.html">{t['b_send']}</a><button type="button" class="btn alt" id="b-print">{t['b_print']}</button></div><p class="small">{t['b_local']}</p></aside>

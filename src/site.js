@@ -214,6 +214,7 @@
     }).catch(() => null);
   })());
   const loc = { fr: "fr-FR", ar: "ar-MA", en: "en-GB", es: "es-ES" }[document.documentElement.lang] || "fr-FR";
+  if (V0) V0.rates = getRates;   // partagé avec le calculateur de budget (taux base euro)
   const money = (n, c) => { try { return new Intl.NumberFormat(loc, { style: "currency", currency: c, maximumFractionDigits: 0 }).format(n); } catch (e) { return Math.round(n) + " " + c; } };
 
   // Montants : équivalent dans la devise du visiteur

@@ -124,28 +124,30 @@
     const PRESET = { eco: [400, 150, 50, 300, 400], mid: [800, 300, 80, 800, 600], top: [2200, 700, 250, 2000, 900] };
     const loc = { fr: "fr-FR", ar: "en-US", en: "en-GB", es: "es-ES" }[lang] || "fr-FR";
     const nf = new Intl.NumberFormat(loc, { maximumFractionDigits: 0, useGrouping: "always" });
-    const fmt = n => nf.format(Math.round(n)), cur = { ar: " درهم" }[lang] || " DH";
-    const money = n => lang === "en" ? "MAD " + fmt(n) : fmt(n) + cur;
+    const fmt = n => nf.format(Math.round(n));
     const el = k => $("b-" + k), num = k => Math.max(0, Number(el(k).value) || 0);
-    // Équivalent dans la devise du visiteur (taux indicatif du jour, open.er-api.com) : les montants restent saisis en dirhams
-    let rates = null, last = [0, 0];
-    const cv = $("b-conv"), V = window.VOYAGY;
-    const conv = (total, pp) => {
-      last = [total, pp]; if (!cv) return;
-      const c = V && V.currency ? V.currency() : "MAD", r = rates && rates[c];
-      cv.hidden = c === "MAD" || !r; if (cv.hidden) return;
-      const f = new Intl.NumberFormat(loc, { style: "currency", currency: c, maximumFractionDigits: 0 });
-      cv.textContent = "≈ " + f.format(total * r) + " · " + f.format(pp * r) + " " + cv.dataset.pp + " — " + cv.dataset.note;
+    const V = window.VOYAGY;
+    // Les montants se saisissent et s'affichent dans la devise choisie par le visiteur (ic = devise des champs)
+    let ic = "MAD", R = null;   // R : taux, base euro
+    const want = () => (V && V.currency ? V.currency() : "MAD");
+    const money = n => { try { return new Intl.NumberFormat(loc, { style: "currency", currency: ic, currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 }).format(n); } catch (e) { return fmt(n) + " " + ic; } };
+    const nice = x => { const st = x < 20 ? 1 : x < 200 ? 5 : x < 2000 ? 10 : 50; return Math.round(x / st) * st; };
+    const rate = (from, to) => (from === to ? 1 : R && R[from] && R[to] ? R[to] / R[from] : null);
+    const MONEY = ["flight", "hotel", "food", "move", "acts", "paper", "max"];
+    const unit = () => { const u = el("unit"); if (u) u.textContent = ic; for (const k of MONEY) el(k).step = ic === "MAD" ? el(k).dataset.step : 1; };
+    const toCur = c => {                       // convertit les champs vers la devise c
+      const r = rate(ic, c); if (!r) return false;
+      for (const k of MONEY) { const v = Number(el(k).value); if (el(k).value !== "" && v) el(k).value = nice(v * r); }
+      ic = c; unit(); return true;
     };
-    if (cv) fetch("https://open.er-api.com/v6/latest/MAD").then(r => r.json()).then(j => { if (j && j.rates) { rates = j.rates; conv(...last); } }).catch(() => {});
-    document.addEventListener("voyagy:currency", () => conv(...last));
     const bars = el("bars"), msg = el("msg");
     bars.innerHTML = M.seg.map(() => "<li><span></span><b></b></li>").join("");
     const iso = x => x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0");
     const day = n => { const x = new Date(); x.setDate(x.getDate() + n); return iso(x); };
     el("date").min = day(1);
     const preset = k => {
-      ["hotel", "food", "move", "acts", "paper"].forEach((f, i) => { el(f).value = PRESET[k][i]; });
+      const r = rate("MAD", ic) || 1;
+      ["hotel", "food", "move", "acts", "paper"].forEach((f, i) => { el(f).value = nice(PRESET[k][i] * r); });
       const c = dests.find(x => x.s === el("dest").value); if (c && c.ma) el("paper").value = 0;
       press(k);
     };
@@ -156,7 +158,6 @@
       const sub = parts.reduce((a, b) => a + b, 0); parts.push(sub * num("safe") / 100);
       const total = sub + parts[6], pp = total / pax, dst = dests.find(x => x.s === el("dest").value);
       el("total").textContent = money(total); el("pp").textContent = money(pp); el("day").textContent = money(pp / days);
-      conv(total, pp);
       const top = Math.max(...parts, 1);
       [...bars.children].forEach((li, i) => { li.style.setProperty("--w", parts[i] / top * 100 + "%"); li.children[0].textContent = M.seg[i]; li.children[1].textContent = money(parts[i]); li.hidden = !parts[i]; });
       const noFlight = !num("flight") && !(dst && dst.ma); el("nofl").hidden = !noFlight;
@@ -164,8 +165,8 @@
       const date = el("date").value, months = date ? Math.max(1, Math.floor((new Date(date + "T12:00") - new Date()) / 2629800000)) : 0;
       el("savew").hidden = !months; if (months) el("save").textContent = money(total / months);
       const max = num("max"); msg.hidden = !max;
-      if (max) { const diff = max - total; msg.className = diff >= 0 ? "ok" : "ko"; msg.textContent = (diff >= 0 ? M.under : M.over).replace("{n}", fmt(Math.abs(diff))); }
-      el("allow").hidden = !(pp > 100000 && !(dst && dst.ma));
+      if (max) { const diff = max - total; msg.className = diff >= 0 ? "ok" : "ko"; msg.textContent = (diff >= 0 ? M.under : M.over).replace("{n}", money(Math.abs(diff))); }
+      const toMad = rate(ic, "MAD"); el("allow").hidden = !(toMad && pp * toMad > 100000 && !(dst && dst.ma));
       // lien vers les vrais prix des vols
       const see = el("see"), L = window.voyagyLinks;
       see.hidden = !(dst && dst.i && L);
@@ -176,25 +177,29 @@
       const name = dst ? dst.n : M.other;
       const text = ["Voyagy – " + name, M.pax + " : " + pax + " · " + M.nights + " : " + nights, ...M.seg.map((s, i) => parts[i] ? s + " : " + money(parts[i]) : "").filter(Boolean), M.total + " : " + money(total), M.pp + " : " + money(pp), noFlight ? M.noflight : ""].filter(Boolean).join("\n");
       bud.summary = { destination: dst ? dst.n : "", nuits: nights, voyageurs: pax, date_depart: date, budget: max || Math.round(total), message: text };
-      try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(IDS.map(k => [k, el(k).value])))); } catch (e) {}
+      try { localStorage.setItem(KEY, JSON.stringify(Object.assign(Object.fromEntries(IDS.map(k => [k, el(k).value])), { cur: ic }))); } catch (e) {}
     };
     let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
     if (saved) {
       for (const k of IDS) if (typeof saved[k] === "string") el(k).value = saved[k];
+      if (typeof saved.cur === "string") ic = saved.cur;
       if (el("date").value && el("date").value < el("date").min) el("date").value = "";
-      press(Object.keys(PRESET).find(p => ["hotel", "food", "move", "acts"].every((f, i) => Number(el(f).value) === PRESET[p][i])));
+      press(Object.keys(PRESET).find(p => ["hotel", "food", "move", "acts"].every((f, i) => Number(el(f).value) === nice(PRESET[p][i] * (rate("MAD", ic) || 1)))));
     }
     const pd = params.get("d");
-    if (pd && dests.some(x => x.s === pd) && el("dest").value !== pd) { el("dest").value = pd; el("flight").value = ""; if (dests.find(x => x.s === pd).ma) el("paper").value = 0; else if (!num("paper")) el("paper").value = 600; }
+    if (pd && dests.some(x => x.s === pd) && el("dest").value !== pd) { el("dest").value = pd; el("flight").value = ""; if (dests.find(x => x.s === pd).ma) el("paper").value = 0; else if (!num("paper")) el("paper").value = nice(600 * (rate("MAD", ic) || 1)); }
     for (const b of bud.querySelectorAll("[data-st]")) b.addEventListener("click", () => { preset(b.dataset.st); calc(); });
     el("dest").addEventListener("change", () => {           // le prix du vol ne vaut que pour une destination
       const c = dests.find(x => x.s === el("dest").value); el("flight").value = "";
-      if (c && c.ma) el("paper").value = 0; else if (!num("paper")) el("paper").value = 600;
+      if (c && c.ma) el("paper").value = 0; else if (!num("paper")) el("paper").value = nice(600 * (rate("MAD", ic) || 1));
     });
     bud.addEventListener("input", calc); bud.addEventListener("change", calc); bud.addEventListener("submit", e => e.preventDefault());
     el("print").addEventListener("click", () => print());
     el("send").addEventListener("click", () => { try { sessionStorage.setItem("voyagy-plan", JSON.stringify(bud.summary)); } catch (e) {} });
-    calc();
+    unit(); calc();
+    const sync = () => { if (want() !== ic && toCur(want())) calc(); };
+    if (V && V.rates) V.rates().then(r => { R = r; sync(); });
+    document.addEventListener("voyagy:currency", () => { if (R) sync(); else if (V && V.rates) V.rates().then(r => { R = r; sync(); }); });
   }
 
   /* Formulaire « Planifier » : reprend la destination ou le budget calculé */
