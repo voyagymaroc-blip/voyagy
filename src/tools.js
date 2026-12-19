@@ -1,4 +1,4 @@
-/* ===== Outils Voyagy : filtres, visa, budget, préremplissage du formulaire ===== */
+/* ===== Outils Voyaveo : filtres, visa, budget, préremplissage du formulaire ===== */
 {
   const lang = document.documentElement.lang;
   const $ = id => document.getElementById(id);
@@ -175,7 +175,7 @@
         see.href = L.flight(dst.i === "RAK" ? "TNG" : "CMN", dst.i, out, iso(back), Math.min(pax, 9));
       }
       const name = dst ? dst.n : M.other;
-      const text = ["Voyagy – " + name, M.pax + " : " + pax + " · " + M.nights + " : " + nights, ...M.seg.map((s, i) => parts[i] ? s + " : " + money(parts[i]) : "").filter(Boolean), M.total + " : " + money(total), M.pp + " : " + money(pp), noFlight ? M.noflight : ""].filter(Boolean).join("\n");
+      const text = ["Voyaveo – " + name, M.pax + " : " + pax + " · " + M.nights + " : " + nights, ...M.seg.map((s, i) => parts[i] ? s + " : " + money(parts[i]) : "").filter(Boolean), M.total + " : " + money(total), M.pp + " : " + money(pp), noFlight ? M.noflight : ""].filter(Boolean).join("\n");
       el("send").href = "https://wa.me/?text=" + encodeURIComponent(text + "\n" + location.origin + location.pathname);
       bud.summary = { destination: dst ? dst.n : "", nuits: nights, voyageurs: pax, date_depart: date, budget: max || Math.round(total), message: text };
       try { localStorage.setItem(KEY, JSON.stringify(Object.assign(Object.fromEntries(IDS.map(k => [k, el(k).value])), { cur: ic }))); } catch (e) {}

@@ -1,10 +1,10 @@
-# Installer le back-office Voyagy (gratuit, 15 minutes)
+# Installer le back-office Voyaveo (gratuit, 15 minutes)
 
 Le script Google gère : les **articles** du blog, les **demandes clients**, la **newsletter**, la **mesure d'audience**
 et l'affichage des **commissions Travelpayouts**. Tout est rangé dans un seul Google Sheets.
 
 ## 1. Créer le fichier et le script
-1. Créez un Google Sheets vide nommé « Voyagy – Back-office ».
+1. Créez un Google Sheets vide nommé « Voyaveo – Back-office ».
 2. Menu **Extensions → Apps Script**. Effacez le contenu et collez tout le fichier `Code.gs`. Enregistrez.
 3. **Paramètres du projet** (roue dentée) → **Propriétés du script** → ajoutez :
    - `ADMIN_KEY` : une longue phrase secrète de **16 caractères au moins** (c'est le mot de passe du tableau de bord ; après 10 essais faux, la connexion est bloquée 15 minutes) ;

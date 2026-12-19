@@ -1,4 +1,4 @@
-/* Voyagy – back-office : éditeur d'articles (Google Sheets) et analyse de performance. Aucune dépendance. */
+/* Voyaveo – back-office : éditeur d'articles (Google Sheets) et analyse de performance. Aucune dépendance. */
 (() => {
   const B = window.VA, V = window.VOYAGY || {};
   if (!B) return;
@@ -97,7 +97,7 @@
     if (txt.length <= 155) return txt;
     const cut = txt.slice(0, 155); return cut.slice(0, cut.lastIndexOf(" ") > 90 ? cut.lastIndexOf(" ") : 155).replace(/[,;:.\s]+$/, "") + "…";
   };
-  const showUrl = () => { $("#ed-url").textContent = "Adresse : voyagy.ma/blog-" + (ed.slug || slugify($("#ed-title").value) || "…"); };
+  const showUrl = () => { $("#ed-url").textContent = "Adresse : voyaveo.com/blog-" + (ed.slug || slugify($("#ed-title").value) || "…"); };
   const setThumb = src => {
     const i = $("#ed-thumb"); i.hidden = !src; if (src) i.src = src; else i.removeAttribute("src");
     $("#ed-droptxt").textContent = src ? "Cliquez ou glissez une autre image pour la remplacer" : "Cliquez ici ou glissez une image (PNG ou JPEG)";
@@ -239,7 +239,7 @@
     const b = e.target.closest("button"); if (!b || b.id === "ed-prev") return;
     if (b.dataset.md) { const a = ta.value.lastIndexOf("\n", ta.selectionStart - 1) + 1; ta.setRangeText(b.dataset.md, a, a, "end"); ta.focus(); }
     if (b.dataset.wrap) ins(b.dataset.wrap, b.dataset.wrap, "texte");
-    if (b.hasAttribute("data-link")) { const u = prompt("Adresse du lien (https://… ou une page Voyagy, ex. visa.html)"); if (u) ins("[", "](" + u.trim() + ")", "texte du lien"); }
+    if (b.hasAttribute("data-link")) { const u = prompt("Adresse du lien (https://… ou une page Voyaveo, ex. visa.html)"); if (u) ins("[", "](" + u.trim() + ")", "texte du lien"); }
   });
 
   /* ================= Performance ================= */

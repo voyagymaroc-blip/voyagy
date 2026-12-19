@@ -1,5 +1,5 @@
 # Fiches « Compagnies de croisière » : une page par compagnie + un comparatif.
-# Textes originaux Voyagy. Données des navires vérifiées sur des sources publiques (voir CHECKED).
+# Textes originaux Voyaveo. Données des navires vérifiées sur des sources publiques (voir CHECKED).
 import json
 from travel_data import CRUISES
 
@@ -76,10 +76,10 @@ X = {
            "Compare cruise lines at your own pace: profiles, itineraries and budget, all free.", "Compare navieras a su ritmo: fichas, itinerarios y presupuesto, todo gratis."),
  "faq_b": ("Calculer mon budget", "احسب ميزانيتي", "Work out my budget", "Calcular mi presupuesto"),
  # Comparatif
- "hub_title": ("Compagnies de croisière : comparatif MSC, Costa, Royal Caribbean, Ponant et plus | Voyagy",
-               "شركات الرحلات البحرية: مقارنة MSC وCosta وRoyal Caribbean وPonant وغيرها | Voyagy",
-               "Cruise lines compared: MSC, Costa, Royal Caribbean, Ponant and more | Voyagy",
-               "Navieras de cruceros: comparativa de MSC, Costa, Royal Caribbean, Ponant y más | Voyagy"),
+ "hub_title": ("Compagnies de croisière : comparatif MSC, Costa, Royal Caribbean, Ponant et plus | Voyaveo",
+               "شركات الرحلات البحرية: مقارنة MSC وCosta وRoyal Caribbean وPonant وغيرها | Voyaveo",
+               "Cruise lines compared: MSC, Costa, Royal Caribbean, Ponant and more | Voyaveo",
+               "Navieras de cruceros: comparativa de MSC, Costa, Royal Caribbean, Ponant y más | Voyaveo"),
  "hub_desc": ("Ambiance, flotte, ce qui est inclus, langue à bord et niveau de prix : comparez les grandes compagnies de croisière et choisissez celle qui vous ressemble.",
               "الأجواء والأسطول وما هو مشمول ولغة السفينة ومستوى السعر: قارن بين كبرى شركات الرحلات البحرية واختر ما يناسبك.",
               "Atmosphere, fleet, what's included, language on board and price level: compare the major cruise lines and choose the one that suits you.",
@@ -377,7 +377,7 @@ LINES = [
 BY_NAME = {l["name"]: l for l in LINES}
 LINE_PAGES = [HUB] + [l["slug"] for l in LINES]
 
-TITLE = ("{n} : navires, ambiance, ce qui est inclus | Voyagy", "{n}: السفن والأجواء وما هو مشمول | Voyagy", "{n}: ships, atmosphere, what's included | Voyagy", "{n}: barcos, ambiente, qué incluye | Voyagy")
+TITLE = ("{n} : navires, ambiance, ce qui est inclus | Voyaveo", "{n}: السفن والأجواء وما هو مشمول | Voyaveo", "{n}: ships, atmosphere, what's included | Voyaveo", "{n}: barcos, ambiente, qué incluye | Voyaveo")
 DESC = ("Tout savoir sur {n} : ambiance à bord, flotte, cabines, ce qui est inclus, langue et infos pratiques, pour choisir votre croisière en confiance.",
         "كل ما يجب معرفته عن {n}: الأجواء والأسطول والكبائن وما هو مشمول واللغة والمعلومات العملية، لتختار رحلتك البحرية بثقة.",
         "Everything about {n}: atmosphere on board, fleet, cabins, what's included, language and practical info, to choose your cruise with confidence.",

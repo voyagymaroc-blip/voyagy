@@ -1,5 +1,5 @@
 /* =====================================================================
-   VOYAGY – LIENS AFFILIÉS ET RÉGLAGES (le seul fichier à modifier)
+   VOYAVEO – LIENS AFFILIÉS ET RÉGLAGES (le seul fichier à modifier)
    ---------------------------------------------------------------------
    UN SEUL LIEN PAR PARTENAIRE suffit. Pour chaque partenaire :
    1. Travelpayouts > votre projet > le partenaire > créer un lien.

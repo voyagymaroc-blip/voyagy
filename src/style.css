@@ -147,7 +147,7 @@ nav a[aria-current]{color:#fdc112}
 .box{border-left-color:var(--accent)}
 footer{background:#002a6b}
 
-/* Identité Voyagy */
+/* Identité Voyaveo */
 header.top{background:#fff;color:#013885;box-shadow:0 1px 0 #d9e3f2;position:sticky;top:0;z-index:10}
 header.top .wrap{min-height:76px}
 .logo img{height:86px;width:auto;margin-block:4px}

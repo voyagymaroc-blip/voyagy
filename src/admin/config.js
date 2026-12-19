@@ -1,5 +1,5 @@
 /* =====================================================================
-   VOYAGY – RÉGLAGES DU TABLEAU DE BORD (/admin/)
+   VOYAVEO – RÉGLAGES DU TABLEAU DE BORD (/admin/)
    ===================================================================== */
 window.VOYAGY_ADMIN = {
   // Lien d'intégration de votre rapport Looker Studio (gratuit), relié à Google Analytics 4.

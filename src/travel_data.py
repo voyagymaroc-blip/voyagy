@@ -1,4 +1,4 @@
-"""Données de voyage Voyagy : destinations, visas (passeport marocain), croisières.
+"""Données de voyage Voyaveo : destinations, visas (passeport marocain), croisières.
 Textes toujours dans l'ordre : fr, ar, en, es.
 
 VISAS : dernière vérification le 2026-12-14 (voir VISA_SOURCES). Les règles changent :

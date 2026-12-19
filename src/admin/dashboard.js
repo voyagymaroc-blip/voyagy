@@ -1,4 +1,4 @@
-/* Voyagy – tableau de bord (aucune dépendance) */
+/* Voyaveo – tableau de bord (aucune dépendance) */
 (() => {
   const V = window.VOYAGY || {}, A = window.VOYAGY_ADMIN || {};
   const EP = (V.leadsEndpoint || "").trim(), DEMO = !EP;

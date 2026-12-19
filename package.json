@@ -1,5 +1,5 @@
 {
-  "name": "voyagy",
+  "name": "voyaveo",
   "private": true,
   "description": "Site Voyagy. Python construit les pages ; Cloudflare Pages installe ce paquet pour l'assistant IA (functions/api/assistant.js).",
   "dependencies": {

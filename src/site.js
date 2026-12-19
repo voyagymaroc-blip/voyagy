@@ -326,7 +326,7 @@
     }
   }
   // Événements utiles au tableau de bord : clics vers les partenaires, recherches, demandes
-  // + mesure anonyme Voyagy (back-office Google Sheets) : sans cookie, sans identifiant, sans adresse IP
+  // + mesure anonyme Voyaveo (back-office Google Sheets) : sans cookie, sans identifiant, sans adresse IP
   const ep = (V.leadsEndpoint || "").trim(), T = { page_view: "view", affiliate_click: "click", partner_search: "search", generate_lead: "lead", sign_up: "newsletter" };
   const src = (() => {
     try { const u = new URLSearchParams(location.search).get("utm_source"); if (u) return u.slice(0, 40);
@@ -392,7 +392,7 @@
   });
 }
 
-/* ===== Lettre Voyagy (newsletter) : Google Sheets si leadsEndpoint est réglé, sinon e-mail préparé ===== */
+/* ===== Lettre Voyaveo (newsletter) : Google Sheets si leadsEndpoint est réglé, sinon e-mail préparé ===== */
 {
   const f = document.getElementById("nl");
   if (f) f.addEventListener("submit", async e => {
@@ -407,7 +407,7 @@
     const envies = [...f.querySelectorAll('input[name="envies"]:checked')].map(c => c.value + " (" + c.nextElementSibling.textContent + ")");
     if (!ep) {
       if (!V.contactEmail) return say(f.dataset.err);
-      location.href = "mailto:" + V.contactEmail + "?subject=" + encodeURIComponent("Inscription à la lettre Voyagy") + "&body=" + encodeURIComponent("Bonjour,\n\nJe souhaite recevoir la lettre Voyagy.\n\nMon e-mail : " + email + (prenom ? "\nPrénom : " + prenom : "") + "\nDépart : " + (depart || "peu importe") + "\nEnvies : " + (envies.join(", ") || "tout") + "\nLangue : " + lang + "\nPage : " + location.pathname + "\n\nJ'accepte de la recevoir et je peux me désinscrire à tout moment.");
+      location.href = "mailto:" + V.contactEmail + "?subject=" + encodeURIComponent("Inscription à la lettre Voyaveo") + "&body=" + encodeURIComponent("Bonjour,\n\nJe souhaite recevoir la lettre Voyaveo.\n\nMon e-mail : " + email + (prenom ? "\nPrénom : " + prenom : "") + "\nDépart : " + (depart || "peu importe") + "\nEnvies : " + (envies.join(", ") || "tout") + "\nLangue : " + lang + "\nPage : " + location.pathname + "\n\nJ'accepte de la recevoir et je peux me désinscrire à tout moment.");
       return say(f.dataset.okmail, true);
     }
     btn.disabled = true;

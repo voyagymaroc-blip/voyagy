@@ -1,6 +1,6 @@
 /* ===== Assistant voyage (IA) =====
    Affiché seulement si /api/assistant répond (fonction Cloudflare Pages + clé ANTHROPIC_API_KEY).
-   La discussion reste dans l'onglet (sessionStorage). Les offres deviennent des liens affiliés Voyagy. */
+   La discussion reste dans l'onglet (sessionStorage). Les offres deviennent des liens affiliés Voyaveo. */
 {
   const box = document.getElementById("ai");
   const V = window.VOYAGY || {};

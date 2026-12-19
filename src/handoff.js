@@ -1,34 +1,34 @@
 /* ===== Passage vers les partenaires : moins d'abandons =====
    1. Les tuiles villes transmettent les dates et voyageurs du formulaire.
-   2. Au clic, la recherche s'ouvre dans un nouvel onglet ; Voyagy reste ouvert et affiche un récapitulatif
+   2. Au clic, la recherche s'ouvre dans un nouvel onglet ; Voyaveo reste ouvert et affiche un récapitulatif
       avec ce qu'il faut vérifier avant de payer (prix final, bagages, annulation, carte bancaire).
    3. La dernière recherche est gardée sur l'appareil (7 jours) : « Reprendre ma recherche » au retour. */
 (() => {
   const L = document.documentElement.lang || "fr", rtl = document.dir === "rtl";
   const TX = {
-    fr: { h: "Vous allez être redirigé vers {p}", sub: "La réservation et le paiement se font chez {p}, dans un nouvel onglet. Voyagy reste ouvert ici.",
-          chk: "Avant de payer, vérifiez :", reopen: "Continuer vers {p}", stay: "Rester sur Voyagy", help: "Une question ? Écrivez à",
+    fr: { h: "Vous allez être redirigé vers {p}", sub: "La réservation et le paiement se font chez {p}, dans un nouvel onglet. Voyaveo reste ouvert ici.",
+          chk: "Avant de payer, vérifiez :", reopen: "Continuer vers {p}", stay: "Rester sur Voyaveo", help: "Une question ? Écrivez à",
           toast: "Ouvert chez {p} dans un nouvel onglet", resume: "Reprendre ma recherche", close: "Fermer",
           hotel: ["Le prix total, taxes et frais compris", "Les conditions d'annulation de la chambre", "Que votre carte bancaire est activée pour les paiements en ligne à l'étranger"],
           flight: ["Les bagages inclus dans le tarif", "Le prix final sur le site de l'agence choisie", "Que votre carte bancaire est activée pour les paiements en ligne à l'étranger"],
           other: ["Le prix final avant de valider", "Les conditions d'annulation", "Que votre carte bancaire est activée pour les paiements en ligne à l'étranger"],
           pax: n => n + (n > 1 ? " voyageurs" : " voyageur") },
-    ar: { h: "سيتم توجيهك إلى {p}", sub: "يتم الحجز والدفع لدى {p} في علامة تبويب جديدة. يبقى Voyagy مفتوحاً هنا.",
-          chk: "قبل الدفع، تحقق من:", reopen: "المتابعة إلى {p}", stay: "البقاء على Voyagy", help: "سؤال؟ راسلنا على",
+    ar: { h: "سيتم توجيهك إلى {p}", sub: "يتم الحجز والدفع لدى {p} في علامة تبويب جديدة. يبقى Voyaveo مفتوحاً هنا.",
+          chk: "قبل الدفع، تحقق من:", reopen: "المتابعة إلى {p}", stay: "البقاء على Voyaveo", help: "سؤال؟ راسلنا على",
           toast: "فُتح لدى {p} في علامة تبويب جديدة", resume: "استئناف بحثي", close: "إغلاق",
           hotel: ["السعر الإجمالي شاملاً الضرائب والرسوم", "شروط إلغاء الغرفة", "أن بطاقتك البنكية مفعّلة للدفع عبر الإنترنت بالخارج"],
           flight: ["الأمتعة المشمولة في السعر", "السعر النهائي على موقع الوكالة المختارة", "أن بطاقتك البنكية مفعّلة للدفع عبر الإنترنت بالخارج"],
           other: ["السعر النهائي قبل التأكيد", "شروط الإلغاء", "أن بطاقتك البنكية مفعّلة للدفع عبر الإنترنت بالخارج"],
           pax: n => n + " مسافر" },
-    en: { h: "You are about to go to {p}", sub: "Booking and payment happen on {p}, in a new tab. Voyagy stays open here.",
-          chk: "Before paying, check:", reopen: "Continue to {p}", stay: "Stay on Voyagy", help: "A question? Write to",
+    en: { h: "You are about to go to {p}", sub: "Booking and payment happen on {p}, in a new tab. Voyaveo stays open here.",
+          chk: "Before paying, check:", reopen: "Continue to {p}", stay: "Stay on Voyaveo", help: "A question? Write to",
           toast: "Opened on {p} in a new tab", resume: "Resume my search", close: "Close",
           hotel: ["The total price, taxes and fees included", "The room's cancellation conditions", "That your bank card is enabled for online payments abroad"],
           flight: ["The baggage included in the fare", "The final price on the chosen agency's site", "That your bank card is enabled for online payments abroad"],
           other: ["The final price before confirming", "The cancellation conditions", "That your bank card is enabled for online payments abroad"],
           pax: n => n + (n > 1 ? " travellers" : " traveller") },
-    es: { h: "Va a ser redirigido a {p}", sub: "La reserva y el pago se hacen en {p}, en una pestaña nueva. Voyagy sigue abierto aquí.",
-          chk: "Antes de pagar, compruebe:", reopen: "Continuar a {p}", stay: "Quedarse en Voyagy", help: "¿Una pregunta? Escriba a",
+    es: { h: "Va a ser redirigido a {p}", sub: "La reserva y el pago se hacen en {p}, en una pestaña nueva. Voyaveo sigue abierto aquí.",
+          chk: "Antes de pagar, compruebe:", reopen: "Continuar a {p}", stay: "Quedarse en Voyaveo", help: "¿Una pregunta? Escriba a",
           toast: "Abierto en {p} en una pestaña nueva", resume: "Retomar mi búsqueda", close: "Cerrar",
           hotel: ["El precio total, con tasas y gastos", "Las condiciones de cancelación de la habitación", "Que su tarjeta bancaria está activada para pagos en línea en el extranjero"],
           flight: ["El equipaje incluido en la tarifa", "El precio final en la web de la agencia elegida", "Que su tarjeta bancaria está activada para pagos en línea en el extranjero"],
@@ -67,7 +67,7 @@
   const KEY = "voyagy_last_search";
   const save = (t, href, text) => { try { localStorage.setItem(KEY, JSON.stringify({ href, name: t.name, text, ts: Date.now() })); } catch (e) {} };
 
-  // Panneau affiché sur Voyagy après le départ vers le partenaire
+  // Panneau affiché sur Voyaveo après le départ vers le partenaire
   let box;
   const shown = new Set(JSON.parse(sessionStorage.getItem("voyagy_ho") || "[]"));
   const panel = (t, href, text) => {

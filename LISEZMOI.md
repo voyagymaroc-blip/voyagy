@@ -1,4 +1,4 @@
-# Site Voyagy : mode d'emploi
+# Site Voyaveo : mode d'emploi
 
 ## 1. Gagner des commissions : l'ordre à suivre
 
@@ -11,7 +11,7 @@
 6. **Croisières** : rejoignez Expedia Travel Creator et collez votre lien dans `expedia`.
    **VPN** : absent de Travelpayouts. Inscrivez-vous sur nordvpn.com/fr/affiliate et collez le lien dans `nordvpn` : le VPN apparaît alors sur le site.
    **White Label des vols** : Travelpayouts > **White Label > WL Web > Create new > Widget**. Projet : votre site ; langues :
-   français, arabe, anglais, espagnol ; devise : MAD si proposée, sinon EUR. Couleurs Voyagy : bleu `#013885`, bouton `#FDC112`.
+   français, arabe, anglais, espagnol ; devise : MAD si proposée, sinon EUR. Couleurs Voyaveo : bleu `#013885`, bouton `#FDC112`.
    Dans l'onglet du code, repérez `wl_id=12345` et collez seulement le nombre dans `whiteLabelId` : la page **Vols** l'affiche.
 7. **Contrôlez** : `/admin/` > onglet **Affiliation**. Cliquez sur « Tester » pour chaque partenaire, puis vérifiez que le clic
    apparaît dans votre compte. C'est la seule vraie preuve que la commission sera comptée.
@@ -32,7 +32,7 @@ Travelpayouts propose aussi **Drive**, un script qui transforme les liens du sit
 Contact : l'e-mail `contactEmail` (voyagymaroc@gmail.com) dans `src/affiliates.js`. La chaîne WhatsApp (`whatsappChannel`) reste vide : ses liens sont masqués.
 La page « Planifier mon voyage » ne stocke rien : elle ouvre la messagerie du visiteur avec un e-mail prêt pour voyagymaroc@gmail.com.
 
-## Nouveaux outils (ce qui distingue Voyagy)
+## Nouveaux outils (ce qui distingue Voyaveo)
 
 - **Où partir ?** (`destinations.html`) : 17 destinations filtrées par visa, mois et envie, avec une fiche par destination.
 - **Visa** (`visa.html`) : règles d'entrée pour un passeport marocain, et ce qu'un visa Schengen valide change.
@@ -81,12 +81,12 @@ Le site est hébergé gratuitement sur **Cloudflare Pages** (https inclus, pas d
 5. Cliquez **Save and Deploy**. Le site est en ligne en 1 à 2 minutes sur une adresse `….pages.dev`.
 6. Chaque modification envoyée sur GitHub (et chaque article publié depuis `/admin/`) reconstruit le site tout seul.
 
-**Relier votre domaine voyagy.ma** :
-1. Cloudflare → **Add a domain** → tapez `voyagy.ma` → offre **Free**.
+**Relier votre domaine voyaveo.com** :
+1. Cloudflare → **Add a domain** → tapez `voyaveo.com` → offre **Free**.
 2. Cloudflare vous donne 2 adresses de serveurs DNS (« nameservers »). Chez le vendeur de votre domaine, remplacez
    les serveurs DNS actuels par ces 2 adresses. Cela prend de quelques minutes à 24 h.
-3. Ensuite : **Workers & Pages → votre projet → Custom domains → Set up a custom domain** → `voyagy.ma`,
-   puis recommencez avec `www.voyagy.ma`. Cloudflare crée les réglages DNS et le https tout seul.
+3. Ensuite : **Workers & Pages → votre projet → Custom domains → Set up a custom domain** → `voyaveo.com`,
+   puis recommencez avec `www.voyaveo.com`. Cloudflare crée les réglages DNS et le https tout seul.
 
 **Option A, rapide (sans éditeur d'articles)** : **Workers & Pages → Create → Pages → Upload assets**, puis glissez le dossier `public`.
 Attention : un projet créé ainsi ne peut pas être relié à GitHub plus tard, et le bouton « Publier » du back-office ne marche pas.
@@ -97,7 +97,7 @@ Attention : un projet créé ainsi ne peut pas être relié à GitHub plus tard,
 - Option A : lancez `python src/build.py` puis envoyez de nouveau le dossier `public`, chaque jour de publication.
 
 Après la mise en ligne :
-- le domaine est https://voyagy.ma (variable `VOYAGY_DOMAIN` pour en changer) ;
+- le domaine est https://voyaveo.com (variable `VOYAGY_DOMAIN` pour en changer) ;
 - ajoutez le site dans Google Search Console et envoyez `sitemap.xml` (il contient les 4 langues).
 
 ## 3. Langues
@@ -123,7 +123,7 @@ Tant que rien n'est branché, `/admin/` s'affiche en **mode démonstration** (do
 l'**image** (PNG ou JPEG, réduite automatiquement à 1 600 px) et le **texte**. Cliquez **Publier** : le site est reconstruit tout seul
 et la page `blog-<adresse>.html` est en ligne en 1 à 2 minutes. L'adresse de la page et le résumé affiché sur Google sont créés
 à partir du titre et du début du texte. Une date future programme la publication. Les images sont rangées dans un dossier privé
-de votre Google Drive (« Voyagy – images des articles »), puis copiées dans le site à chaque mise à jour.
+de votre Google Drive (« Voyaveo – images des articles »), puis copiées dans le site à chaque mise à jour.
 
 **Mesure d'audience** : le site compte les pages vues, les clics vers les partenaires, les recherches, les demandes et les inscriptions,
 sans cookie et sans donnée personnelle (pas de bandeau d'accord nécessaire). Google Analytics 4 reste possible en plus (`ga4Id`).
@@ -135,27 +135,27 @@ de Cloudflare doit être enregistrée dans le script Google (`DEPLOY_HOOK`). San
 
 Ce qui protège déjà le tableau de bord (rien à faire) :
 - La page `/admin/` ne contient aucune donnée : clients, articles et commissions ne s'affichent qu'avec votre `ADMIN_KEY`.
-- `ADMIN_KEY` doit faire **16 caractères au moins** (une phrase, ex. `Voyagy-Riad-Bleu-2027-Atlas!`), sinon le script refuse la connexion.
+- `ADMIN_KEY` doit faire **16 caractères au moins** (une phrase, ex. `Voyaveo-Riad-Bleu-2027-Atlas!`), sinon le script refuse la connexion.
 - Après **10 clés fausses**, toute connexion est bloquée 15 minutes (contre les essais en série).
 - Bouton **« Se déconnecter »**, et déconnexion automatique après **30 minutes** sans activité. La clé disparaît aussi quand vous fermez l'onglet.
 - Google n'indexe pas `/admin/`, aucun autre site ne peut l'afficher, et la page ne charge que ses propres scripts (fichier `_headers`).
 
 Pour qu'en plus personne d'autre ne puisse même ouvrir la page `/admin/` (conseillé, gratuit) :
 1. Cloudflare → **Zero Trust** (offre gratuite, jusqu'à 50 personnes) → **Access → Applications → Add an application → Self-hosted**.
-2. Adresse : `voyagy.ma` + chemin `admin` (ajoutez aussi `www.voyagy.ma` + `admin`). Règle : **Allow**, **Emails** = votre adresse e-mail.
+2. Adresse : `voyaveo.com` + chemin `admin` (ajoutez aussi `www.voyaveo.com` + `admin`). Règle : **Allow**, **Emails** = votre adresse e-mail.
 3. À chaque visite de `/admin/`, Cloudflare vous envoie un code par e-mail ; vous seul pouvez entrer.
 
 Ne donnez jamais votre `ADMIN_KEY` par message, et changez-la (Propriétés du script) si vous pensez qu'elle a été vue.
 
 ## Adresses des pages
 
-Cloudflare Pages affiche les pages sans « .html » (ex. `voyagy.ma/vols`). Le site est réglé pour cela : les adresses envoyées
+Cloudflare Pages affiche les pages sans « .html » (ex. `voyaveo.com/vols`). Le site est réglé pour cela : les adresses envoyées
 à Google (sitemap, adresse officielle de chaque page) et les statistiques du tableau de bord utilisent déjà cette forme.
 Les anciens liens en « .html » marchent toujours (Cloudflare redirige tout seul).
 
 ## Rappel légal
 
-Voyagy reste un site de contenu : ne prenez jamais l'argent d'une réservation et ne confirmez aucune réservation
+Voyaveo reste un site de contenu : ne prenez jamais l'argent d'une réservation et ne confirmez aucune réservation
 vous-même (loi 11.16). Les réservations se font chez les partenaires.
 
 Les données des clients (nom, téléphone) sont des données personnelles : au Maroc, la loi 09-08 s'applique.
@@ -164,7 +164,7 @@ Renseignez-vous auprès de la CNDP sur la déclaration à faire avant d'utiliser
 ## Assistant voyage (IA)
 
 Une bulle « Assistant voyage » (en bas à gauche, à droite en arabe) répond aux visiteurs dans leur langue et propose jusqu'à
-3 offres : vols, hôtels, activités, voitures, transferts, croisières, assurance, eSIM ou une page Voyagy. Les offres passent
+3 offres : vols, hôtels, activités, voitures, transferts, croisières, assurance, eSIM ou une page Voyaveo. Les offres passent
 par vos liens affiliés (suivi `langue__page__assistant_vol`, etc.).
 
 - Le serveur de l'assistant : `functions/api/assistant.js` (fonction Cloudflare Pages, adresse `/api/assistant`).
@@ -199,9 +199,9 @@ Modèle : Claude Opus 5.5 par défaut. Pour réduire le coût, ajoutez dans Clou
 Protections : 20 questions par visiteur toutes les 10 minutes, messages de 1 000 caractères au plus, réponses courtes.
 Les messages sont envoyés à Anthropic pour générer la réponse ; la page Confidentialité l'indique.
 
-## Lettre Voyagy (newsletter)
+## Lettre Voyaveo (newsletter)
 
-Un bloc « La lettre Voyagy » est en haut du pied de page, sur toutes les pages et dans les 4 langues. La case d'accord n'est jamais pré-cochée.
+Un bloc « La lettre Voyaveo » est en haut du pied de page, sur toutes les pages et dans les 4 langues. La case d'accord n'est jamais pré-cochée.
 - Avec `leadsEndpoint` réglé dans `src/affiliates.js`, les inscrits arrivent dans l'onglet **Newsletter** de votre Google Sheets
   (une ligne par adresse, sans doublon). Après avoir collé le nouveau `Code.gs`, faites **Déployer > Gérer les déploiements > Nouvelle version**.
 - Sans `leadsEndpoint`, le formulaire prépare un e-mail d'inscription vers `contactEmail`.

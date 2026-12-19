@@ -16,7 +16,7 @@ def sheet_articles():
             j = json.loads(r.read().decode("utf-8"))
         if not j.get("ok"): raise ValueError(j.get("error"))
         arts = j.get("articles") or []
-        # Images envoyées depuis le tableau de bord (Google Drive) : copiées dans le site, servies par Voyagy
+        # Images envoyées depuis le tableau de bord (Google Drive) : copiées dans le site, servies par Voyaveo
         import base64
         done = {}
         for x in arts:
@@ -61,7 +61,7 @@ if os.path.isdir(SRC + "/uploads"):                      # images ajoutées depu
 shutil.copytree(SRC + "/admin", OUT + "/admin", dirs_exist_ok=True)   # tableau de bord
 shutil.rmtree(OUT + "/admin/cms", ignore_errors=True)
 # Cloudflare Pages : en-têtes HTTP (l'espace admin n'est jamais indexé par Google)
-# Page « Planifier mon voyage » (demande par e-mail) : masquée tant que Voyagy ne répond pas aux visiteurs
+# Page « Planifier mon voyage » (demande par e-mail) : masquée tant que Voyaveo ne répond pas aux visiteurs
 PLAN_ON = False
 if not PLAN_ON:   # ancienne adresse de la page e-mail -> calculateur de budget
     open(OUT + "/_redirects", "w", newline="\n").write("".join(f"/{p}planifier.html /{p}budget.html 301\n/{p}planifier /{p}budget 301\n" for p in ["", "ar/", "en/", "es/"]))
@@ -75,14 +75,14 @@ open(OUT + "/_headers", "w", newline="\n").write(
 open(OUT + "/_routes.json", "w", newline="\n").write('{"version": 1, "include": ["/api/*"], "exclude": []}\n')
 
 # Adresse du site : variable VOYAGY_DOMAIN, sinon la valeur ci-dessous.
-DOMAIN = (os.environ.get("VOYAGY_DOMAIN") or "https://voyagy.ma").rstrip("/")   # domaine fixe : les liens canoniques ne pointent jamais vers *.pages.dev
+DOMAIN = (os.environ.get("VOYAGY_DOMAIN") or "https://voyaveo.com").rstrip("/")   # domaine fixe : les liens canoniques ne pointent jamais vers *.pages.dev
 # Script Travelpayouts (vérification + Drive), collé dans src/travelpayouts.html
 TP_SCRIPT = re.sub(r"<!--.*?-->", "", open(SRC + "/travelpayouts.html", encoding="utf-8").read(), flags=re.S).strip()
 LANGS = os.environ.get("VOYAGY_LANGS", "fr,ar,en,es").split(",")  # le français reste à la racine
 LC = {c: importlib.import_module("content_" + c).S for c in LANGS}
 from legal_pages import legal_page, FILE as LEGAL_FILE
 for _c in LANGS: LC[_c]["legal"][LEGAL_FILE] = legal_page(_c, DOMAIN)   # mentions légales et conditions d'utilisation
-# Réseaux sociaux Voyagy (pied de page de toutes les pages, À propos, Contact, données Google)
+# Réseaux sociaux Voyaveo (pied de page de toutes les pages, À propos, Contact, données Google)
 SOCIAL = [
  ("Instagram", "https://www.instagram.com/voyagymaroc/", '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>'),
  ("TikTok", "https://www.tiktok.com/@voyagymaroc", '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.6 2.3 4.3 5 4.5"/>'),
@@ -93,7 +93,7 @@ def social(cls="soc", labels=False):
     return f'<div class="{cls}">' + "".join(f'<a href="{u}" target="_blank" rel="noopener me" aria-label="{n}"><svg viewBox="0 0 24 24" aria-hidden="true">{p}</svg>{"<span>" + n + "</span>" if labels else ""}</a>' for n, u, p in SOCIAL) + "</div>"
 # Assistant IA (payant, voir LISEZMOI) : False = bloqué, rien ne s'affiche sur le site. True = activé.
 AI_ON = False
-ORG_LD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "Organization", "name": "Voyagy", "url": DOMAIN + "/",
+ORG_LD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "Organization", "name": "Voyaveo", "url": DOMAIN + "/",
     "logo": DOMAIN + "/assets/logo.png", "sameAs": [u for _, u, _ in SOCIAL]}) + "</script>"
 
 # Catalogue lu par l'assistant IA (functions/api/assistant.js, via lib/assistant/catalog.mjs) : destinations, croisières, transport, pages du site
@@ -219,7 +219,7 @@ ROUTES = ["CMN-IST", "CMN-PAR", "RAK-LON", "TNG-MAD", "CMN-JED", "CMN-DXB"]
 POP = [("Marrakech", "RAK"), ("Istanbul", "IST"), ("Paris", "PAR"), ("Agadir", "AGA"), ("Dubai", "DXB")]
 
 def url(lang, f):
-    """Adresse publique d'une page. Cloudflare Pages sert les pages sans « .html » (voyagy.ma/vols) :
+    """Adresse publique d'une page. Cloudflare Pages sert les pages sans « .html » (voyaveo.com/vols) :
     les adresses données à Google (canonique, hreflang, sitemap) sont écrites ainsi, pour éviter une redirection."""
     f = re.sub(r"(^|/)index\.html$", r"\1", f)
     f = re.sub(r"\.html(?=$|#)", "", f)
@@ -294,7 +294,7 @@ def build(lang):
 </head>
 <body data-curask="{CURASK[lang]}" data-consent="{U['consent'][0]}" data-consent-yes="{U['consent'][1]}" data-consent-no="{U['consent'][2]}">
 <div class="tb"><div class="wrap"><span class="trust">{"".join(f"<span>{t}</span>" for t in U["trust"])}</span><span class="tbr"><a href="a-propos.html">{U["how"]}</a><a data-contact="whatsapp" data-hide-self href="#">WhatsApp</a></span></div></div>
-<header class="top"><div class="wrap"><a class="logo" href="index.html"><img src="{P}assets/logo-header.png" alt="Voyagy" width="720" height="272"></a>
+<header class="top"><div class="wrap"><a class="logo" href="index.html"><img src="{P}assets/logo-header.png" alt="Voyaveo" width="900" height="299"></a>
 <nav id="menu" aria-label="{U['nav_aria']}">{nav}</nav>
 <div class="hact"><div class="lang"><button type="button" id="langbtn" aria-expanded="false" aria-controls="langmenu" aria-label="{U['lang_aria']}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/></svg>{S['short']}<span class="curlab" data-cur-label></span></button><div class="langmenu" id="langmenu" hidden>{langs}<label class="cursel">{TT['cur_lbl']}<select id="cursel">{CUR_OPTS}</select></label></div></div>
 <a class="btn hcta" href="budget.html">{U['cta']}</a>
@@ -304,10 +304,10 @@ def build(lang):
 </main>
 <footer>
 <div class="wrap fwrap">
-<div><a class="logo" href="index.html"><img src="{P}assets/logo-white.png" alt="Voyagy" width="720" height="355" loading="lazy"></a><p>{U['tagline']}</p>{social()}</div>
+<div><a class="logo" href="index.html"><img src="{P}assets/logo-white.png" alt="Voyaveo" width="900" height="389" loading="lazy"></a><p>{U['tagline']}</p>{social()}</div>
 <div><strong>{U['f_guides']}</strong>{"".join(f'<a href="{g}">{S["posts"][i][2]}</a>' for i, g in enumerate(GUIDES))}<a href="blog.html">{U["nav"]["blog"]}</a></div>
 <div><strong>{TT["nav_where"]}</strong><a href="destinations.html">{U["nav"]["destinations"]}</a><a href="visa.html">{TT["v_h1"]}</a><a href="budget.html">{TT["bud_btn"]}</a><a href="croisieres.html">{U["nav"]["cruises"]}</a><a href="compagnies-croisiere.html">{LINES_X["compare"][["fr","ar","en","es"].index(lang)]}</a><a href="transport.html">{TT["k_nav"]}</a><a href="avant-de-partir.html">{TT["p_nav"]}</a></div>
-<div><strong>Voyagy</strong><a href="a-propos.html">{S['legal']['a-propos.html'][0]}</a><a href="affiliation.html">{S['legal']['affiliation.html'][0]}</a><a href="confidentialite.html">{S['legal']['confidentialite.html'][0]}</a><a href="contact.html">{S['legal']['contact.html'][0]}</a><a href="mentions-legales.html">{S['legal']['mentions-legales.html'][0]}</a><a href="credits-photos.html">{CR_LINK[lang]}</a></div>
+<div><strong>Voyaveo</strong><a href="a-propos.html">{S['legal']['a-propos.html'][0]}</a><a href="affiliation.html">{S['legal']['affiliation.html'][0]}</a><a href="confidentialite.html">{S['legal']['confidentialite.html'][0]}</a><a href="contact.html">{S['legal']['contact.html'][0]}</a><a href="mentions-legales.html">{S['legal']['mentions-legales.html'][0]}</a><a href="credits-photos.html">{CR_LINK[lang]}</a></div>
 <div class="fnl"><strong>{TT['nl_title']}</strong><p>{TT['nl_sub']}</p>
 <form class="nl-f" id="nl" novalidate data-ok="{html.escape(TT['nl_ok'])}" data-err="{html.escape(TT['nl_err'])}" data-okmail="{html.escape(TT['nl_ok_mail'])}">
 <div class="fnl-row"><input type="email" name="email" required autocomplete="email" placeholder="{TT['nl_ph']}" aria-label="{TT['nl_ph']}"><button class="btn" type="submit">{TT['nl_btn']}</button></div>
@@ -316,7 +316,7 @@ def build(lang):
 <p class="nl-msg" role="status" hidden></p></form></div>
 </div><p class="wrap small" style="color:#bcd0cf;padding-bottom:24px">{U['f_disc']}</p></footer>
 <nav class="bnav" aria-label="{U['bnav_aria']}">{bnav}</nav>
-<a class="wa" data-contact="whatsapp" data-hide-self href="#" aria-label="WhatsApp Voyagy">WhatsApp</a>
+<a class="wa" data-contact="whatsapp" data-hide-self href="#" aria-label="WhatsApp Voyaveo">WhatsApp</a>
 <script src="{P}assets/affiliates.js?v={AV['affiliates.js']}"></script>
 <script src="{P}assets/site.js?v={AV['site.js']}"></script>
 <script src="{P}assets/tools.js?v={AV['tools.js']}"></script>
@@ -457,7 +457,7 @@ def build(lang):
     S["legal"]["confidentialite.html"] = (lt, lh, (re.sub(r"<p>(Le formulaire « Planifier|استمارة «خطّط|The \"Plan my trip\"|El formulario «Planificar)[^\n]*?</p>\n", f"<p>{TT['pv_form']}</p>\n<p>{TT['pv_stats']}</p>\n", lb, count=1) if API else lb) + f"<p>{TT['privacy']}</p><p>{TT['pv_rates']}</p><p>{TT['nl_priv']}</p>" + (f"<p>{TT['ai_priv']}</p>" if AI_ON else ""))
     for f, (t, h1, body) in S["legal"].items():
         soc = f'<h2>{TT["soc_h"]}</h2>{social("soc big", True)}' if f in ("a-propos.html", "contact.html") else ""
-        page(f, t + " | Voyagy", t, f'<section class="band"><article><h1>{h1}</h1>{body}{soc}</article></section>', f)
+        page(f, t + " | Voyaveo", t, f'<section class="band"><article><h1>{h1}</h1>{body}{soc}</article></section>', f)
 
     # ---------- Blog : guides intégrés + articles écrits dans le CMS (content/blog/<langue>/*.md)
     B = S["blog"]
@@ -477,7 +477,7 @@ def build(lang):
     items += [bcard(g, f"{P}assets/img/{PIMG[i]}.jpg", GUIDE_CAT[i], S["posts"][i][0], S["posts"][i][1], B["guide"]) for i, g in enumerate(GUIDES)]
     chips = f'<button type="button" class="chip" aria-pressed="true" data-filter="">{B["all"]}</button>' + "".join(
         f'<button type="button" class="chip" aria-pressed="false" data-filter="{k}">{v}</button>' for k, v in B["cats"].items())
-    page("blog.html", B["title"], B["desc"], f"""<section class="band ahead" style="{head_bg('grece')}"><div class="wrap"><p class="meta">Voyagy</p><h1>{B['h1']}</h1><p class="meta">{B['sub']}</p></div></section>
+    page("blog.html", B["title"], B["desc"], f"""<section class="band ahead" style="{head_bg('grece')}"><div class="wrap"><p class="meta">Voyaveo</p><h1>{B['h1']}</h1><p class="meta">{B['sub']}</p></div></section>
 <section class="band"><div class="wrap"><div class="chips" role="group" aria-label="{B['filter']}">{chips}</div>
 <div class="posts blist">{"".join(items)}</div>
 <p class="bempty" hidden>{B['empty']}</p></div></section>""", "blog.html")
@@ -494,19 +494,19 @@ def build(lang):
         if big.endswith(".svg"): big = "/assets/img/flight.jpg"      # Google et WhatsApp n'affichent pas le SVG
         big = DOMAIN + big if big.startswith("/") else big
         only = [c for c in LANGS if any(q["slug"] == p["slug"] and is_live(q) for q in load_posts(c))]
-        org = {"@type": "Organization", "name": "Voyagy", "url": url("fr", ""), "logo": {"@type": "ImageObject", "url": DOMAIN + "/assets/logo.png"}, "sameAs": [u for _, u, _ in SOCIAL]}
+        org = {"@type": "Organization", "name": "Voyaveo", "url": url("fr", ""), "logo": {"@type": "ImageObject", "url": DOMAIN + "/assets/logo.png"}, "sameAs": [u for _, u, _ in SOCIAL]}
         ld = [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": p.get("title", ""), "description": p.get("description", ""), "image": [big],
                "datePublished": str(p.get("date", ""))[:10], "dateModified": str(p.get("updated") or p.get("date", ""))[:10], "inLanguage": lang,
                "mainEntityOfPage": url(lang, fname), "author": org, "publisher": org},
               {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-                  {"@type": "ListItem", "position": 1, "name": "Voyagy", "item": url(lang, "index.html")},
+                  {"@type": "ListItem", "position": 1, "name": "Voyaveo", "item": url(lang, "index.html")},
                   {"@type": "ListItem", "position": 2, "name": B["title"], "item": url(lang, "blog.html")},
                   {"@type": "ListItem", "position": 3, "name": p.get("title", "")}]}]
         head = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>"
         others = sorted((o for o in posts if o is not p), key=lambda o: o.get("category") != p.get("category"))[:3]
         more = "".join(bcard(f'blog-{o["slug"]}.html', img_src(o.get("image")), o.get("category", "tips"), o.get("title", ""), o.get("description", "")) for o in others)
         more = f'<section class="band"><div class="wrap"><h2>{dict(fr="À lire aussi", ar="اقرأ أيضاً", en="Read next", es="Lea también")[lang]}</h2><div class="posts blist">{more}</div></div></section>' if more else ""
-        page(fname, f'{p.get("seo_title") or p.get("title", "")} | Voyagy', p.get("description", ""),
+        page(fname, f'{p.get("seo_title") or p.get("title", "")} | Voyaveo', p.get("description", ""),
              f"""<section class="band ahead" style="background-image:linear-gradient({D},#002a6bee,#01388599),url({img_src(p.get('image'))})"><div class="wrap"><nav class="crumbs" aria-label="breadcrumb"><a href="index.html">{TT["crumb_home"]}</a><span aria-hidden="true">/</span><a href="blog.html">{dict(fr="Blog", ar="المدونة", en="Blog", es="Blog")[lang]}</a><span aria-hidden="true">/</span><span aria-current="page">{B["cats"].get(p.get("category", "tips"), "")}</span></nav><h1>{p.get('title', '')}</h1><p class="meta"><time datetime="{str(p.get('date', ''))[:10]}">{nice_date(p.get('date'), lang)}</time> · {p['minutes']} {B['min']} · {TT['g_by']}</p></div></section>
 <section class="band"><article>
 {DISC}

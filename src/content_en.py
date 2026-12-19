@@ -1,16 +1,16 @@
 S = {
 "name": "English", "short": "EN", "dir": "ltr", "locale": "en_GB",
 "ui": {
- "search_meta": "Voyagy: travel ideas and guides for travellers worldwide, whether they leave from Morocco or anywhere else. Flights, hotels, cruises, activities and eSIMs from booking partners.",
+ "search_meta": "Voyaveo: travel ideas and guides for travellers worldwide, whether they leave from Morocco or anywhere else. Flights, hotels, cruises, activities and eSIMs from booking partners.",
  "trust": ["Travel ideas all year round", "Book with well-known partners"],
  "how": "About us",
  "nav": {"flights": "Flights", "hotels": "Hotels", "cruises": "Cruises", "activities": "Activities", "esim": "eSIM", "destinations": "Destinations"},
  "nav_aria": "Services", "lang_aria": "Language: English", "cta": "Plan my trip", "menu": "Menu",
  "tagline": "Everything a traveller needs, before, during and after the trip.",
  "f_guides": "Guides",
- "f_disc": "Voyagy inspires and guides you. You book and pay directly with our partners. Photos: Unsplash.",
+ "f_disc": "Voyaveo inspires and guides you. You book and pay directly with our partners. Photos: Unsplash.",
  "bnav": ["Home", "Flights", "Hotels", "Cruises", "Guides"], "bnav_aria": "Mobile navigation",
- "disc": "This article contains affiliate links: if you book through them, Voyagy may earn a commission at no extra cost to you. <a href=\"affiliation.html\">Learn more</a>.",
+ "disc": "This article contains affiliate links: if you book through them, Voyaveo may earn a commission at no extra cost to you. <a href=\"affiliation.html\">Learn more</a>.",
  "see_hotels": "See hotels", "see_departures": "See departures", "prev": "Previous", "next": "Next",
 },
 "posts": [
@@ -24,15 +24,15 @@ S = {
             ("Greek islands", "Athens, Mykonos, Santorini", "7 to 10 nights"),
             ("Norwegian fjords", "Bergen, Geiranger, Stavanger", "7 to 12 nights"),
             ("Canaries and Madeira", "Tenerife, Lanzarote, Funchal", "7 nights on average")],
-"faq": [("How do I book with Voyagy?", "Choose your destination, then click the flight, hotel or activity you like. You book and pay directly with our partners (Booking.com, GetYourGuide, Expedia, Airalo…), who send you the confirmation."),
-        ("Is the price higher if I go through Voyagy?", "No. The price is the one shown by the partner. Voyagy may receive a commission from them, at no cost to you."),
+"faq": [("How do I book with Voyaveo?", "Choose your destination, then click the flight, hotel or activity you like. You book and pay directly with our partners (Booking.com, GetYourGuide, Expedia, Airalo…), who send you the confirmation."),
+        ("Is the price higher if I go through Voyaveo?", "No. The price is the one shown by the partner. Voyaveo may receive a commission from them, at no cost to you."),
         ("Can I pay with my bank card?", "Usually yes: Visa and Mastercard are accepted by our partners worldwide. With a Moroccan card, turn on international payments and check your online spending limit with your bank."),
         ("How does the flight search work?", "The search shows current flights and prices through Aviasales. You buy your ticket directly on the website of the airline or agency you choose, which sends you the e-ticket."),
         ("Who do I contact to cancel or change a booking?", "The partner you booked with: their contact details are in your confirmation email."),
         ("Do I need a visa for a Mediterranean cruise?", "To board in a European Union port, many nationalities, including Moroccan citizens, need a Schengen visa. See our cruise guide and official sources.")],
 "home": {
- "title": "Voyagy – flights, hotels, cruises and activities",
- "desc": "Voyagy helps travellers worldwide plan their trip: flights, hotels, cruises, activities and eSIMs, with practical guides.",
+ "title": "Voyaveo – flights, hotels, cruises and activities",
+ "desc": "Voyaveo helps travellers worldwide plan their trip: flights, hotels, cruises, activities and eSIMs, with practical guides.",
  "h1": "Travel smart, from your flight to your hotel.",
  "lead": "Flights, hotels, cruises, activities and eSIMs: book with well-known partners, with guides written for travellers worldwide.",
  "tabs_aria": "Search type", "tabs": ["Flights", "Hotels", "Activities", "Cruises", "eSIM"],
@@ -58,14 +58,14 @@ S = {
  "steps": [("Get inspired", "Read our guides: budget, visas, where to stay, what to book."), ("Choose", "Run a search and find the offer you like."), ("Book with the partner", "You pay on their site and receive your confirmation.")],
  "partners": "Our booking partners:",
  "guides_h": "Travel guides", "guides_sub": "New articles every week",
- "ai_h": "Coming soon: your smart trip planner", "ai_p": "Describe your trip in one sentence and Voyagy suggests the itinerary, accommodation, activities and total budget.", "ai_btn": "Email us",
+ "ai_h": "Coming soon: your smart trip planner", "ai_p": "Describe your trip in one sentence and Voyaveo suggests the itinerary, accommodation, activities and total budget.", "ai_btn": "Email us",
  "chat_aria": "Sample conversation with the planner",
  "chat_q": "I want to spend 7 days in Spain with 10,000 MAD for two people.",
  "chat_a": "Here is a suggestion: flight Casablanca → Seville, 3 nights in Seville, 3 nights in Granada, a visit to the Alhambra… Detailed budget below.",
  "chat_note": "Preview of the upcoming feature.",
  "faq_h": "Frequently asked questions", "faq_more": "Another question? <a href=\"contact.html\">Contact us</a>.",
 },
-"dest": {"title": "Destinations and travel guides | Voyagy", "desc": "All Voyagy destinations and practical guides: hotels, cruises, activities and eSIMs.",
+"dest": {"title": "Destinations and travel guides | Voyaveo", "desc": "All Voyaveo destinations and practical guides: hotels, cruises, activities and eSIMs.",
          "h1": "Destinations and guides", "sub": "Where to go, where to stay, what to book.", "guides_h": "Practical guides", "hotels_h": "Find a hotel by destination"},
 }
 
@@ -81,7 +81,7 @@ ACTS = [
 
 S["guides"] = {
 "croisiere-depuis-le-maroc.html": {
- "title": "Your first cruise from Morocco: practical guide | Voyagy",
+ "title": "Your first cruise from Morocco: practical guide | Voyaveo",
  "desc": "Departure ports, Schengen visa, budget and tips for a successful first Mediterranean cruise from Morocco.",
  "kicker": "Cruise guide", "sub": "Ports, visas, budget and bookings, step by step.",
  "body": lambda box: f"""<p>A Mediterranean cruise lets you see several countries in a week while unpacking only once. To make the most of it, the key is to prepare three things well: the departure port, the visa and the full budget.</p>
@@ -109,14 +109,14 @@ S["guides"] = {
 <p>Internet on board is often expensive. A regional eSIM for Europe lets you use data at every stop. <a href="esim-voyage.html">Read our eSIM guide</a>.</p>
 <p class="small">General information: check with official sources (consulates, cruise lines) before booking.</p>"""},
 "que-faire-a-marrakech.html": {
- "title": "Things to do in Marrakech: 7 experiences to book | Voyagy",
+ "title": "Things to do in Marrakech: 7 experiences to book | Voyaveo",
  "desc": "Agafay desert, Ourika valley, Essaouira, hot-air balloon: the best activities to book in Marrakech.",
  "kicker": "Explore Morocco", "sub": "For a 3 to 5 day stay.",
  "body": lambda box: "<p>Marrakech is best explored on foot in the medina, but its finest memories are often an hour's drive away. Here are seven experiences to book in advance, especially in high season.</p>\n"
    + "".join(f'<h2>{i+1}. {t}</h2><p>{d}</p><p><a class="btn alt" style="color:var(--link)" data-aff="{k}" href="#">Check availability</a></p>' for i, (t, d, k) in enumerate(ACTS))
    + box("Where to stay in Marrakech?", "A riad in the medina for atmosphere, a hotel in Gueliz or Hivernage for peace and quiet.", "booking_marrakech", "See riads and hotels")},
 "esim-voyage.html": {
- "title": "Travel eSIM: stay connected without roaming | Voyagy",
+ "title": "Travel eSIM: stay connected without roaming | Voyaveo",
  "desc": "How a travel eSIM works, how to check your phone is compatible and how to install it before you leave.",
  "kicker": "Practical tips", "sub": "Set up in minutes, before you leave.",
  "body": lambda box: f"""<p>An eSIM is a digital SIM card: you buy a data plan online, scan a QR code, and your phone connects to the local network as soon as you land. Your usual SIM card stays in place for calls and texts.</p>
@@ -132,38 +132,38 @@ S["guides"] = {
 }
 
 S["legal"] = {
-"a-propos.html": ("About", "About Voyagy", """<p>Voyagy started from a simple idea: bring together in one place everything a traveller needs, before, during and after the trip.</p>
+"a-propos.html": ("About", "About Voyaveo", """<p>Voyaveo started from a simple idea: bring together in one place everything a traveller needs, before, during and after the trip.</p>
 <p>Our practical guides are written for travellers worldwide, whether they leave from Morocco or anywhere else. Our experience comes from the cruise industry and travel content.</p>
 <p>Our long-term goal: an app that plans and organises your trip from A to Z.</p>"""),
-"affiliation.html": ("Our partners", "Our travel partners", """<p>Some links on this site are affiliate links. If you book a flight, hotel, car, transfer, activity, cruise, insurance, VPN or eSIM after clicking one of them, Voyagy may receive a commission from the partner. The price stays the same for you.</p>
-<p>Voyagy is not a travel agency. We do not sell, collect payment for or confirm any booking: the contract, payment and customer service are handled directly by the partner you book with.</p>
+"affiliation.html": ("Our partners", "Our travel partners", """<p>Some links on this site are affiliate links. If you book a flight, hotel, car, transfer, activity, cruise, insurance, VPN or eSIM after clicking one of them, Voyaveo may receive a commission from the partner. The price stays the same for you.</p>
+<p>Voyaveo is not a travel agency. We do not sell, collect payment for or confirm any booking: the contract, payment and customer service are handled directly by the partner you book with.</p>
 <p>Our recommendations stay independent: we only recommend what we would suggest to a friend.</p>"""),
-"confidentialite.html": ("Privacy", "Privacy policy", """<p>Voyagy does not ask you to create an account and does not collect payment data.</p>
+"confidentialite.html": ("Privacy", "Privacy policy", """<p>Voyaveo does not ask you to create an account and does not collect payment data.</p>
 <p>The site may use audience measurement tools (for example Google Analytics) to understand which pages are useful. When you click a partner link, the partner may set a cookie to attribute the booking; see its privacy policy.</p>
-<p>Your language choice is saved in your browser (local storage) so the site opens in that language on your next visit. It is not sent to Voyagy.</p>
+<p>Your language choice is saved in your browser (local storage) so the site opens in that language on your next visit. It is not sent to Voyaveo.</p>
 <p>For any question about your data, use the <a href="contact.html">Contact</a> page. This policy will be updated if new services are added.</p>"""),
 "contact.html": ("Contact", "Contact", """<p>A question about a guide, a destination suggestion or a partnership proposal?</p>
 <ul><li>Email: <a data-contact="email" href="#"></a></li></ul>
-<p class="small">Voyagy does not take bookings: for an existing booking, contact the partner concerned directly.</p>"""),
+<p class="small">Voyaveo does not take bookings: for an existing booking, contact the partner concerned directly.</p>"""),
 }
 
 S["ui"]["nav"]["blog"] = "Blog"
 S["ui"]["bnav"][4] = "Blog"
 S["ui"]["consent"] = ("We use Google Analytics to understand which pages are useful. Do you accept audience measurement?", "Accept", "Decline")
 S["blog"] = {
- "title": "Travel blog: guides and tips | Voyagy", "desc": "All Voyagy blog articles: cruises, destinations, flights, hotels and practical tips for travellers worldwide.",
- "h1": "The Voyagy blog", "sub": "Guides, trip ideas and practical tips.", "filter": "Filter by topic", "all": "All",
+ "title": "Travel blog: guides and tips | Voyaveo", "desc": "All Voyaveo blog articles: cruises, destinations, flights, hotels and practical tips for travellers worldwide.",
+ "h1": "The Voyaveo blog", "sub": "Guides, trip ideas and practical tips.", "filter": "Filter by topic", "all": "All",
  "cats": {"cruise": "Cruises", "destination": "Destinations", "flights": "Flights", "hotels": "Hotels", "tips": "Practical tips"},
  "guide": "Complete guide", "min": "min read", "empty": "No articles on this topic yet.", "back": "All articles", "cta": "See the offer",
 }
 S["plan"] = {
- "title": "Plan my trip: write to us by email | Voyagy", "desc": "Describe your travel plans and send them to Voyagy by email at voyagymaroc@gmail.com.",
- "subject": "My travel plans – Voyagy", "kicker": "Contact by email", "h1": "Plan my trip", "sub": "Describe your plans: your email app opens with a message ready to send to voyagymaroc@gmail.com.",
+ "title": "Plan my trip: write to us by email | Voyaveo", "desc": "Describe your travel plans and send them to Voyaveo by email at voyagymaroc@gmail.com.",
+ "subject": "My travel plans – Voyaveo", "kicker": "Contact by email", "h1": "Plan my trip", "sub": "Describe your plans: your email app opens with a message ready to send to voyagymaroc@gmail.com.",
  "name": "Full name", "phone": "WhatsApp / phone", "email": "Email (optional)", "dest": "Destination", "dest_ph": "E.g. Istanbul, Mediterranean cruise",
  "when": "Preferred departure date", "nights": "Number of nights", "pax": "Travellers", "budget": "Total budget (MAD)", "budget_ph": "E.g. 15000",
  "need": "What you are interested in", "services": [("vol", "Flight"), ("hotel", "Hotel"), ("voiture", "Car"), ("activites", "Activities"), ("croisiere", "Cruise"), ("esim", "eSIM")],
  "msg": "Your message", "msg_ph": "What you like, constraints, questions…",
- "consent": "I agree that Voyagy may use this information to reply to me (see the <a href=\"confidentialite.html\">privacy policy</a>).",
+ "consent": "I agree that Voyaveo may use this information to reply to me (see the <a href=\"confidentialite.html\">privacy policy</a>).",
  "send": "Prepare my email", "ok": "Your email app is opening. If nothing appears, write to us directly at voyagymaroc@gmail.com.",
  "err": "Sending failed. Please try again or message us on WhatsApp.",
  "how_h": "How does it work?", "how": ["You describe your plans.", "Your email app opens with the message ready for voyagymaroc@gmail.com.", "You send it, then book directly with the partner of your choice."],
@@ -172,14 +172,14 @@ S["plan"] = {
 _t, _h, _b = S["legal"]["confidentialite.html"]
 S["legal"]["confidentialite.html"] = (_t, _h, _b.replace("<p>Your language choice", "<p>The \"Plan my trip\" form stores nothing: it prepares an email in your own email app, which you choose whether to send to voyagymaroc@gmail.com.</p>\n<p>Your language choice"))
 
-# --- Positionnement : Voyagy, votre guide de voyage personnel
-S["ui"].update(search_meta='Voyagy, your personal travel guide: clear advice and simple tools to find the best flights, hotels, cruises and activities yourself.', trust=['Your personal travel guide', 'You choose, you book with trusted partners'], tagline='Your personal travel guide: choose simply, travel with peace of mind.', f_disc='Voyagy guides you to the right choice. You book and pay directly with the partner of your choice.')
-S["home"].update(title='Voyagy – your personal travel guide', desc='Voyagy is your personal travel guide: clear advice and simple tools to find the flight, hotel, cruise or activity that suits you.', perks=['Clear advice so you can choose yourself', 'Compare freely, with no added fees', 'Book directly with trusted partners'], steps_h='Your trip in 3 simple steps', steps=[('Discover', 'Our guides give you the right benchmarks: season, visa, budget, neighbourhood.'), ('Compare', 'Our tools show you the options side by side in a few clicks.'), ('Choose and go', 'Book directly with the partner of your choice, with confidence.')], guides_h='Tips from your guide', hotels_sub='Riads, hotels, apartments: find the one that suits you')
-S["faq"][0] = ('How does Voyagy help me choose?', 'Voyagy is your guide: our articles and tools help you compare the options (season, visa, budget, neighbourhood). Once you have chosen, you book and pay directly with the partner (Booking.com, GetYourGuide, Expedia, Airalo…), who sends you the confirmation.')
+# --- Positionnement : Voyaveo, votre guide de voyage personnel
+S["ui"].update(search_meta='Voyaveo, your personal travel guide: clear advice and simple tools to find the best flights, hotels, cruises and activities yourself.', trust=['Your personal travel guide', 'You choose, you book with trusted partners'], tagline='Your personal travel guide: choose simply, travel with peace of mind.', f_disc='Voyaveo guides you to the right choice. You book and pay directly with the partner of your choice.')
+S["home"].update(title='Voyaveo – your personal travel guide', desc='Voyaveo is your personal travel guide: clear advice and simple tools to find the flight, hotel, cruise or activity that suits you.', perks=['Clear advice so you can choose yourself', 'Compare freely, with no added fees', 'Book directly with trusted partners'], steps_h='Your trip in 3 simple steps', steps=[('Discover', 'Our guides give you the right benchmarks: season, visa, budget, neighbourhood.'), ('Compare', 'Our tools show you the options side by side in a few clicks.'), ('Choose and go', 'Book directly with the partner of your choice, with confidence.')], guides_h='Tips from your guide', hotels_sub='Riads, hotels, apartments: find the one that suits you')
+S["faq"][0] = ('How does Voyaveo help me choose?', 'Voyaveo is your guide: our articles and tools help you compare the options (season, visa, budget, neighbourhood). Once you have chosen, you book and pay directly with the partner (Booking.com, GetYourGuide, Expedia, Airalo…), who sends you the confirmation.')
 S["dest"]["sub"] = 'Where to go, where to stay, what to book: your guide to choosing well.'
 S["blog"].update(sub='Tips from your guide to help you choose simply.', cta='Compare the options')
-S["legal"]["a-propos.html"] = S["legal"]["a-propos.html"][:2] + ('<p>Voyagy is your personal travel guide. Our idea is simple: give you the right benchmarks so you can find the best choices yourself, easily and stress-free.</p>\n<p>Our guides answer the real questions of travellers worldwide: when to go, which visa, what budget, where to stay, what to book. Our tools help you compare in a few clicks.</p>\n<p>Every choice stays yours: you compare, you choose, then you book directly with the partner that suits you. Our experience comes from the world of cruises and travel content.</p>\n<p>Our ambition: that every trip starts with a simple, confident decision.</p>',)
-S["legal"]["affiliation.html"] = S["legal"]["affiliation.html"][:2] + ('<p>Some links on this site are affiliate links. If you book a flight, hotel, car, transfer, activity, cruise, insurance, VPN or eSIM after clicking one of them, Voyagy may receive a commission from the partner. The price stays the same for you.</p>\n<p>Voyagy guides you and helps you compare. Booking, payment and customer service are handled directly by the partner you choose.</p>\n<p>Our recommendations stay independent: we only recommend what we would suggest to a friend.</p>',)
+S["legal"]["a-propos.html"] = S["legal"]["a-propos.html"][:2] + ('<p>Voyaveo is your personal travel guide. Our idea is simple: give you the right benchmarks so you can find the best choices yourself, easily and stress-free.</p>\n<p>Our guides answer the real questions of travellers worldwide: when to go, which visa, what budget, where to stay, what to book. Our tools help you compare in a few clicks.</p>\n<p>Every choice stays yours: you compare, you choose, then you book directly with the partner that suits you. Our experience comes from the world of cruises and travel content.</p>\n<p>Our ambition: that every trip starts with a simple, confident decision.</p>',)
+S["legal"]["affiliation.html"] = S["legal"]["affiliation.html"][:2] + ('<p>Some links on this site are affiliate links. If you book a flight, hotel, car, transfer, activity, cruise, insurance, VPN or eSIM after clicking one of them, Voyaveo may receive a commission from the partner. The price stays the same for you.</p>\n<p>Voyaveo guides you and helps you compare. Booking, payment and customer service are handled directly by the partner you choose.</p>\n<p>Our recommendations stay independent: we only recommend what we would suggest to a friend.</p>',)
 import re as _re
 _c = S["legal"]["contact.html"]
 S["legal"]["contact.html"] = _c[:2] + (_re.sub(r'<p class="small">.*?</p>', '<p class="small">' + 'For a booking you have already made, contact the partner you booked with directly: their details are in your confirmation email.' + '</p>', _c[2], flags=_re.S),)

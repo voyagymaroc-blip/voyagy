@@ -1,4 +1,4 @@
-/* ===== Outils Voyagy : où partir, visa, budget, croisières ===== */
+/* ===== Outils Voyaveo : où partir, visa, budget, croisières ===== */
 :root{color-scheme:light;--free:#12683d;--online:#8a5a00;--visa:#a3261a;--ma:#013885}
 [hidden]{display:none!important}
 .track,.dgrid,.ccs{align-items:stretch}
@@ -189,7 +189,7 @@ html[lang=ar] :is(.dc h3,.facts dd,.money b,.bres output,.bw .plan legend,.bres 
 [dir=rtl] .cx a::after{content:"‹"}
 .cx a:hover{color:var(--link)}
 .cc{scroll-margin-top:90px}
-/* Lettre Voyagy (newsletter) */
+/* Lettre Voyaveo (newsletter) */
 footer{padding-top:56px}
 .nl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:center;max-width:1180px;margin:0 auto;padding:36px 44px;border-radius:20px;color:#fff;
  background:linear-gradient(135deg,#013885 0%,#0256b0 100%);border:1px solid #ffffff1f;box-shadow:0 12px 32px #0000002e}

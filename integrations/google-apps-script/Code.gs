@@ -1,5 +1,5 @@
 /**
- * VOYAGY – Back-office gratuit (Google Sheets + Apps Script)
+ * VOYAVEO – Back-office gratuit (Google Sheets + Apps Script)
  * Articles du blog, demandes clients, newsletter, mesure d'audience et commissions Travelpayouts.
  * À coller dans Google Sheets > Extensions > Apps Script. Voir LISEZMOI.md dans ce dossier.
  *
@@ -122,7 +122,7 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    if (d.action === 'newsletter') {                 // lettre Voyagy : onglet « Newsletter », une ligne par adresse
+    if (d.action === 'newsletter') {                 // lettre Voyaveo : onglet « Newsletter », une ligne par adresse
       const email = String(d.email || '').trim().toLowerCase();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 200 || d.consentement !== 'oui') return out_({ ok: false, error: 'champs' });
       let nl = ss_().getSheetByName('Newsletter');
@@ -137,7 +137,7 @@ function doPost(e) {
       const row = { id: Utilities.getUuid(), date: new Date().toISOString(), statut: 'nouveau', note: '', maj: '' };
       sh.appendRow(HEAD.map(h => (h in row) ? row[h] : clean_(d[h], h === 'message' ? 2000 : 200)));
       const mail = props.getProperty('NOTIFY_EMAIL');
-      if (mail) MailApp.sendEmail(mail, 'Nouvelle demande Voyagy : ' + clean_(d.destination, 80),
+      if (mail) MailApp.sendEmail(mail, 'Nouvelle demande Voyaveo : ' + clean_(d.destination, 80),
         'Nom : ' + d.nom + '\nTéléphone : ' + d.telephone + '\nE-mail : ' + (d.email || '') + '\nDestination : ' + d.destination +
         '\nBudget : ' + (d.budget || '') + '\nMessage : ' + (d.message || '') + '\n\nOuvrez le tableau de bord pour suivre cette demande.');
       return out_({ ok: true });
@@ -182,7 +182,7 @@ function doPost(e) {
 function imgFolder_() {
   const p = PropertiesService.getScriptProperties(), id = p.getProperty('IMG_FOLDER');
   if (id) { try { return DriveApp.getFolderById(id); } catch (x) {} }
-  const f = DriveApp.createFolder('Voyagy – images des articles');
+  const f = DriveApp.createFolder('Voyaveo – images des articles');
   p.setProperty('IMG_FOLDER', f.getId());
   return f;
 }
