@@ -86,6 +86,7 @@ LC = {c: importlib.import_module("content_" + c).S for c in LANGS}
 from legal_pages import legal_page, FILE as LEGAL_FILE
 from privacy_pages import privacy_page, cookies_page, CK as _CK
 CK_LINK = {c: _CK[c]["title"] for c in _CK}
+COPY = {'fr': 'Tous droits réservés.', 'ar': 'جميع الحقوق محفوظة.', 'en': 'All rights reserved.', 'es': 'Todos los derechos reservados.'}
 SKIP = {'fr': 'Aller au contenu', 'ar': 'الانتقال إلى المحتوى', 'en': 'Skip to content', 'es': 'Ir al contenido'}
 CK_MORE = {"fr": "En savoir plus", "ar": "اعرف المزيد", "en": "Learn more", "es": "Más información"}
 for _c in LANGS: LC[_c]["legal"][LEGAL_FILE] = legal_page(_c, DOMAIN)   # mentions légales et conditions d'utilisation
@@ -321,7 +322,7 @@ def build(lang):
 <p class="fnl-note">{TT['nl_note']} <a href="confidentialite.html">{TT['nl_priv_link']}</a></p>
 <input type="text" name="site" tabindex="-1" autocomplete="off" class="nl-hp" aria-hidden="true">
 <p class="nl-msg" role="status" hidden></p></form></div>
-</div><p class="wrap small" style="color:#bcd0cf;padding-bottom:24px">{U['f_disc']}</p></footer>
+</div><p class="wrap small" style="color:#bcd0cf;padding-bottom:8px">{U['f_disc']}</p><p class="wrap small copy" style="color:#bcd0cf;padding-bottom:24px">© {__import__("datetime").date.today().year} Voyaveo. {COPY[lang]}</p></footer>
 <nav class="bnav" aria-label="{U['bnav_aria']}">{bnav}</nav>
 <a class="wa" data-contact="whatsapp" data-hide-self href="#" aria-label="WhatsApp Voyaveo">WhatsApp</a>
 <script src="{P}assets/affiliates.js?v={AV['affiliates.js']}"></script>
