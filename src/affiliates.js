@@ -39,7 +39,7 @@ window.VOYAGY = {
 
   // ---- Statistiques (gratuit) : identifiant Google Analytics 4, ex. "G-XXXXXXXXXX".
   // Vide = aucune mesure. Les visiteurs doivent d'abord accepter (bandeau en bas de page).
-  ga4Id: "",
+  ga4Id: "G-NJN69WMPJN",
 
   // ---- Demandes « Planifier mon voyage » (gratuit) : adresse de votre script Google
   // (voir integrations/google-apps-script/LISEZMOI.md), ex. "https://script.google.com/macros/s/.../exec".
