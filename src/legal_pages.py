@@ -6,7 +6,7 @@ EDITEUR = ""        # nom de la personne ou de la société qui publie le site, 
 RESPONSABLE = ""    # directeur de la publication (souvent la même personne)
 ADRESSE = ""        # adresse postale, ex. « 12 rue …, Casablanca, Maroc »
 IDENTIFIANT = ""    # ICE, RC ou identifiant fiscal, si vous en avez un
-MISE_A_JOUR = {"fr": "17 décembre 2026", "ar": "17 دجنبر 2026", "en": "17 December 2026", "es": "17 de diciembre de 2026"}
+MISE_A_JOUR = {"fr": "19 décembre 2026", "ar": "19 دجنبر 2026", "en": "19 December 2026", "es": "19 de diciembre de 2026"}
 
 # Hébergeur du site (Cloudflare Pages)
 HEBERGEUR = "Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA – cloudflare.com"

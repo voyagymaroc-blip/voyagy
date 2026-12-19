@@ -64,12 +64,12 @@
     return "";
   };
 
-  const KEY = "voyagy_last_search";
+  const KEY = "voyaveo_last_search";
   const save = (t, href, text) => { try { localStorage.setItem(KEY, JSON.stringify({ href, name: t.name, text, ts: Date.now() })); } catch (e) {} };
 
   // Panneau affiché sur Voyaveo après le départ vers le partenaire
   let box;
-  const shown = new Set(JSON.parse(sessionStorage.getItem("voyagy_ho") || "[]"));
+  const shown = new Set(JSON.parse(sessionStorage.getItem("voyaveo_ho") || "[]"));
   const panel = (t, href, text) => {
     if (box) box.remove();
     box = document.createElement("div"); box.className = "ho"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-labelledby", "ho-h");

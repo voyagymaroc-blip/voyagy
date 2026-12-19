@@ -17,7 +17,7 @@
   const call = body => DEMO ? demoApi(body) : B.api(body);
 
   /* ================= Démonstration (sans script Google) ================= */
-  const DA = "voyagy-demo-arts";
+  const DA = "voyaveo-demo-arts";
   const demoArts = () => { try { return JSON.parse(localStorage.getItem(DA)) || []; } catch (e) { return []; } };
   async function demoApi(b) {
     let rows = demoArts();

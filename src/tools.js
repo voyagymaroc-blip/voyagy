@@ -120,7 +120,7 @@
   const bud = $("bud");
   if (bud) {
     const { d: dests, m: M } = JSON.parse($("b-data").textContent);
-    const KEY = "voyagy-budget", IDS = ["dest", "pax", "nights", "date", "flight", "hotel", "food", "move", "acts", "paper", "safe", "max"];
+    const KEY = "voyaveo-budget", IDS = ["dest", "pax", "nights", "date", "flight", "hotel", "food", "move", "acts", "paper", "safe", "max"];
     const PRESET = { eco: [400, 150, 50, 300, 400], mid: [800, 300, 80, 800, 600], top: [2200, 700, 250, 2000, 900] };
     const loc = { fr: "fr-FR", ar: "en-US", en: "en-GB", es: "es-ES" }[lang] || "fr-FR";
     const nf = new Intl.NumberFormat(loc, { maximumFractionDigits: 0, useGrouping: "always" });
@@ -205,7 +205,7 @@
   /* Formulaire « Planifier » : reprend la destination ou le budget calculé */
   const plan = $("plan");
   if (plan) {
-    let s = null; try { s = JSON.parse(sessionStorage.getItem("voyagy-plan")); sessionStorage.removeItem("voyagy-plan"); } catch (e) {}
+    let s = null; try { s = JSON.parse(sessionStorage.getItem("voyaveo-plan")); sessionStorage.removeItem("voyaveo-plan"); } catch (e) {}
     if (s) for (const k of ["destination", "nuits", "voyageurs", "date_depart", "budget", "message"]) if (s[k] && plan.elements[k]) plan.elements[k].value = s[k];
     const slug = params.get("dest"), names = JSON.parse(plan.dataset.dests || "{}");
     if (!s && slug && Object.hasOwn(names, slug)) plan.elements.destination.value = names[slug];

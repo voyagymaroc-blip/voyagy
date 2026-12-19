@@ -6,6 +6,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "public")
 sys.path.insert(0, SRC)
 from mdlite import read_post, markdown
 # Back-office : adresse du script Google (src/affiliates.js → leadsEndpoint, ou variable VOYAGY_API)
+CONTACT = (re.search(r'contactEmail:\s*"([^"]*)"', open(os.path.join(SRC, "affiliates.js"), encoding="utf-8").read()) or [0, ""])[1].strip()
 API = (os.environ.get("VOYAGY_API") or (re.search(r'leadsEndpoint:\s*"([^"]*)"', open(os.path.join(SRC, "affiliates.js"), encoding="utf-8").read()) or [0, ""])[1]).strip()
 def sheet_articles():
     """Articles écrits dans le tableau de bord (onglet Articles de Google Sheets), lus à chaque construction du site."""
@@ -54,6 +55,8 @@ AV = {f: _hl.md5(open(SRC + "/" + f, "rb").read()).hexdigest()[:8] for f in ["st
 for f in ["logo.png", "logo-compact.png", "logo-header.png", "logo-white.png", "favicon.png", "apple-touch-icon.png"]:
     shutil.copy(SRC + "/logo/" + f, OUT + "/assets/" + f)
 shutil.copy(SRC + "/logo/src.png", OUT + "/assets/logo-original.png")
+# Polices hébergées sur le site (aucun appel à Google Fonts)
+shutil.copytree(SRC + "/fonts", OUT + "/assets/fonts", dirs_exist_ok=True)
 for f in os.listdir(SRC + "/img"):
     shutil.copy(os.path.join(SRC, "img", f), OUT + "/assets/img/" + f)
 if os.path.isdir(SRC + "/uploads"):                      # images ajoutées depuis le CMS
@@ -70,7 +73,7 @@ open(OUT + "/_headers", "w", newline="\n").write(
     "  Permissions-Policy: camera=(), microphone=(), geolocation=()\n"
     "/admin/*\n  X-Robots-Tag: noindex, nofollow\n  X-Frame-Options: DENY\n  Cache-Control: no-store\n"
     # le tableau de bord ne charge que ses propres scripts, et ne parle qu'au script Google
-    "  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://open.er-api.com https://script.google.com https://script.googleusercontent.com; frame-src https://lookerstudio.google.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'\n")
+    "  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://open.er-api.com https://script.google.com https://script.googleusercontent.com; frame-src https://lookerstudio.google.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'\n")
 # Cloudflare Pages : seule l'adresse /api/* passe par une fonction (l'assistant) ; tout le reste est servi directement, sans quota
 open(OUT + "/_routes.json", "w", newline="\n").write('{"version": 1, "include": ["/api/*"], "exclude": []}\n')
 
@@ -81,6 +84,10 @@ TP_SCRIPT = re.sub(r"<!--.*?-->", "", open(SRC + "/travelpayouts.html", encoding
 LANGS = os.environ.get("VOYAGY_LANGS", "fr,ar,en,es").split(",")  # le français reste à la racine
 LC = {c: importlib.import_module("content_" + c).S for c in LANGS}
 from legal_pages import legal_page, FILE as LEGAL_FILE
+from privacy_pages import privacy_page, cookies_page, CK as _CK
+CK_LINK = {c: _CK[c]["title"] for c in _CK}
+SKIP = {'fr': 'Aller au contenu', 'ar': 'الانتقال إلى المحتوى', 'en': 'Skip to content', 'es': 'Ir al contenido'}
+CK_MORE = {"fr": "En savoir plus", "ar": "اعرف المزيد", "en": "Learn more", "es": "Más información"}
 for _c in LANGS: LC[_c]["legal"][LEGAL_FILE] = legal_page(_c, DOMAIN)   # mentions légales et conditions d'utilisation
 # Réseaux sociaux Voyaveo (pied de page de toutes les pages, À propos, Contact, données Google)
 SOCIAL = [
@@ -172,7 +179,7 @@ CURASK = {"fr": "Votre devise|Les prix du site s'afficheront aussi dans cette de
           "ar": "عملتك|ستظهر أسعار الموقع أيضاً بهذه العملة.|استخدام|اختيار عملة أخرى|إغلاق",
           "en": "Your currency|Prices on the site will also be shown in this currency.|Use|Choose another currency|Close",
           "es": "Su moneda|Los precios del sitio también se mostrarán en esta moneda.|Usar|Elegir otra moneda|Cerrar"}
-PAGES = ["index.html", "vols.html", "hotels.html", "destinations.html", "blog.html"] + GUIDES + ["a-propos.html", "affiliation.html", "confidentialite.html", "contact.html", "mentions-legales.html", "credits-photos.html"] + TOOL_PAGES + LINE_PAGES + ITIN_PAGES
+PAGES = ["index.html", "vols.html", "hotels.html", "destinations.html", "blog.html"] + GUIDES + ["a-propos.html", "affiliation.html", "confidentialite.html", "contact.html", "mentions-legales.html", "cookies.html", "credits-photos.html"] + TOOL_PAGES + LINE_PAGES + ITIN_PAGES
 GUIDE_CAT = ["cruise", "destination", "tips"]
 BLOG = os.path.join(ROOT, "content", "blog")
 # Publication programmée : un article daté dans le futur n'apparaît nulle part avant sa date.
@@ -260,7 +267,7 @@ def build(lang):
         nav = "".join(f'<a href="{h}"{" aria-current=page" if h==active else ""}><svg viewBox="0 0 24 24" aria-hidden="true">{ICO[i]}</svg>{U["nav"][k]}</a>' for h, k, i in NAV)
         alts = "".join(f'<link rel="alternate" hreflang="{c}" href="{url(c, fname)}">\n' for c in avail) + f'<link rel="alternate" hreflang="x-default" href="{url("fr" if "fr" in avail else avail[0], fname)}">'
         langs = "".join(f'<a href="{rel(lang, c, fname if c in avail else "blog.html")}" hreflang="{c}" lang="{c}" data-setlang="{c}"{" aria-current=true" if c==lang else ""}>{LC[c]["name"]}<small>{LC[c]["short"]}</small></a>' for c in LANGS)
-        fonts = "family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800" + ("&family=Cairo:wght@400;600;700;800" if lang == "ar" else "")
+        fonts = (f'<link rel="stylesheet" href="{P}assets/fonts/fonts-ar.css">' if lang == "ar" else "")
         bn = U["bnav"]
         bnav = "".join(f'<a href="{h}"><svg viewBox="0 0 24 24" aria-hidden="true">{ICO[i]}</svg><span>{t}</span></a>' for h, t, i in [
             ("index.html", bn[0], "home"), ("vols.html", bn[1], "plane"), ("hotels.html", bn[2], "bed"),
@@ -283,8 +290,7 @@ def build(lang):
 <meta property="og:url" content="{url(lang, fname)}">
 <meta name="twitter:card" content="summary_large_image">
 {head}
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{P}assets/fonts/fonts.css">{fonts}
 <link rel="stylesheet" href="{P}assets/style.css?v={AV['style.css']}">
 <link rel="stylesheet" href="{P}assets/tools.css?v={AV['tools.css']}">
 <link rel="icon" type="image/png" href="{P}assets/favicon.png">
@@ -292,14 +298,15 @@ def build(lang):
 <meta name="theme-color" content="#013885">
 {TP_SCRIPT}
 </head>
-<body data-curask="{CURASK[lang]}" data-consent="{U['consent'][0]}" data-consent-yes="{U['consent'][1]}" data-consent-no="{U['consent'][2]}">
+<body data-curask="{CURASK[lang]}" data-consent="{U['consent'][0]}" data-consent-yes="{U['consent'][1]}" data-consent-no="{U['consent'][2]}" data-consent-more="{CK_MORE[lang]}" data-consent-href="{P}cookies.html">
+<a class="skip" href="#contenu">{SKIP[lang]}</a>
 <div class="tb"><div class="wrap"><span class="trust">{"".join(f"<span>{t}</span>" for t in U["trust"])}</span><span class="tbr"><a href="a-propos.html">{U["how"]}</a><a data-contact="whatsapp" data-hide-self href="#">WhatsApp</a></span></div></div>
 <header class="top"><div class="wrap"><a class="logo" href="index.html"><img src="{P}assets/logo-header.png" alt="Voyaveo" width="900" height="299"></a>
 <nav id="menu" aria-label="{U['nav_aria']}">{nav}</nav>
 <div class="hact"><div class="lang"><button type="button" id="langbtn" aria-expanded="false" aria-controls="langmenu" aria-label="{U['lang_aria']}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/></svg>{S['short']}<span class="curlab" data-cur-label></span></button><div class="langmenu" id="langmenu" hidden>{langs}<label class="cursel">{TT['cur_lbl']}<select id="cursel">{CUR_OPTS}</select></label></div></div>
 <a class="btn hcta" href="budget.html">{U['cta']}</a>
 <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="{U['menu']}"><span></span><span></span><span></span></button></div></div></header>
-<main>
+<main id="contenu" tabindex="-1">
 {body}
 </main>
 <footer>
@@ -307,7 +314,7 @@ def build(lang):
 <div><a class="logo" href="index.html"><img src="{P}assets/logo-white.png" alt="Voyaveo" width="900" height="389" loading="lazy"></a><p>{U['tagline']}</p>{social()}</div>
 <div><strong>{U['f_guides']}</strong>{"".join(f'<a href="{g}">{S["posts"][i][2]}</a>' for i, g in enumerate(GUIDES))}<a href="blog.html">{U["nav"]["blog"]}</a></div>
 <div><strong>{TT["nav_where"]}</strong><a href="destinations.html">{U["nav"]["destinations"]}</a><a href="visa.html">{TT["v_h1"]}</a><a href="budget.html">{TT["bud_btn"]}</a><a href="croisieres.html">{U["nav"]["cruises"]}</a><a href="compagnies-croisiere.html">{LINES_X["compare"][["fr","ar","en","es"].index(lang)]}</a><a href="transport.html">{TT["k_nav"]}</a><a href="avant-de-partir.html">{TT["p_nav"]}</a></div>
-<div><strong>Voyaveo</strong><a href="a-propos.html">{S['legal']['a-propos.html'][0]}</a><a href="affiliation.html">{S['legal']['affiliation.html'][0]}</a><a href="confidentialite.html">{S['legal']['confidentialite.html'][0]}</a><a href="contact.html">{S['legal']['contact.html'][0]}</a><a href="mentions-legales.html">{S['legal']['mentions-legales.html'][0]}</a><a href="credits-photos.html">{CR_LINK[lang]}</a></div>
+<div><strong>Voyaveo</strong><a href="a-propos.html">{S['legal']['a-propos.html'][0]}</a><a href="affiliation.html">{S['legal']['affiliation.html'][0]}</a><a href="confidentialite.html">{S['legal']['confidentialite.html'][0]}</a><a href="contact.html">{S['legal']['contact.html'][0]}</a><a href="mentions-legales.html">{S['legal']['mentions-legales.html'][0]}</a><a href="cookies.html">{CK_LINK[lang]}</a><a href="credits-photos.html">{CR_LINK[lang]}</a></div>
 <div class="fnl"><strong>{TT['nl_title']}</strong><p>{TT['nl_sub']}</p>
 <form class="nl-f" id="nl" novalidate data-ok="{html.escape(TT['nl_ok'])}" data-err="{html.escape(TT['nl_err'])}" data-okmail="{html.escape(TT['nl_ok_mail'])}">
 <div class="fnl-row"><input type="email" name="email" required autocomplete="email" placeholder="{TT['nl_ph']}" aria-label="{TT['nl_ph']}"><button class="btn" type="submit">{TT['nl_btn']}</button></div>
@@ -328,6 +335,8 @@ def build(lang):
         if lang in ("fr", "ar"):
             doc = nbsp_fr(doc)
         doc = tag_amounts(doc)
+        # adresse e-mail écrite en clair (lisible sans JavaScript et par les lecteurs d'écran)
+        if CONTACT: doc = re.sub(r'<a data-contact="email" href="#"([^>]*)></a>', lambda m: f'<a data-contact="email" href="mailto:{CONTACT}"{m.group(1)}>{CONTACT}</a>', doc)
         open(os.path.join(dest, fname), "w", encoding="utf-8").write(doc)
 
     def box(title, text, key, label):
@@ -455,6 +464,9 @@ def build(lang):
     # ---------- Pages légales
     lt, lh, lb = S["legal"]["confidentialite.html"]
     S["legal"]["confidentialite.html"] = (lt, lh, (re.sub(r"<p>(Le formulaire « Planifier|استمارة «خطّط|The \"Plan my trip\"|El formulario «Planificar)[^\n]*?</p>\n", f"<p>{TT['pv_form']}</p>\n<p>{TT['pv_stats']}</p>\n", lb, count=1) if API else lb) + f"<p>{TT['privacy']}</p><p>{TT['pv_rates']}</p><p>{TT['nl_priv']}</p>" + (f"<p>{TT['ai_priv']}</p>" if AI_ON else ""))
+    # Politique de confidentialité complète et politique de cookies (privacy_pages.py) : remplacent les anciens morceaux
+    S["legal"]["confidentialite.html"] = privacy_page(lang, api=bool(API), ai=AI_ON)
+    S["legal"]["cookies.html"] = cookies_page(lang)
     for f, (t, h1, body) in S["legal"].items():
         soc = f'<h2>{TT["soc_h"]}</h2>{social("soc big", True)}' if f in ("a-propos.html", "contact.html") else ""
         page(f, t + " | Voyaveo", t, f'<section class="band"><article><h1>{h1}</h1>{body}{soc}</article></section>', f)

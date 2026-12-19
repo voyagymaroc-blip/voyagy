@@ -4,7 +4,7 @@
 {
   const box = document.getElementById("ai");
   const V = window.VOYAGY || {};
-  const API = "/api/assistant", KEY = "voyagy-ai";
+  const API = "/api/assistant", KEY = "voyaveo-ai";
   if (box && location.protocol !== "file:") fetch(API).then(r => r.ok ? r.json() : {}).then(j => { if (j.ok) start(); }).catch(() => {});
 
   function start() {

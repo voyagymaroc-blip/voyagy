@@ -21,7 +21,7 @@
   window.VA = { $, esc, fmtD, DEMO, EP, LANG, show, key: () => key(), api: b => api(b), kpi: (...a) => kpi(...a), articles: () => articles, onLogin: [] };
 
   /* ---------- Données clients : Google Sheets (via Apps Script) ou démonstration ---------- */
-  const KEYS = "voyagy-admin-key", DEMOS = "voyagy-demo-leads";
+  const KEYS = "voyaveo-admin-key", DEMOS = "voyaveo-demo-leads";
   const key = () => sessionStorage.getItem(KEYS) || "";
   const api = async body => {
     const r = await fetch(EP, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ key: key() }, body)) });
@@ -116,7 +116,7 @@
   $("#export").addEventListener("click", () => {
     const cols = ["date", "statut", "nom", "telephone", "email", "destination", "date_depart", "nuits", "voyageurs", "budget", "services", "message", "lang", "note"];
     const csv = [cols.join(";")].concat(leads.map(l => cols.map(c => '"' + String(l[c] ?? "").replace(/"/g, '""') + '"').join(";"))).join("\n");
-    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv" })); a.download = "voyagy-clients.csv"; a.click();
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv" })); a.download = "voyaveo-clients.csv"; a.click();
   });
 
   /* ---------- Vue d'ensemble ---------- */

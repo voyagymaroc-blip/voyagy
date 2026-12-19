@@ -21,10 +21,18 @@
   // Onglets de recherche
   const tabs = [...document.querySelectorAll("[role=tab][data-tab]")];
   const show = t => {
-    for (const x of tabs) x.setAttribute("aria-selected", String(x.dataset.tab === t));
+    for (const x of tabs) { const on = x.dataset.tab === t; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; }
     for (const f of document.querySelectorAll("form.sf")) f.hidden = f.dataset.tab !== t;
   };
   for (const x of tabs) x.addEventListener("click", () => show(x.dataset.tab));
+  // Clavier : flèches, Début et Fin pour passer d'un onglet à l'autre (modèle WAI-ARIA)
+  for (const x of tabs) x.addEventListener("keydown", e => {
+    const i = tabs.indexOf(x), rtl = document.dir === "rtl" || document.documentElement.dir === "rtl";
+    const n = { ArrowRight: rtl ? i - 1 : i + 1, ArrowLeft: rtl ? i + 1 : i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+    if (n === undefined) return;
+    e.preventDefault(); const y = tabs[(n + tabs.length) % tabs.length]; show(y.dataset.tab); y.focus();
+  });
+  if (tabs.length) show((tabs.find(x => x.getAttribute("aria-selected") === "true") || tabs[0]).dataset.tab);
 
   // Dates par défaut : dans 14 jours, 3 nuits
   const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -151,12 +159,12 @@
     const label = () => { for (const s of document.querySelectorAll("[data-cur-label]")) s.textContent = V0.currency(); };
     cs.value = V0.currency(); label();
     cs.addEventListener("change", () => {
-      try { localStorage.setItem("voyagy-cur", cs.value); } catch (e) {}
+      try { localStorage.setItem("voyaveo-cur", cs.value); } catch (e) {}
       label(); V0.applyLinks && V0.applyLinks();
       document.dispatchEvent(new CustomEvent("voyagy:currency", { detail: cs.value }));
     });
     // Première visite : on propose de confirmer ou de choisir la devise
-    let chosen = null; try { chosen = localStorage.getItem("voyagy-cur"); } catch (e) {}
+    let chosen = null; try { chosen = localStorage.getItem("voyaveo-cur"); } catch (e) {}
     const bd = document.body.dataset;
     if (!chosen && bd.curask) {
       const [title, sub, use, other, close] = bd.curask.split("|");
@@ -206,10 +214,10 @@
   // Taux de change indicatifs du jour (base euro), gardés 12 h dans le navigateur
   let ratesP = null;
   const getRates = () => ratesP || (ratesP = (() => {
-    try { const r = JSON.parse(localStorage.getItem("voyagy-rates") || "null"); if (r && Date.now() - r.t < 12 * 36e5) return Promise.resolve(r.rates); } catch (e) {}
+    try { const r = JSON.parse(localStorage.getItem("voyaveo-rates") || "null"); if (r && Date.now() - r.t < 12 * 36e5) return Promise.resolve(r.rates); } catch (e) {}
     return fetch("https://open.er-api.com/v6/latest/EUR").then(r => r.json()).then(j => {
       if (!j || !j.rates) return null;
-      try { localStorage.setItem("voyagy-rates", JSON.stringify({ t: Date.now(), rates: j.rates })); } catch (e) {}
+      try { localStorage.setItem("voyaveo-rates", JSON.stringify({ t: Date.now(), rates: j.rates })); } catch (e) {}
       return j.rates;
     }).catch(() => null);
   })());
@@ -274,7 +282,7 @@
 
 /* ===== Langue : mémoriser le choix ===== */
 {
-  const KEY = "voyagy-lang", LANGS = ["fr", "ar", "en", "es"];
+  const KEY = "voyaveo-lang", LANGS = ["fr", "ar", "en", "es"];
   const store = { get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } },
                   set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} } };
   for (const a of document.querySelectorAll("[data-setlang]")) a.addEventListener("click", () => store.set(a.dataset.setlang));
@@ -301,7 +309,7 @@
 
 /* ===== Mesure d'audience (Google Analytics 4, seulement après accord) ===== */
 {
-  const V = window.VOYAGY || {}, id = (V.ga4Id || "").trim(), KEY = "voyagy-consent";
+  const V = window.VOYAGY || {}, id = (V.ga4Id || "").trim(), KEY = "voyaveo-consent";
   const get = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
   const set = v => { try { localStorage.setItem(KEY, v); } catch (e) {} };
   const load = () => {
@@ -309,19 +317,36 @@
     const s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
     document.head.appendChild(s);
     window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
-    gtag("js", new Date()); gtag("config", id, { anonymize_ip: true });
+    gtag("js", new Date()); gtag("config", id, { anonymize_ip: true, cookie_expires: 34128000 });   // 13 mois au plus
   };
+  // Refus : on efface les cookies Google Analytics éventuellement déposés auparavant
+  const wipe = () => {
+    for (const c of document.cookie.split(";")) {
+      const n = c.split("=")[0].trim();
+      if (/^_ga/.test(n)) for (const d of ["", location.hostname, "." + location.hostname.replace(/^www\./, "")])
+        document.cookie = n + "=; Max-Age=0; path=/" + (d ? "; domain=" + d : "");
+    }
+  };
+  // Page Cookies : affiche le choix actuel et permet d'en changer
+  const st = document.querySelector("[data-consent-state]");
+  if (st) { const c = get(); st.textContent = c === "yes" ? st.dataset.yes : c === "no" ? st.dataset.no : st.dataset.none; }
+  for (const b of document.querySelectorAll("[data-consent-reset]")) b.addEventListener("click", () => {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    location.reload();
+  });
   if (id) {
     const c = get();
     if (c === "yes") load();
-    else if (c !== "no") {
+    else if (c === "no") wipe();
+    else {
       const b = document.body.dataset, bar = document.createElement("div");
       bar.className = "consent"; bar.setAttribute("role", "dialog");
       bar.innerHTML = '<p></p><div><button type="button" class="btn" data-c="yes"></button><button type="button" class="btn alt" data-c="no"></button></div>';
-      bar.querySelector("p").textContent = b.consent || "";
+      bar.querySelector("p").textContent = (b.consent || "") + " ";
+      if (b.consentMore) { const a = document.createElement("a"); a.href = b.consentHref || "cookies.html"; a.textContent = b.consentMore; bar.querySelector("p").appendChild(a); }
       bar.querySelector('[data-c=yes]').textContent = b.consentYes || "OK";
       bar.querySelector('[data-c=no]').textContent = b.consentNo || "Non";
-      bar.addEventListener("click", e => { const v = e.target.dataset && e.target.dataset.c; if (!v) return; set(v); bar.remove(); if (v === "yes") load(); });
+      bar.addEventListener("click", e => { const v = e.target.dataset && e.target.dataset.c; if (!v) return; set(v); bar.remove(); if (v === "yes") load(); else wipe(); });
       document.body.appendChild(bar);
     }
   }

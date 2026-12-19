@@ -91,7 +91,7 @@ window.VOYAGY = {
   const REGION = { MA: "MAD", US: "USD", GB: "GBP", CA: "CAD", CH: "CHF", AE: "AED", SA: "SAR", QA: "QAR", TR: "TRY" };
   const EURO = "AT BE CY DE EE ES FI FR GR HR IE IT LT LU LV MT NL PT SI SK".split(" ");
   V.currency = () => {
-    let c = ""; try { c = localStorage.getItem("voyagy-cur") || ""; } catch (e) {}
+    let c = ""; try { c = localStorage.getItem("voyaveo-cur") || ""; } catch (e) {}
     if (V.CURS.includes(c)) return c;
     for (const l of navigator.languages || [navigator.language || ""]) {
       const r = (String(l).split("-")[1] || "").toUpperCase();
