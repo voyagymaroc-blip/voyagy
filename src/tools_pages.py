@@ -413,6 +413,8 @@ def build_tools(lang, P, page, head_bg, disc, url=None):
     GOCITY = {"paris", "barcelone", "rome", "dubai", "hong-kong", "singapour"}
     # KKday : villes d'Asie, recherche vérifiée sur kkday.com le 20/12/2026
     KKDAY = {"bangkok", "bali", "singapour", "hong-kong", "kuala-lumpur"}
+    # WeGoTrip : villes vérifiées sur wegotrip.com/destinations le 20/12/2026
+    WEGO = {"istanbul", "tunis", "kuala-lumpur", "bakou", "rio", "nairobi", "dubai", "bangkok", "zanzibar", "le-caire", "bali", "singapour", "maurice", "petra", "hong-kong", "rome", "paris", "barcelone", "grece", "marrakech", "chefchaouen"}
     # Fiches destination
     for d in DEST:
         n, st, days = d["name"][lang], d["visa"], dest_days(d)
@@ -422,6 +424,8 @@ def build_tools(lang, P, page, head_bg, disc, url=None):
         fl = f'<a class="btn" data-route="CMN-{d["iata"]}" href="#">{t["d_flights"]}</a>' if d["iata"] else ""
         car, ride = BY_DEST[d["slug"]]
         move = (f'<a class="btn alt" data-car="{car}" href="#">{t["k_rent"]}</a>' if car else "") + (f'<a class="btn alt" data-ride="{ride}" href="#">{t["k_ride"]}</a>' if ride else "")
+        if d["slug"] in WEGO:
+            move += f'<a class="btn alt" data-aff="wegotrip_{d["slug"].replace("-", "_")}" href="#">{t["d_audio"]}</a>'
         if d["slug"] in KKDAY:
             move += f'<a class="btn alt" data-aff="kkday_{d["slug"].replace("-", "_")}" href="#">{t["d_kkday"]}</a>'
         if d["slug"] in GOCITY:

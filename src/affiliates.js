@@ -22,6 +22,7 @@ window.VOYAGY = {
     gocity: "https://tp.media/r?campaign_id=62&marker=822676&p=1942&trs=620777&u=https%3A%2F%2Fgocity.com",     // Pass touristiques (Go City)
     kkday: "https://tp.media/r?campaign_id=633&marker=822676&p=9074&trs=620777&u=https%3A%2F%2Fkkday.com",     // Activités en Asie (KKday)
     getrentacar: "https://tp.media/r?campaign_id=222&marker=822676&p=5996&trs=620777&u=https%3A%2F%2Fgetrentacar.com",     // Voitures (GetRentacar), là où Localrent n'est pas présent
+    wegotrip: "https://tp.media/r?campaign_id=150&marker=822676&p=4487&trs=620777&u=https%3A%2F%2Fwegotrip.com",     // Visites audioguidées (WeGoTrip)
     discovercars: "",   // Voitures (Discover Cars)
     localrent: "https://tp.media/r?campaign_id=87&marker=822676&p=2043&trs=620777&u=https%3A%2F%2Flocalrent.com%2Fen",     // Voitures (Localrent), utilisé quand Discover Cars est vide
     kiwitaxi: "https://tp.media/r?campaign_id=1&marker=822676&p=647&trs=620777&u=https%3A%2F%2Fkiwitaxi.com",       // Transferts avec chauffeur (Kiwitaxi)
@@ -81,6 +82,28 @@ window.VOYAGY = {
     kkday_hong_kong: ["kkday", "https://www.kkday.com/en/product/productlist?keyword=Hong%20Kong"],
     kkday_kuala_lumpur: ["kkday", "https://www.kkday.com/en/product/productlist?keyword=Kuala%20Lumpur"],
     getrentacar: ["getrentacar", "https://getrentacar.com/en-US"],
+    wegotrip: ["wegotrip", "https://wegotrip.com/"],
+    wegotrip_istanbul: ["wegotrip", "https://wegotrip.com/istanbul-d745044/"],
+    wegotrip_tunis: ["wegotrip", "https://wegotrip.com/tunis-d2464470/"],
+    wegotrip_kuala_lumpur: ["wegotrip", "https://wegotrip.com/kuala-lumpur-d1735161/"],
+    wegotrip_bakou: ["wegotrip", "https://wegotrip.com/baku-d587084/"],
+    wegotrip_rio: ["wegotrip", "https://wegotrip.com/rio-de-janeiro-d3451190/"],
+    wegotrip_nairobi: ["wegotrip", "https://wegotrip.com/nairobi-d184745/"],
+    wegotrip_dubai: ["wegotrip", "https://wegotrip.com/dubai-d292223/"],
+    wegotrip_bangkok: ["wegotrip", "https://wegotrip.com/bangkok-d1609350/"],
+    wegotrip_zanzibar: ["wegotrip", "https://wegotrip.com/zanzibar-d148730/"],
+    wegotrip_le_caire: ["wegotrip", "https://wegotrip.com/cairo-d360630/"],
+    wegotrip_bali: ["wegotrip", "https://wegotrip.com/denpasar-d1645528/"],
+    wegotrip_singapour: ["wegotrip", "https://wegotrip.com/singapore-d1880252/"],
+    wegotrip_maurice: ["wegotrip", "https://wegotrip.com/port-louis-934154-d934154/"],
+    wegotrip_petra: ["wegotrip", "https://wegotrip.com/petra-d246008/"],
+    wegotrip_hong_kong: ["wegotrip", "https://wegotrip.com/hong-kong-d1819729/"],
+    wegotrip_rome: ["wegotrip", "https://wegotrip.com/rome-d3169070/"],
+    wegotrip_paris: ["wegotrip", "https://wegotrip.com/paris-d2988507/"],
+    wegotrip_barcelone: ["wegotrip", "https://wegotrip.com/barcelona-d3128760/"],
+    wegotrip_grece: ["wegotrip", "https://wegotrip.com/athens-d264371/"],
+    wegotrip_marrakech: ["wegotrip", "https://wegotrip.com/marrakesh-d2542997/"],
+    wegotrip_chefchaouen: ["wegotrip", "https://wegotrip.com/chefchaouene-d2553455/"],
     discovercars: ["discovercars", "https://www.discovercars.com/"],
     localrent: ["localrent", "https://localrent.com/en/"],
     kiwitaxi: ["kiwitaxi", "https://kiwitaxi.com/"],

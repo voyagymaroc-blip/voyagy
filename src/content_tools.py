@@ -103,6 +103,7 @@ _ = {
 "k_nav": ("Voitures et transferts", "السيارات والنقل", "Cars and transfers", "Coches y traslados"),
 "k_aria": ("Type de transport", "نوع النقل", "Type of transport", "Tipo de transporte"),
 "d_kkday": ("Plus d'activités avec KKday", "المزيد من الأنشطة مع KKday", "More activities with KKday", "Más actividades con KKday"),
+"d_audio": ("Visite audioguidée WeGoTrip", "جولة بدليل صوتي مع WeGoTrip", "WeGoTrip audio-guided tour", "Visita con audioguía WeGoTrip"),
 "d_pass": ("Pass touristique Go City", "بطاقة المعالم Go City", "Go City sightseeing pass", "Pase turístico Go City"),
 "k_rent": ("Louer une voiture", "استئجار سيارة", "Rent a car", "Alquilar un coche"),
 "k_ride": ("Transfert avec chauffeur", "نقل مع سائق", "Transfer with driver", "Traslado con conductor"),
