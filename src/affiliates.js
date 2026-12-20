@@ -21,6 +21,7 @@ window.VOYAGY = {
     kiwi: "https://kiwi.tpo.lu/4jCc9muc",     // Vols Kiwi.com (lien prêt : ne s'adapte pas aux trajets)
     gocity: "https://tp.media/r?campaign_id=62&marker=822676&p=1942&trs=620777&u=https%3A%2F%2Fgocity.com",     // Pass touristiques (Go City)
     kkday: "https://tp.media/r?campaign_id=633&marker=822676&p=9074&trs=620777&u=https%3A%2F%2Fkkday.com",     // Activités en Asie (KKday)
+    getrentacar: "https://tp.media/r?campaign_id=222&marker=822676&p=5996&trs=620777&u=https%3A%2F%2Fgetrentacar.com",     // Voitures (GetRentacar), là où Localrent n'est pas présent
     discovercars: "",   // Voitures (Discover Cars)
     localrent: "https://tp.media/r?campaign_id=87&marker=822676&p=2043&trs=620777&u=https%3A%2F%2Flocalrent.com%2Fen",     // Voitures (Localrent), utilisé quand Discover Cars est vide
     kiwitaxi: "https://tp.media/r?campaign_id=1&marker=822676&p=647&trs=620777&u=https%3A%2F%2Fkiwitaxi.com",       // Transferts avec chauffeur (Kiwitaxi)
@@ -79,6 +80,7 @@ window.VOYAGY = {
     kkday_singapour: ["kkday", "https://www.kkday.com/en/product/productlist?keyword=Singapore"],
     kkday_hong_kong: ["kkday", "https://www.kkday.com/en/product/productlist?keyword=Hong%20Kong"],
     kkday_kuala_lumpur: ["kkday", "https://www.kkday.com/en/product/productlist?keyword=Kuala%20Lumpur"],
+    getrentacar: ["getrentacar", "https://getrentacar.com/en-US"],
     discovercars: ["discovercars", "https://www.discovercars.com/"],
     localrent: ["localrent", "https://localrent.com/en/"],
     kiwitaxi: ["kiwitaxi", "https://kiwitaxi.com/"],
@@ -127,13 +129,14 @@ window.VOYAGY = {
   // Adresse du partenaire transformée en lien affilié quand c'est possible
   V.wrap = (k, url, place) => { url = V.withCurrency(k, url); return V.state(k) === "ok" && !asIs(k) ? V.track(raw(k).replace(U, (m, a) => a + encodeURIComponent(url)), place || k) : url; };
   // Voiture de location pour « pays/ville » (adresse Discover Cars) : Discover Cars s'il est réglé, sinon Localrent.
-  // Localrent : pages vérifiées le 20/12/2026 ; pays absents = accueil Localrent.
+  // Localrent : pages vérifiées le 20/12/2026 ; pays absents = GetRentacar (sinon accueil Localrent).
   const LR_NAME = { "united-arab-emirates": "uae" }, LR_NONE = ["saudi-arabia", "senegal", "brazil", "kenya"];
   V.carPartner = () => V.state("discovercars") !== "ok" && V.state("localrent") === "ok" ? "localrent" : "discovercars";
   V.car = (k, place) => {
     const lg = document.documentElement.lang;
     if (V.carPartner() === "localrent") {
       const [c, city] = String(k).split("/"), cc = LR_NAME[c] || c;
+      if (LR_NONE.includes(cc) && V.state("getrentacar") === "ok") return V.wrap("getrentacar", "https://getrentacar.com/en-US", place);
       return V.wrap("localrent", "https://localrent.com/en/" + (LR_NONE.includes(cc) || !city ? "" : cc + "/" + city + "/"), place);
     }
     return V.wrap("discovercars", "https://www.discovercars.com/" + (lg === "en" ? "" : lg + "/") + k, place);
