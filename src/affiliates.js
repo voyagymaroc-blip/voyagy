@@ -13,7 +13,7 @@
    ===================================================================== */
 window.VOYAGY = {
   partners: {
-    aviasales: "",      // Vols
+    aviasales: "https://tp.media/r?campaign_id=100&marker=822676&p=4114&trs=620777&u=https%3A%2F%2Faviasales.com",      // Vols
     booking: "",        // Hôtels
     getyourguide: "",   // Activités
     airalo: "https://tp.media/r?campaign_id=541&marker=822676&p=8310&trs=620777&u=https%3A%2F%2Fairalo.com",         // eSIM
