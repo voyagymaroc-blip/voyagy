@@ -17,7 +17,7 @@ window.VOYAGY = {
     booking: "",        // Hôtels
     getyourguide: "",   // Activités
     airalo: "",         // eSIM
-    klook: "",          // Activités Asie / Europe
+    klook: "https://tp.media/r?campaign_id=137&marker=822676&p=4110&trs=620777&u=https%3A%2F%2Fklook.com",          // Activités Asie / Europe
     discovercars: "",   // Voitures (Discover Cars)
     kiwitaxi: "https://tp.media/r?campaign_id=1&marker=822676&p=647&trs=620777&u=https%3A%2F%2Fkiwitaxi.com",       // Transferts avec chauffeur (Kiwitaxi)
     ekta: "",           // Assurance voyage (EKTA)
