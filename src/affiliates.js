@@ -23,6 +23,7 @@ window.VOYAGY = {
     kkday: "https://tp.media/r?campaign_id=633&marker=822676&p=9074&trs=620777&u=https%3A%2F%2Fkkday.com",     // Activités en Asie (KKday)
     getrentacar: "https://tp.media/r?campaign_id=222&marker=822676&p=5996&trs=620777&u=https%3A%2F%2Fgetrentacar.com",     // Voitures (GetRentacar), là où Localrent n'est pas présent
     wegotrip: "https://tp.media/r?campaign_id=150&marker=822676&p=4487&trs=620777&u=https%3A%2F%2Fwegotrip.com",     // Visites audioguidées (WeGoTrip)
+    intui: "https://tp.media/r?campaign_id=22&marker=822676&p=657&trs=620777&u=https%3A%2F%2Fintui.travel",     // Transferts (Intui), là où Kiwitaxi n'est pas présent
     discovercars: "",   // Voitures (Discover Cars)
     localrent: "https://tp.media/r?campaign_id=87&marker=822676&p=2043&trs=620777&u=https%3A%2F%2Flocalrent.com%2Fen",     // Voitures (Localrent), utilisé quand Discover Cars est vide
     kiwitaxi: "https://tp.media/r?campaign_id=1&marker=822676&p=647&trs=620777&u=https%3A%2F%2Fkiwitaxi.com",       // Transferts avec chauffeur (Kiwitaxi)
@@ -104,6 +105,14 @@ window.VOYAGY = {
     wegotrip_grece: ["wegotrip", "https://wegotrip.com/athens-d264371/"],
     wegotrip_marrakech: ["wegotrip", "https://wegotrip.com/marrakesh-d2542997/"],
     wegotrip_chefchaouen: ["wegotrip", "https://wegotrip.com/chefchaouene-d2553455/"],
+    intui: ["intui", "https://en.intui.travel/transfer/"],
+    intui_maldives: ["intui", "https://en.intui.travel/transfer/maldives/"],
+    intui_doha: ["intui", "https://en.intui.travel/transfer/qatar/"],
+    intui_bali: ["intui", "https://en.intui.travel/transfer/bali/"],
+    intui_singapour: ["intui", "https://en.intui.travel/transfer/singapore/"],
+    intui_maurice: ["intui", "https://en.intui.travel/transfer/mauritius/"],
+    intui_petra: ["intui", "https://en.intui.travel/transfer/jordan/"],
+    intui_hong_kong: ["intui", "https://en.intui.travel/transfer/hong-kong/"],
     discovercars: ["discovercars", "https://www.discovercars.com/"],
     localrent: ["localrent", "https://localrent.com/en/"],
     kiwitaxi: ["kiwitaxi", "https://kiwitaxi.com/"],
