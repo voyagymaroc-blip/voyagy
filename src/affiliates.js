@@ -24,6 +24,7 @@ window.VOYAGY = {
     getrentacar: "https://tp.media/r?campaign_id=222&marker=822676&p=5996&trs=620777&u=https%3A%2F%2Fgetrentacar.com",     // Voitures (GetRentacar), là où Localrent n'est pas présent
     wegotrip: "https://tp.media/r?campaign_id=150&marker=822676&p=4487&trs=620777&u=https%3A%2F%2Fwegotrip.com",     // Visites audioguidées (WeGoTrip)
     intui: "https://tp.media/r?campaign_id=22&marker=822676&p=657&trs=620777&u=https%3A%2F%2Fintui.travel",     // Transferts (Intui), là où Kiwitaxi n'est pas présent
+    gettransfer: "https://tp.media/r?campaign_id=147&marker=822676&p=4439&trs=620777&u=https%3A%2F%2Fgettransfer.com",     // Transferts (GetTransfer) : comparaison sur la page Transport
     discovercars: "",   // Voitures (Discover Cars)
     localrent: "https://tp.media/r?campaign_id=87&marker=822676&p=2043&trs=620777&u=https%3A%2F%2Flocalrent.com%2Fen",     // Voitures (Localrent), utilisé quand Discover Cars est vide
     kiwitaxi: "https://tp.media/r?campaign_id=1&marker=822676&p=647&trs=620777&u=https%3A%2F%2Fkiwitaxi.com",       // Transferts avec chauffeur (Kiwitaxi)
@@ -113,6 +114,7 @@ window.VOYAGY = {
     intui_maurice: ["intui", "https://en.intui.travel/transfer/mauritius/"],
     intui_petra: ["intui", "https://en.intui.travel/transfer/jordan/"],
     intui_hong_kong: ["intui", "https://en.intui.travel/transfer/hong-kong/"],
+    gettransfer: ["gettransfer", "https://gettransfer.com/en"],
     discovercars: ["discovercars", "https://www.discovercars.com/"],
     localrent: ["localrent", "https://localrent.com/en/"],
     kiwitaxi: ["kiwitaxi", "https://kiwitaxi.com/"],
