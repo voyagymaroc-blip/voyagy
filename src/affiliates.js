@@ -20,6 +20,7 @@ window.VOYAGY = {
     klook: "https://tp.media/r?campaign_id=137&marker=822676&p=4110&trs=620777&u=https%3A%2F%2Fklook.com",          // Activités Asie / Europe
     kiwi: "https://kiwi.tpo.lu/4jCc9muc",     // Vols Kiwi.com (lien prêt : ne s'adapte pas aux trajets)
     gocity: "https://tp.media/r?campaign_id=62&marker=822676&p=1942&trs=620777&u=https%3A%2F%2Fgocity.com",     // Pass touristiques (Go City)
+    kkday: "https://tp.media/r?campaign_id=633&marker=822676&p=9074&trs=620777&u=https%3A%2F%2Fkkday.com",     // Activités en Asie (KKday)
     discovercars: "",   // Voitures (Discover Cars)
     localrent: "https://tp.media/r?campaign_id=87&marker=822676&p=2043&trs=620777&u=https%3A%2F%2Flocalrent.com%2Fen",     // Voitures (Localrent), utilisé quand Discover Cars est vide
     kiwitaxi: "https://tp.media/r?campaign_id=1&marker=822676&p=647&trs=620777&u=https%3A%2F%2Fkiwitaxi.com",       // Transferts avec chauffeur (Kiwitaxi)
@@ -72,6 +73,12 @@ window.VOYAGY = {
     gocity_dubai: ["gocity", "https://gocity.com/en/dubai"],
     gocity_hong_kong: ["gocity", "https://gocity.com/en/hong-kong"],
     gocity_singapour: ["gocity", "https://gocity.com/en/singapore"],
+    kkday: ["kkday", "https://www.kkday.com/en"],
+    kkday_bangkok: ["kkday", "https://www.kkday.com/en/product/productlist?keyword=Bangkok"],
+    kkday_bali: ["kkday", "https://www.kkday.com/en/product/productlist?keyword=Bali"],
+    kkday_singapour: ["kkday", "https://www.kkday.com/en/product/productlist?keyword=Singapore"],
+    kkday_hong_kong: ["kkday", "https://www.kkday.com/en/product/productlist?keyword=Hong%20Kong"],
+    kkday_kuala_lumpur: ["kkday", "https://www.kkday.com/en/product/productlist?keyword=Kuala%20Lumpur"],
     discovercars: ["discovercars", "https://www.discovercars.com/"],
     localrent: ["localrent", "https://localrent.com/en/"],
     kiwitaxi: ["kiwitaxi", "https://kiwitaxi.com/"],

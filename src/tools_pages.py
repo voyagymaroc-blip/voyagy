@@ -411,6 +411,8 @@ def build_tools(lang, P, page, head_bg, disc, url=None):
 
     # Pass Go City : villes vérifiées sur gocity.com le 20/12/2026
     GOCITY = {"paris", "barcelone", "rome", "dubai", "hong-kong", "singapour"}
+    # KKday : villes d'Asie, recherche vérifiée sur kkday.com le 20/12/2026
+    KKDAY = {"bangkok", "bali", "singapour", "hong-kong", "kuala-lumpur"}
     # Fiches destination
     for d in DEST:
         n, st, days = d["name"][lang], d["visa"], dest_days(d)
@@ -420,6 +422,8 @@ def build_tools(lang, P, page, head_bg, disc, url=None):
         fl = f'<a class="btn" data-route="CMN-{d["iata"]}" href="#">{t["d_flights"]}</a>' if d["iata"] else ""
         car, ride = BY_DEST[d["slug"]]
         move = (f'<a class="btn alt" data-car="{car}" href="#">{t["k_rent"]}</a>' if car else "") + (f'<a class="btn alt" data-ride="{ride}" href="#">{t["k_ride"]}</a>' if ride else "")
+        if d["slug"] in KKDAY:
+            move += f'<a class="btn alt" data-aff="kkday_{d["slug"].replace("-", "_")}" href="#">{t["d_kkday"]}</a>'
         if d["slug"] in GOCITY:
             move += f'<a class="btn alt" data-aff="gocity_{d["slug"].replace("-", "_")}" href="#">{t["d_pass"]}</a>'
         if d["cc"] != "MA":
