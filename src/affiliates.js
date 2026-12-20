@@ -54,7 +54,7 @@ window.VOYAGY = {
   // ---- Demandes « Planifier mon voyage » (gratuit) : adresse de votre script Google
   // (voir integrations/google-apps-script/LISEZMOI.md), ex. "https://script.google.com/macros/s/.../exec".
   // Les demandes arrivent dans votre Google Sheets et dans le tableau de bord /admin/.
-  leadsEndpoint: ""
+  leadsEndpoint: "https://script.google.com/macros/s/AKfycbwlO7hOP-q1HVFJFFfL_3T8cw6xj1TLdNJdZwth7v5cDT2qEBdyV4Hf042zI26RJMvL/exec"
 };
 
 /* ---------- Ne rien modifier sous cette ligne ---------- */
