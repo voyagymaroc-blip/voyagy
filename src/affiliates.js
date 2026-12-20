@@ -16,7 +16,7 @@ window.VOYAGY = {
     aviasales: "",      // Vols
     booking: "",        // Hôtels
     getyourguide: "",   // Activités
-    airalo: "",         // eSIM
+    airalo: "https://tp.media/r?campaign_id=541&marker=822676&p=8310&trs=620777&u=https%3A%2F%2Fairalo.com",         // eSIM
     klook: "https://tp.media/r?campaign_id=137&marker=822676&p=4110&trs=620777&u=https%3A%2F%2Fklook.com",          // Activités Asie / Europe
     discovercars: "",   // Voitures (Discover Cars)
     kiwitaxi: "https://tp.media/r?campaign_id=1&marker=822676&p=647&trs=620777&u=https%3A%2F%2Fkiwitaxi.com",       // Transferts avec chauffeur (Kiwitaxi)
