@@ -406,7 +406,7 @@ def build_tools(lang, P, page, head_bg, disc, url=None):
     links = lambda lst, attr, btn: "".join(f'<a class="route" data-{attr}="{k}" href="#"><b>{n}</b><span>{btn}</span></a>' for k, n in names(lst, lang))
     page("transport.html", t["k_title"], t["k_desc"], head("desert", t["k_h1"], t["k_sub"]) + f"""
 <section class="band"><div class="wrap">{disc}<h2>{t['k_h2a']}</h2><div class="routes">{links(CARS, "car", t["k_btn1"])}</div></div></section>
-<section class="band sand"><div class="wrap"><h2>{t['k_h2b']}</h2><div class="routes">{links(TRANSFERS, "ride", t["k_btn2"])}</div><p class="lead" style="margin-top:18px">{t["k_gt"][0]} <a data-aff="gettransfer" href="#">{t["k_gt"][1]} {"←" if lang == "ar" else "→"}</a></p></div></section>
+<section class="band sand"><div class="wrap"><h2>{t['k_h2b']}</h2><div class="routes">{links(TRANSFERS, "ride", t["k_btn2"])}</div><p class="lead" style="margin-top:18px">{t["k_gt"][0]} <a data-aff="gettransfer" href="#">{t["k_gt"][1]} {"←" if lang == "ar" else "→"}</a></p><p class="lead">{t["k_wp"][0]} <a data-aff="welcomepickups" href="#">{t["k_wp"][1]} {"←" if lang == "ar" else "→"}</a></p></div></section>
 <section class="band"><div class="wrap"><h2>{t['k_h2c']}</h2><ul class="todo">{"".join(f"<li>{x}</li>" for x in t['k_tips'])}</ul></div></section>""")
 
     # Pass Go City : villes vérifiées sur gocity.com le 20/12/2026
