@@ -131,11 +131,17 @@ window.VOYAGY = {
     }
     return V.wrap("discovercars", "https://www.discovercars.com/" + (lg === "en" ? "" : lg + "/") + k, place);
   };
+  // Activités pour une ville : GetYourGuide s'il est réglé, sinon Klook (recherche vérifiée le 20/12/2026).
+  V.actPartner = () => V.state("getyourguide") !== "ok" && V.state("klook") === "ok" ? "klook" : "getyourguide";
+  V.act = (q, place) => V.actPartner() === "klook"
+    ? V.wrap("klook", "https://www.klook.com/search/result/?query=" + encodeURIComponent(q), place)
+    : V.wrap("getyourguide", "https://www.getyourguide.com/s/?q=" + encodeURIComponent(q), place);
   // Lien d'un bouton nommé (data-aff)
   V.link = key => {
     const own = String((V.links || {})[key] || "").trim();
     if (valid(own)) return V.track(own, key);
     const p = PAGES[key]; if (!p) return "#";
+    if (p[0] === "getyourguide") { const q = new URL(p[1]).searchParams.get("q"); if (q) return V.act(q, key); }
     const home = key === p[0] || p[0] === "expedia", st = V.state(p[0]);
     return home && (st === "short" || asIs(p[0]) && st === "ok") ? V.track(raw(p[0]), key) : V.wrap(p[0], p[1], key);
   };

@@ -46,7 +46,7 @@
   const on = (id, fn) => { const f = document.getElementById(id); if (f) f.addEventListener("submit", e => { e.preventDefault(); fn(); }); };
   const val = id => (document.getElementById(id)?.value || "").trim();
   on("f-hotel", () => go(hotel(val("h-dest"), val("h-in"), val("h-out"), val("h-n"))));
-  on("f-act", () => go(wrap("getyourguide", "https://www.getyourguide.com/s/?q=" + enc(val("a-dest")))));
+  on("f-act", () => go(V.act(val("a-dest"), "recherche_activites")));
   on("f-cruise", () => go(V.link("expedia_croisieres")));
   const kr = document.getElementById("k-ride"), isRide = () => !!kr?.checked;
   for (const r of document.querySelectorAll("input[name=move]")) r.addEventListener("change", () => {
@@ -103,7 +103,7 @@
     else if (active === "act") { document.getElementById("a-dest").value = label; } else { show("hotel"); document.getElementById("h-dest").value = label; }
   });
   for (const a of document.querySelectorAll("[data-act]")) {
-    a.href = wrap("getyourguide", "https://www.getyourguide.com/s/?q=" + enc(a.dataset.act)); a.target = "_blank"; a.rel = "sponsored nofollow noopener";
+    a.href = V.act(a.dataset.act, "activites_" + a.dataset.act); a.target = "_blank"; a.rel = "sponsored nofollow noopener";
   }
   for (const a of document.querySelectorAll("a[data-car],a[data-ride]")) {
     a.href = a.dataset.car ? car(a.dataset.car) : ride(a.dataset.ride); a.target = "_blank"; a.rel = "sponsored nofollow noopener";
@@ -367,7 +367,7 @@
   own("page_view");
   document.addEventListener("click", e => {
     const a = e.target.closest && e.target.closest("[data-aff],[data-route],[data-city],[data-act],a[data-car],a[data-ride]");
-    if (a) ev("affiliate_click", { partner: a.dataset.aff || (a.dataset.route ? "aviasales" : a.dataset.act ? "getyourguide" : a.dataset.car ? V.carPartner() : a.dataset.ride ? "kiwitaxi" : "booking"), item: a.dataset.aff || a.dataset.car || a.dataset.ride || a.dataset.route || a.dataset.act || a.dataset.city });
+    if (a) ev("affiliate_click", { partner: a.dataset.aff || (a.dataset.route ? "aviasales" : a.dataset.act ? V.actPartner() : a.dataset.car ? V.carPartner() : a.dataset.ride ? "kiwitaxi" : "booking"), item: a.dataset.aff || a.dataset.car || a.dataset.ride || a.dataset.route || a.dataset.act || a.dataset.city });
   });
   for (const f of document.querySelectorAll("form.sf")) f.addEventListener("submit", () => ev("partner_search", { search_type: f.dataset.tab }));
   window.voyagyEvent = ev;
