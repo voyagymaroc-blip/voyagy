@@ -125,6 +125,7 @@ S["guides"] = {
 <h2>2. Elegir el plan adecuado</h2>
 <p>Un solo país o un plan regional (Europa, por ejemplo, para un crucero con varias escalas). Calcula tu consumo: mapas, mensajería y redes sociales gastan poco; el vídeo gasta mucho.</p>
 {box("Comprar una eSIM de viaje", "Planes por país o región, activos en minutos.", "airalo", "Ver planes eSIM")}
+<p>Otra opción: Yesim también ofrece planes eSIM por país o región. <a data-aff="yesim" href="#">Ver los planes de Yesim</a>.</p>
 <h2>3. Instalarla antes de salir</h2>
 <p>Instala la eSIM en casa con wifi y activa los datos de esa línea al aterrizar. Recuerda desactivar la itinerancia de datos de tu SIM habitual para evitar sorpresas.</p>
 <h2>4. ¿Y las actividades?</h2>

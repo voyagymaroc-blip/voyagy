@@ -125,6 +125,7 @@ S["guides"] = {
 <h2>2. Choose the right plan</h2>
 <p>Single country or regional plan (Europe, for example, for a cruise with several stops). Estimate your usage: maps, messaging and social media use little data; video uses a lot.</p>
 {box("Buy a travel eSIM", "Plans by country or region, activated in minutes.", "airalo", "See eSIM plans")}
+<p>Another option: Yesim also offers eSIM plans by country or region. <a data-aff="yesim" href="#">See Yesim plans</a>.</p>
 <h2>3. Install it before you leave</h2>
 <p>Install the eSIM at home over Wi-Fi, then turn on data for that line when you land. Remember to turn off data roaming on your usual SIM to avoid surprises.</p>
 <h2>4. What about activities?</h2>

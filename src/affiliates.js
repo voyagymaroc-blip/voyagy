@@ -17,6 +17,7 @@ window.VOYAGY = {
     booking: "",        // Hôtels
     getyourguide: "",   // Activités
     airalo: "https://tp.media/r?campaign_id=541&marker=822676&p=8310&trs=620777&u=https%3A%2F%2Fairalo.com",         // eSIM
+    yesim: "https://tp.media/r?campaign_id=224&marker=822676&p=5998&trs=620777&u=https%3A%2F%2Fyesim.tech",     // eSIM (Yesim)
     klook: "https://tp.media/r?campaign_id=137&marker=822676&p=4110&trs=620777&u=https%3A%2F%2Fklook.com",          // Activités Asie / Europe
     kiwi: "https://kiwi.tpo.lu/4jCc9muc",     // Vols Kiwi.com (lien prêt : ne s'adapte pas aux trajets)
     gocity: "https://tp.media/r?campaign_id=62&marker=822676&p=1942&trs=620777&u=https%3A%2F%2Fgocity.com",     // Pass touristiques (Go City)
@@ -68,6 +69,7 @@ window.VOYAGY = {
     booking_genes: ["booking", "https://www.booking.com/searchresults.html?ss=Genoa"],
     booking_barcelone: ["booking", "https://www.booking.com/searchresults.html?ss=Barcelona"],
     airalo: ["airalo", "https://www.airalo.com/"],
+    yesim: ["yesim", "https://yesim.tech/"],
     klook: ["klook", "https://www.klook.com/"],
     kiwi: ["kiwi", "https://www.kiwi.com/"],
     gocity: ["gocity", "https://gocity.com/en"],

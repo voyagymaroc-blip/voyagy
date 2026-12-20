@@ -125,6 +125,7 @@ S["guides"] = {
 <h2>2. Choisir le bon forfait</h2>
 <p>Pays unique ou forfait régional (Europe, par exemple, pour une croisière avec plusieurs escales). Estimez votre consommation : cartes, messageries et réseaux sociaux consomment peu ; la vidéo consomme beaucoup.</p>
 {box("Acheter une eSIM de voyage", "Forfaits par pays ou par région, activés en quelques minutes.", "airalo", "Voir les forfaits eSIM")}
+<p>Autre choix : Yesim propose aussi des forfaits eSIM par pays ou par région. <a data-aff="yesim" href="#">Voir les forfaits Yesim</a>.</p>
 <h2>3. L'installer avant le départ</h2>
 <p>Installez l'eSIM chez vous avec le Wi-Fi, puis activez les données sur cette ligne à l'atterrissage. Pensez à désactiver l'itinérance des données sur votre SIM habituelle pour éviter les mauvaises surprises.</p>
 <h2>4. Et pour les activités ?</h2>
