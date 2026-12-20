@@ -11,7 +11,7 @@
 
   // Voitures (page de la ville) et transferts (page du pays), dans la langue du visiteur quand le partenaire la propose
   const LG = document.documentElement.lang;
-  const car = k => wrap("discovercars", "https://www.discovercars.com/" + (LG === "en" ? "" : LG + "/") + k, "voiture_" + k.split("/").pop());
+  const car = k => V.car(k, "voiture_" + k.split("/").pop());
   const ride = k => wrap("kiwitaxi", "https://kiwitaxi.com/" + (LG === "ar" ? "en" : LG) + "/" + k, "transfert_" + k);
 
   // Menu mobile
@@ -367,7 +367,7 @@
   own("page_view");
   document.addEventListener("click", e => {
     const a = e.target.closest && e.target.closest("[data-aff],[data-route],[data-city],[data-act],a[data-car],a[data-ride]");
-    if (a) ev("affiliate_click", { partner: a.dataset.aff || (a.dataset.route ? "aviasales" : a.dataset.act ? "getyourguide" : a.dataset.car ? "discovercars" : a.dataset.ride ? "kiwitaxi" : "booking"), item: a.dataset.aff || a.dataset.car || a.dataset.ride || a.dataset.route || a.dataset.act || a.dataset.city });
+    if (a) ev("affiliate_click", { partner: a.dataset.aff || (a.dataset.route ? "aviasales" : a.dataset.act ? "getyourguide" : a.dataset.car ? V.carPartner() : a.dataset.ride ? "kiwitaxi" : "booking"), item: a.dataset.aff || a.dataset.car || a.dataset.ride || a.dataset.route || a.dataset.act || a.dataset.city });
   });
   for (const f of document.querySelectorAll("form.sf")) f.addEventListener("submit", () => ev("partner_search", { search_type: f.dataset.tab }));
   window.voyagyEvent = ev;

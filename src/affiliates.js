@@ -19,6 +19,7 @@ window.VOYAGY = {
     airalo: "https://tp.media/r?campaign_id=541&marker=822676&p=8310&trs=620777&u=https%3A%2F%2Fairalo.com",         // eSIM
     klook: "https://tp.media/r?campaign_id=137&marker=822676&p=4110&trs=620777&u=https%3A%2F%2Fklook.com",          // Activités Asie / Europe
     discovercars: "",   // Voitures (Discover Cars)
+    localrent: "https://tp.media/r?campaign_id=87&marker=822676&p=2043&trs=620777&u=https%3A%2F%2Flocalrent.com%2Fen",     // Voitures (Localrent), utilisé quand Discover Cars est vide
     kiwitaxi: "https://tp.media/r?campaign_id=1&marker=822676&p=647&trs=620777&u=https%3A%2F%2Fkiwitaxi.com",       // Transferts avec chauffeur (Kiwitaxi)
     ekta: "",           // Assurance voyage (EKTA)
     nordvpn: "",        // VPN : hors Travelpayouts (nordvpn.com/fr/affiliate). Vide = VPN caché sur le site
@@ -62,6 +63,7 @@ window.VOYAGY = {
     airalo: ["airalo", "https://www.airalo.com/"],
     klook: ["klook", "https://www.klook.com/"],
     discovercars: ["discovercars", "https://www.discovercars.com/"],
+    localrent: ["localrent", "https://localrent.com/en/"],
     kiwitaxi: ["kiwitaxi", "https://kiwitaxi.com/"],
     ekta: ["ekta", "https://ektatraveling.com/"],
     nordvpn: ["nordvpn", "https://nordvpn.com/"],
@@ -107,6 +109,18 @@ window.VOYAGY = {
   };
   // Adresse du partenaire transformée en lien affilié quand c'est possible
   V.wrap = (k, url, place) => { url = V.withCurrency(k, url); return V.state(k) === "ok" && !asIs(k) ? V.track(raw(k).replace(U, (m, a) => a + encodeURIComponent(url)), place || k) : url; };
+  // Voiture de location pour « pays/ville » (adresse Discover Cars) : Discover Cars s'il est réglé, sinon Localrent.
+  // Localrent : pages vérifiées le 20/12/2026 ; pays absents = accueil Localrent.
+  const LR_NAME = { "united-arab-emirates": "uae" }, LR_NONE = ["saudi-arabia", "senegal", "brazil", "kenya"];
+  V.carPartner = () => V.state("discovercars") !== "ok" && V.state("localrent") === "ok" ? "localrent" : "discovercars";
+  V.car = (k, place) => {
+    const lg = document.documentElement.lang;
+    if (V.carPartner() === "localrent") {
+      const [c, city] = String(k).split("/"), cc = LR_NAME[c] || c;
+      return V.wrap("localrent", "https://localrent.com/en/" + (LR_NONE.includes(cc) || !city ? "" : cc + "/" + city + "/"), place);
+    }
+    return V.wrap("discovercars", "https://www.discovercars.com/" + (lg === "en" ? "" : lg + "/") + k, place);
+  };
   // Lien d'un bouton nommé (data-aff)
   V.link = key => {
     const own = String((V.links || {})[key] || "").trim();

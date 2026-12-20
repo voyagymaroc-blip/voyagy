@@ -26,7 +26,7 @@
         case "flight": return wrap("aviasales", "https://www.aviasales.com/search/" + o.from + ddmm(day(21)) + o.to + ddmm(day(28)) + "1", place);
         case "hotel": return wrap("booking", "https://www.booking.com/searchresults.html?ss=" + enc(o.city) + "&group_adults=2", place);
         case "activity": return wrap("getyourguide", "https://www.getyourguide.com/s/?q=" + enc(o.city), place);
-        case "car": return wrap("discovercars", "https://www.discovercars.com/" + (LG === "en" ? "" : LG + "/") + o.key, place);
+        case "car": return V.car ? V.car(o.key, place) : "https://www.discovercars.com/" + o.key;
         case "transfer": return wrap("kiwitaxi", "https://kiwitaxi.com/" + (LG === "ar" ? "en" : LG) + "/" + o.key, place);
         case "cruise": return V.link ? V.link("expedia_croisieres") : "croisieres.html";
         case "insurance": return V.link ? V.link("ekta") : "avant-de-partir.html";
@@ -56,7 +56,7 @@
           a.append(k, b);
           a.addEventListener("click", () => window.voyagyEvent && (o.kind === "page"
             ? window.voyagyEvent("assistant_page", { page: o.page })
-            : window.voyagyEvent("affiliate_click", { partner: PARTNER[o.kind], item: "assistant_" + o.kind })));
+            : window.voyagyEvent("affiliate_click", { partner: o.kind === "car" && V.carPartner ? V.carPartner() : PARTNER[o.kind], item: "assistant_" + o.kind })));
           ul.append(a);
         }
         p.append(ul);

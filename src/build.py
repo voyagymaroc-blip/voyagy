@@ -362,7 +362,7 @@ def build(lang):
     pop = " ".join(f'<a href="#" data-q="{q}" data-iata="{c}" data-label="{S["pop"][i]}">{S["pop"][i]}</a>' for i, (q, c) in enumerate(POP))
     T = H["tabs"]
 
-    PTN = [("Aviasales", "fl"), ("Booking.com", "ho"), ("GetYourGuide", "ac"), ("Expedia", "cr"), ("Klook", "ac"), ("Airalo", "es"), ("Discover Cars", "ca"), ("Kiwitaxi", "tr"), ("EKTA", "in")]
+    PTN = [("Aviasales", "fl"), ("Booking.com", "ho"), ("GetYourGuide", "ac"), ("Expedia", "cr"), ("Klook", "ac"), ("Airalo", "es"), ("Localrent", "ca"), ("Kiwitaxi", "tr"), ("EKTA", "in")]
     PICO = {"fl": "plane", "ho": "bed", "ac": "ticket", "cr": "ship", "es": "sim", "ca": "car", "tr": "car", "in": "doc"}
     ptn = "".join(f'<li><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true">{ICO[PICO[c]]}</svg></span><div><small>{TT["pt_cat"][c]}</small><b>{n}</b></div></li>' for n, c in PTN)
     flight_form = f"""<form class="sf" id="f-flight" data-tab="flight">
