@@ -19,7 +19,7 @@ window.VOYAGY = {
     airalo: "",         // eSIM
     klook: "",          // Activités Asie / Europe
     discovercars: "",   // Voitures (Discover Cars)
-    kiwitaxi: "",       // Transferts avec chauffeur (Kiwitaxi)
+    kiwitaxi: "https://kiwitaxi.tpo.lu/2bLXGdgy",       // Transferts avec chauffeur (Kiwitaxi)
     ekta: "",           // Assurance voyage (EKTA)
     nordvpn: "",        // VPN : hors Travelpayouts (nordvpn.com/fr/affiliate). Vide = VPN caché sur le site
     expedia: ""         // Croisières (Expedia Travel Creator : collez le lien tel quel)
