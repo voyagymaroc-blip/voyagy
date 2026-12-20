@@ -436,7 +436,7 @@ def build(lang):
 <ol class="steps">{"".join(f"<li><b>{b}</b><span>{s}</span></li>" for b, s in H['steps'])}</ol></div></section>
 
 <section class="band ptn"><div class="wrap"><div class="hd"><div><h2>{TT['pt_h']}</h2><span class="small">{TT['pt_sub']}</span></div></div>
-<ul class="ptn-grid">{ptn}</ul></div></section>
+</div><div class="ptn-mq"><div class="ptn-track"><ul class="ptn-grid">{ptn}</ul><ul class="ptn-grid" aria-hidden="true">{ptn}</ul></div></div></section>
 
 <section class="band sand" id="paiement"><div class="wrap"><div class="hd"><div><h2>{TT['pay_h']}</h2><span class="small">{TT['pay_sub']}</span></div></div>
 <ul class="why prep pay">{"".join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in TT['pay'])}</ul></div></section>
