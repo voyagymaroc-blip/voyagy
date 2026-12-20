@@ -28,6 +28,10 @@ X = {
                 "بعض عمليات البحث الشائعة حالياً. المواعيد والأسعار الحالية لدى شريكنا Aviasales.",
                 "Some of the most searched routes right now. Current times and prices with our partner Aviasales.",
                 "Algunas de las búsquedas más frecuentes del momento. Horarios y precios actuales con nuestro socio Aviasales."),
+    "v_kiwi": (("Envie d'une autre idée de trajet ? Kiwi.com combine plusieurs compagnies pour des itinéraires originaux.", "Comparer aussi sur Kiwi.com"),
+               ("تبحث عن فكرة مسار أخرى؟ يجمع Kiwi.com بين عدة شركات طيران لمسارات مبتكرة.", "قارن أيضاً على Kiwi.com"),
+               ("Looking for another route idea? Kiwi.com combines several airlines into creative itineraries.", "Also compare on Kiwi.com"),
+               ("¿Busca otra idea de ruta? Kiwi.com combina varias aerolíneas en itinerarios originales.", "Comparar también en Kiwi.com")),
     "v_ap_h": ("Partir de votre aéroport", "انطلق من مطارك", "Fly from your airport", "Salga desde su aeropuerto"),
     "v_ap_p": ("Huit aéroports marocains ont des vols internationaux. Choisissez le vôtre : les destinations proposées lancent la recherche en un clic.",
                "ثمانية مطارات مغربية تقدم رحلات دولية. اختر مطارك: الوجهات المقترحة تطلق البحث بنقرة واحدة.",
@@ -301,7 +305,7 @@ def build_vh(lang, P, page, head_bg, DISC, url, flight_form, routes, H, TT):
             + scard(x["v_card"], I_PLANE, inner, note).replace('<div class="cs cs-wide">', '<div class="cs cs-wide" id="vsearch">')
             + stats([(len(AIRPORTS), st[0]), (len(H["to_list"]), st[1]), (len(H["routes"]), st[2]), (0, st[3])])
             + toc(("populaires", "aeroports", "conseils", "faq"), x["v_nav"], t["c_toc"])
-            + f'<section class="band sand" id="populaires"><div class="wrap"><h2>{H["routes_h"]}</h2><p class="lead">{x["v_pop_p"]}</p><div class="routes">{routes}</div>{DISC}</div></section>'
+            + f'<section class="band sand" id="populaires"><div class="wrap"><h2>{H["routes_h"]}</h2><p class="lead">{x["v_pop_p"]}</p><div class="routes">{routes}</div><p class="lead" style="margin-top:18px">{x["v_kiwi"][0]} <a data-aff="kiwi" href="#">{x["v_kiwi"][1]} {arrow}</a></p>{DISC}</div></section>'
             + f'<section class="band" id="aeroports"><div class="wrap"><h2>{x["v_ap_h"]}</h2><p class="lead">{x["v_ap_p"]}</p><div class="pts">{aps}</div></div></section>'
             + f'<section class="band sand" id="conseils"><div class="wrap"><h2>{x["v_tip_h"]}</h2>{tips(x["v_tips"])}<h3 class="sub-h">{x["v_prep_h"]}</h3><div class="cpcs">{prep}</div></div></section>'
             + faq_sec(x, x["v_faq"]))

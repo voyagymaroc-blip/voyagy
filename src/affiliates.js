@@ -18,6 +18,7 @@ window.VOYAGY = {
     getyourguide: "",   // Activités
     airalo: "https://tp.media/r?campaign_id=541&marker=822676&p=8310&trs=620777&u=https%3A%2F%2Fairalo.com",         // eSIM
     klook: "https://tp.media/r?campaign_id=137&marker=822676&p=4110&trs=620777&u=https%3A%2F%2Fklook.com",          // Activités Asie / Europe
+    kiwi: "https://kiwi.tpo.lu/4jCc9muc",     // Vols Kiwi.com (lien prêt : ne s'adapte pas aux trajets)
     discovercars: "",   // Voitures (Discover Cars)
     localrent: "https://tp.media/r?campaign_id=87&marker=822676&p=2043&trs=620777&u=https%3A%2F%2Flocalrent.com%2Fen",     // Voitures (Localrent), utilisé quand Discover Cars est vide
     kiwitaxi: "https://tp.media/r?campaign_id=1&marker=822676&p=647&trs=620777&u=https%3A%2F%2Fkiwitaxi.com",       // Transferts avec chauffeur (Kiwitaxi)
@@ -62,6 +63,7 @@ window.VOYAGY = {
     booking_barcelone: ["booking", "https://www.booking.com/searchresults.html?ss=Barcelona"],
     airalo: ["airalo", "https://www.airalo.com/"],
     klook: ["klook", "https://www.klook.com/"],
+    kiwi: ["kiwi", "https://www.kiwi.com/"],
     discovercars: ["discovercars", "https://www.discovercars.com/"],
     localrent: ["localrent", "https://localrent.com/en/"],
     kiwitaxi: ["kiwitaxi", "https://kiwitaxi.com/"],
