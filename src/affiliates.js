@@ -19,6 +19,8 @@ window.VOYAGY = {
     airalo: "https://tp.media/r?campaign_id=541&marker=822676&p=8310&trs=620777&u=https%3A%2F%2Fairalo.com",         // eSIM
     yesim: "https://tp.media/r?campaign_id=224&marker=822676&p=5998&trs=620777&u=https%3A%2F%2Fyesim.tech",     // eSIM (Yesim)
     welcomepickups: "https://tp.media/r?campaign_id=627&marker=822676&p=8919&trs=620777&u=https%3A%2F%2Fwelcomepickups.com",     // Transferts avec accueil (Welcome Pickups)
+    bikesbooking: "https://tp.media/r?campaign_id=57&marker=822676&p=1767&trs=620777&u=https%3A%2F%2Fbikesbooking.com",     // Scooters, motos, vélos (BikesBooking)
+    airhelp: "https://tp.media/r?campaign_id=120&marker=822676&p=9139&trs=620777&u=https%3A%2F%2Fairhelp.com",     // Indemnisation des vols (AirHelp)
     klook: "https://tp.media/r?campaign_id=137&marker=822676&p=4110&trs=620777&u=https%3A%2F%2Fklook.com",          // Activités Asie / Europe
     kiwi: "https://kiwi.tpo.lu/4jCc9muc",     // Vols Kiwi.com (lien prêt : ne s'adapte pas aux trajets)
     gocity: "https://tp.media/r?campaign_id=62&marker=822676&p=1942&trs=620777&u=https%3A%2F%2Fgocity.com",     // Pass touristiques (Go City)
@@ -72,6 +74,8 @@ window.VOYAGY = {
     airalo: ["airalo", "https://www.airalo.com/"],
     yesim: ["yesim", "https://yesim.tech/"],
     welcomepickups: ["welcomepickups", "https://www.welcomepickups.com/"],
+    bikesbooking: ["bikesbooking", "https://bikesbooking.com/en/"],
+    airhelp: ["airhelp", "https://www.airhelp.com/en/"],
     klook: ["klook", "https://www.klook.com/"],
     kiwi: ["kiwi", "https://www.kiwi.com/"],
     gocity: ["gocity", "https://gocity.com/en"],
