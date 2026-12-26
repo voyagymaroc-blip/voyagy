@@ -130,8 +130,8 @@
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); t.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * 300 }); }
   });
   // Navigation mobile : page active
-  const here = location.pathname.split("/").pop() || "index.html";
-  for (const a of document.querySelectorAll(".bnav a")) if (a.getAttribute("href") === here) a.setAttribute("aria-current", "page");
+  const page = p => p.replace(/(index)?\.html$/, ""), here = page(location.pathname);
+  for (const a of document.querySelectorAll(".bnav a")) if (page(a.pathname) === here) a.setAttribute("aria-current", "page");
   // Apparition au défilement
   if (!reduce && "IntersectionObserver" in window) {
     document.documentElement.classList.add("js");
@@ -336,7 +336,7 @@
   });
   if (id) {
     const c = get();
-    if (c === "yes") load();
+    if (c === "yes") { if (document.prerendering) document.addEventListener("prerenderingchange", load, { once: true }); else load(); }
     else if (c === "no") wipe();
     else {
       const b = document.body.dataset, bar = document.createElement("div");
@@ -364,7 +364,9 @@
     try { if (!(navigator.sendBeacon && navigator.sendBeacon(ep, new Blob([body], { type: "text/plain;charset=utf-8" })))) fetch(ep, { method: "POST", body, keepalive: true, mode: "no-cors" }); } catch (e) {}
   };
   const ev = (name, p) => { own(name, p); if (window.gtag) gtag("event", name, Object.assign({ language: document.documentElement.lang, page_path: location.pathname }, p)); };
-  own("page_view");
+  // Page préparée avant le clic : la visite n'est comptée que si le visiteur l'ouvre vraiment
+  if (document.prerendering) document.addEventListener("prerenderingchange", () => own("page_view"), { once: true });
+  else own("page_view");
   document.addEventListener("click", e => {
     const a = e.target.closest && e.target.closest("[data-aff],[data-route],[data-city],[data-act],a[data-car],a[data-ride]");
     if (a) ev("affiliate_click", { partner: a.dataset.aff || (a.dataset.route ? "aviasales" : a.dataset.act ? V.actPartner() : a.dataset.car ? V.carPartner() : a.dataset.ride ? "kiwitaxi" : "booking"), item: a.dataset.aff || a.dataset.car || a.dataset.ride || a.dataset.route || a.dataset.act || a.dataset.city });
@@ -446,4 +448,22 @@
     } catch (x) { say(f.dataset.err); }
     btn.disabled = false;
   });
+}
+
+/* ===== Pages préparées avant le clic ===== */
+{
+  // Si la devise, la langue ou le choix des cookies a changé depuis la préparation, on recharge la page
+  const snap = () => { try { return ["voyaveo-cur", "voyaveo-consent", "voyaveo-lang"].map(k => localStorage.getItem(k)).join("|"); } catch (e) { return ""; } };
+  if (document.prerendering) { const s = snap(); document.addEventListener("prerenderingchange", () => { if (snap() !== s) location.reload(); }, { once: true }); }
+  // Safari et Firefox : on télécharge la page dès que le doigt ou la souris touche le lien
+  if (!(HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules"))) {
+    const seen = new Set([location.pathname]);
+    const get = e => {
+      const a = e.target.closest && e.target.closest("a[href]");
+      if (!a || a.origin !== location.origin || a.target === "_blank" || a.dataset.aff || seen.has(a.pathname) || /^\/(admin|api|assets)\//.test(a.pathname)) return;
+      seen.add(a.pathname);
+      fetch(a.pathname + a.search, { credentials: "same-origin", headers: { accept: "text/html" } }).catch(() => {});
+    };
+    document.addEventListener("touchstart", get, { passive: true }); document.addEventListener("mouseover", get, { passive: true });
+  }
 }

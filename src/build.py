@@ -73,6 +73,24 @@ if shutil.which("ffmpeg"):
                 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{SRC}/img/{f}", "-vf", f"scale='min({w},iw)':-2", "-c:v", "libwebp", "-quality", str(q), o], stdin=subprocess.DEVNULL)
 shutil.copytree(WEBP, OUT + "/assets/webp", dirs_exist_ok=True)
 HAS_WEBP = {f[:-7] for f in os.listdir(WEBP) if f.endswith("-l.webp") and os.path.exists(f"{WEBP}/{f[:-7]}-m.webp")}
+def _css(f):      # style sans commentaires ni retours à la ligne
+    return re.sub(r"\s*\n\s*", "\n", re.sub(r"/\*.*?\*/", "", open(SRC + "/" + f, encoding="utf-8", errors="replace").read(), flags=re.S)).strip()
+CSS_BASE, CSS_AR, CSS_MAIN = _css("fonts/fonts.css"), _css("fonts/fonts-ar.css"), _css("style.css") + "\n" + _css("tools.css")
+CLEAN = bool(os.environ.get("CF_PAGES") or os.environ.get("VOYAGY_CLEAN"))   # sur Cloudflare : liens sans « .html » (évite une redirection à chaque clic)
+SPEC = '<script type="speculationrules">' + json.dumps({
+    "prefetch": [{"where": {"selector_matches": "#menu a, .bnav a"}, "eagerness": "eager"}],
+    "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": ["/admin/*", "/api/*", "/assets/*"]}}, {"not": {"selector_matches": "[target=_blank], [data-aff], [data-setlang]"}}]}, "eagerness": "moderate"}]}) + "</script>"
+def fast(doc, P, ar):
+    """Dernière étape : style dans la page (rien à attendre avant l'affichage), liens directs, pages préparées avant le clic."""
+    css = (CSS_BASE + (CSS_AR if ar else "")).replace("url(", f"url({P}assets/fonts/") + CSS_MAIN
+    doc = re.sub(r'<link rel="stylesheet"[^>]*>\n?', "", doc)
+    if CLEAN:
+        def cl(m):
+            u, h = m[2], m[3] or ""
+            if re.match(r"[a-z]+:|//", u): return m[0]
+            return f'{m[1]}"{re.sub(r"(^|/)index$", lambda k: k[1], u) or "./"}{h}"'
+        doc = re.sub(r'(<a\b[^>]*?\bhref=|data-consent-href=)"([^"#?]*)\.html([#?][^"]*)?"', cl, doc)
+    return doc.replace("</head>", f"<style>{css}</style>\n</head>", 1).replace("</body>", SPEC + "\n</body>", 1)
 def light(doc, P, ar):
     """Remplace les photos JPG et les logos par leur version légère, et charge en priorité la grande photo et les polices."""
     doc = re.sub(r'(<img src="[^"]*?assets/)img/([\w-]+)\.jpg"', lambda m: f'{m[1]}webp/{m[2]}-m.webp"' if m[2] in HAS_WEBP else m[0], doc)
@@ -103,6 +121,8 @@ if not PLAN_ON:   # ancienne adresse de la page e-mail -> calculateur de budget
 open(OUT + "/_headers", "w", newline="\n").write(
     "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n"
     "  Permissions-Policy: camera=(), microphone=(), geolocation=()\n"
+    # Pages : gardées 5 minutes par le navigateur, pour que la page préparée avant le clic serve vraiment
+    + "".join(f"{r}\n  Cache-Control: public, max-age=300\n" for r in ["/", "/:page", "/ar/*", "/en/*", "/es/*"])
     # Fichiers gardés en mémoire par le navigateur : les styles et scripts ont un numéro de version, les polices ne changent pas
     + "".join(f"/assets/{f}\n  Cache-Control: public, max-age=31536000, immutable\n" for f in AV)
     + "/assets/fonts/*.woff2\n  Cache-Control: public, max-age=31536000, immutable\n"
@@ -293,7 +313,7 @@ def build(lang):
 <form class="ai-f" id="ai-form"><input id="ai-q" maxlength="1000" autocomplete="off" placeholder="{TT['ai_ph']}" aria-label="{TT['ai_ph']}"><button class="btn" type="submit">{TT['ai_send']}</button></form>
 <p class="ai-note">{TT['ai_note']}</p>
 </section></div>
-<script src="{P}assets/assistant.js?v={AV['assistant.js']}"></script>""" if AI_ON else ""
+<script defer src="{P}assets/assistant.js?v={AV['assistant.js']}"></script>""" if AI_ON else ""
     U["nav"].update(where=TT["nav_where"], visa=TT["nav_visa"], budget=TT["nav_budget"])
     def head_bg(img):
         return f'background-image:linear-gradient({D},#002a6bee,#01388599),url({P}assets/img/{img}.jpg)'
@@ -361,10 +381,10 @@ def build(lang):
 </div><p class="wrap small" style="color:#bcd0cf;padding-bottom:8px">{U['f_disc']}</p><p class="wrap small copy" style="color:#bcd0cf;padding-bottom:24px">© {__import__("datetime").date.today().year} Voyaveo. {COPY[lang]}</p></footer>
 <nav class="bnav" aria-label="{U['bnav_aria']}">{bnav}</nav>
 <a class="wa" data-contact="whatsapp" data-hide-self href="#" aria-label="WhatsApp Voyaveo">WhatsApp</a>
-<script src="{P}assets/affiliates.js?v={AV['affiliates.js']}"></script>
-<script src="{P}assets/site.js?v={AV['site.js']}"></script>
-<script src="{P}assets/tools.js?v={AV['tools.js']}"></script>
-<script src="{P}assets/handoff.js?v={AV['handoff.js']}"></script>
+<script defer src="{P}assets/affiliates.js?v={AV['affiliates.js']}"></script>
+<script defer src="{P}assets/site.js?v={AV['site.js']}"></script>
+<script defer src="{P}assets/tools.js?v={AV['tools.js']}"></script>
+<script defer src="{P}assets/handoff.js?v={AV['handoff.js']}"></script>
 {ai_box}
 {ORG_LD if fname == "index.html" else ""}
 </body>
@@ -381,6 +401,7 @@ def build(lang):
             fix = lambda u: u if re.match(r"[a-z]+:|/|#|$", u) else urljoin(base, re.sub(r"(?:404|index)\.html$", "", u) or "./")
             doc = re.sub(r'\b(href|src|data-consent-href)="([^"]*)"', lambda m: f'{m[1]}="{fix(m[2])}"', doc)
             doc = re.sub(r'url\(([^)]*)\)', lambda m: f'url({fix(m[1])})', doc)
+        doc = fast(doc, "/" if fname == "404.html" else P, lang == "ar")
         open(os.path.join(dest, fname), "w", encoding="utf-8").write(doc)
 
     def box(title, text, key, label):

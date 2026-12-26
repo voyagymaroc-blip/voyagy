@@ -1,10 +1,16 @@
 <!-- Collez sous cette ligne le script donné par Travelpayouts (vérification du site et Drive), puis republiez le site. -->
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {
+    var go = function () {
       var script = document.createElement("script");
       script.async = 1;
       script.setAttribute("data-cmp-ab","2");
       script.src = 'https://tp-em.com/NjIwNzc3.js?t=620777';
       document.head.appendChild(script);
+    };
+    // chargé juste après l'affichage de la page, pour ne pas la ralentir
+    var later = function () { setTimeout(go, 300); };
+    var wait = function () { if (document.readyState === "complete") later(); else addEventListener("load", later); };
+    if (document.prerendering) document.addEventListener("prerenderingchange", wait, { once: true }); else wait();
   })();
 </script>
