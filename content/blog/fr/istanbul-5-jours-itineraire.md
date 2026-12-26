@@ -44,6 +44,8 @@ Les rues colorées de **Balat** et **Fener** se visitent à pied, le matin. Gard
 - **Taksim** : animé le soir, parfois bruyant
 - **Kadıköy** : plus local, en face des monuments par ferry
 
+Notre guide [où dormir à Istanbul](blog-ou-dormir-a-istanbul.html) compare les quartiers en détail.
+
 ## Les pièges à éviter
 
 1. Les taxis sans compteur : demandez le compteur avant de partir, ou utilisez une application.

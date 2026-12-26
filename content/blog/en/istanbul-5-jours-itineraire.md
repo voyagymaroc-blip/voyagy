@@ -44,6 +44,8 @@ The colourful streets of **Balat** and **Fener** are best explored on foot in th
 - **Taksim**: lively in the evening, sometimes noisy
 - **Kadıköy**: more local, across from the monuments by ferry
 
+Our guide to [where to stay in Istanbul](blog-ou-dormir-a-istanbul.html) compares the areas in detail.
+
 ## Traps to avoid
 
 1. Taxis without a meter: ask for the meter before setting off, or use an app.

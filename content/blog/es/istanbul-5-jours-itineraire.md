@@ -44,6 +44,8 @@ Las calles de colores de **Balat** y **Fener** se recorren a pie por la mañana.
 - **Taksim**: animado por la noche, a veces ruidoso
 - **Kadıköy**: más local, frente a los monumentos en ferri
 
+Nuestra guía sobre [dónde alojarse en Estambul](blog-ou-dormir-a-istanbul.html) compara los barrios en detalle.
+
 ## Trampas que evitar
 
 1. Los taxis sin taxímetro: pida que lo pongan antes de salir, o use una aplicación.
