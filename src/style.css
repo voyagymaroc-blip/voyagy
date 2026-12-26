@@ -378,3 +378,5 @@ a,button,[role="tab"]{-webkit-tap-highlight-color:transparent}
 main:focus{outline:none}
 :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .nl-row input:focus-visible{outline:none}
+/* grandes photos : version légère sur mobile (voir light() dans build.py) */
+[style*="--l:"]{--b:var(--l)}@media(max-width:640px){[style*="--l:"]{--b:var(--m)}}

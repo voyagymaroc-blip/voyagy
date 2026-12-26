@@ -1,4 +1,5 @@
 import os, shutil, sys, importlib, json, re, html
+from urllib.parse import urljoin
 from datetime import date
 SRC = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SRC)
@@ -52,17 +53,48 @@ for f in ["style.css", "tools.css", "affiliates.js", "site.js", "tools.js", "han
 # Numéro de version des fichiers : le navigateur recharge style et scripts dès qu'ils changent
 import hashlib as _hl
 AV = {f: _hl.md5(open(SRC + "/" + f, "rb").read()).hexdigest()[:8] for f in ["style.css", "tools.css", "affiliates.js", "site.js", "tools.js", "handoff.js", "assistant.js"]}
-for f in ["logo.png", "logo-compact.png", "logo-header.png", "logo-white.png", "favicon.png", "apple-touch-icon.png"]:
+for f in ["logo.png", "logo-compact.png", "logo-header.png", "logo-white.png", "logo-header.webp", "logo-white.webp", "favicon.png", "apple-touch-icon.png"]:
     shutil.copy(SRC + "/logo/" + f, OUT + "/assets/" + f)
 shutil.copy(SRC + "/logo/src.png", OUT + "/assets/logo-original.png")
 # Polices hébergées sur le site (aucun appel à Google Fonts)
 shutil.copytree(SRC + "/fonts", OUT + "/assets/fonts", dirs_exist_ok=True)
 for f in os.listdir(SRC + "/img"):
     shutil.copy(os.path.join(SRC, "img", f), OUT + "/assets/img/" + f)
+# Photos légères (WebP) : « -m » pour les cartes et le mobile, « -l » pour les grands fonds sur ordinateur.
+# Une nouvelle photo de src/img est convertie ici si ffmpeg est installé ; sinon la page garde le JPG.
+WEBP = SRC + "/webp"
+os.makedirs(WEBP, exist_ok=True)
+if shutil.which("ffmpeg"):
+    import subprocess
+    for f in os.listdir(SRC + "/img"):
+        for k, w, q in (("m", 720, 74), ("l", 1000, 45)):
+            o = f"{WEBP}/{f[:-4]}-{k}.webp"
+            if f.endswith(".jpg") and not os.path.exists(o):
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{SRC}/img/{f}", "-vf", f"scale='min({w},iw)':-2", "-c:v", "libwebp", "-quality", str(q), o], stdin=subprocess.DEVNULL)
+shutil.copytree(WEBP, OUT + "/assets/webp", dirs_exist_ok=True)
+HAS_WEBP = {f[:-7] for f in os.listdir(WEBP) if f.endswith("-l.webp") and os.path.exists(f"{WEBP}/{f[:-7]}-m.webp")}
+def light(doc, P, ar):
+    """Remplace les photos JPG et les logos par leur version légère, et charge en priorité la grande photo et les polices."""
+    doc = re.sub(r'(<img src="[^"]*?assets/)img/([\w-]+)\.jpg"', lambda m: f'{m[1]}webp/{m[2]}-m.webp"' if m[2] in HAS_WEBP else m[0], doc)
+    doc = re.sub(r'(<img src="[^"]*?assets/logo-(?:header|white))\.png"', r'\1.webp"', doc)
+    first = []
+    def bg(m):
+        if m[3] not in HAS_WEBP: return m[0]
+        u = f"{m[2]}assets/webp/{m[3]}"
+        first.append(u)
+        return f'style="--l:url({u}-l.webp);--m:url({u}-m.webp);{m[1]}var(--b){m[4]}"'
+    doc = re.sub(r'style="([^"]*?)url\(([^)"]*?)assets/img/([\w-]+)\.jpg\)([^"]*)"', bg, doc)
+    pre = "".join(f'<link rel="preload" as="font" type="font/woff2" href="{P}assets/fonts/{x}" crossorigin>\n' for x in (["cairo-0d2badd451.woff2"] if ar else ["inter-6327a85b52.woff2", "outfit-97312486bc.woff2"]))
+    if first:
+        pre = (f'<link rel="preload" as="image" type="image/webp" href="{first[0]}-m.webp" media="(max-width:640px)" fetchpriority="high">\n'
+               f'<link rel="preload" as="image" type="image/webp" href="{first[0]}-l.webp" media="(min-width:640.1px)" fetchpriority="high">\n') + pre
+    return doc.replace('<link rel="stylesheet"', pre + '<link rel="stylesheet"', 1)
 if os.path.isdir(SRC + "/uploads"):                      # images ajoutées depuis le CMS
     shutil.copytree(SRC + "/uploads", OUT + "/assets/uploads", dirs_exist_ok=True)
 shutil.copytree(SRC + "/admin", OUT + "/admin", dirs_exist_ok=True)   # tableau de bord
 shutil.rmtree(OUT + "/admin/cms", ignore_errors=True)
+_adm = open(OUT + "/admin/index.html", encoding="utf-8").read()       # même numéro de version que sur le site
+open(OUT + "/admin/index.html", "w", encoding="utf-8").write(_adm.replace("../assets/affiliates.js", "../assets/affiliates.js?v=" + AV["affiliates.js"]))
 # Cloudflare Pages : en-têtes HTTP (l'espace admin n'est jamais indexé par Google)
 # Page « Planifier mon voyage » (demande par e-mail) : masquée tant que Voyaveo ne répond pas aux visiteurs
 PLAN_ON = False
@@ -71,7 +103,11 @@ if not PLAN_ON:   # ancienne adresse de la page e-mail -> calculateur de budget
 open(OUT + "/_headers", "w", newline="\n").write(
     "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n"
     "  Permissions-Policy: camera=(), microphone=(), geolocation=()\n"
-    "/admin/*\n  X-Robots-Tag: noindex, nofollow\n  X-Frame-Options: DENY\n  Cache-Control: no-store\n"
+    # Fichiers gardés en mémoire par le navigateur : les styles et scripts ont un numéro de version, les polices ne changent pas
+    + "".join(f"/assets/{f}\n  Cache-Control: public, max-age=31536000, immutable\n" for f in AV)
+    + "/assets/fonts/*.woff2\n  Cache-Control: public, max-age=31536000, immutable\n"
+    + "".join(f"/assets/{f}\n  Cache-Control: public, max-age=2592000\n" for f in ["webp/*", "img/*", "maps/*", "logo-header.webp", "logo-white.webp", "favicon.png"])
+    + "/admin/*\n  X-Robots-Tag: noindex, nofollow\n  X-Frame-Options: DENY\n  Cache-Control: no-store\n"
     # le tableau de bord ne charge que ses propres scripts, et ne parle qu'au script Google
     "  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://open.er-api.com https://script.google.com https://script.googleusercontent.com; frame-src https://lookerstudio.google.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'\n")
 # Cloudflare Pages : seule l'adresse /api/* passe par une fonction (l'assistant) ; tout le reste est servi directement, sans quota
@@ -338,6 +374,13 @@ def build(lang):
         doc = tag_amounts(doc)
         # adresse e-mail écrite en clair (lisible sans JavaScript et par les lecteurs d'écran)
         if CONTACT: doc = re.sub(r'<a data-contact="email" href="#"([^>]*)></a>', lambda m: f'<a data-contact="email" href="mailto:{CONTACT}"{m.group(1)}>{CONTACT}</a>', doc)
+        doc = light(doc, P, lang == "ar")
+        if fname == "404.html":     # servie à n'importe quelle adresse : liens absolus, jamais indexée
+            doc = re.sub(r'<link rel="(?:canonical|alternate)"[^>]*>\n?', "", doc).replace("<title>", '<meta name="robots" content="noindex">\n<title>', 1)
+            base = "/" if lang == "fr" else f"/{lang}/"
+            fix = lambda u: u if re.match(r"[a-z]+:|/|#|$", u) else urljoin(base, re.sub(r"(?:404|index)\.html$", "", u) or "./")
+            doc = re.sub(r'\b(href|src|data-consent-href)="([^"]*)"', lambda m: f'{m[1]}="{fix(m[2])}"', doc)
+            doc = re.sub(r'url\(([^)]*)\)', lambda m: f'url({fix(m[1])})', doc)
         open(os.path.join(dest, fname), "w", encoding="utf-8").write(doc)
 
     def box(title, text, key, label):
@@ -558,6 +601,14 @@ def build(lang):
 <aside class="box"><h3>{F['how_h']}</h3><ol>{"".join(f"<li>{x}</li>" for x in F['how'])}</ol><p class="small">{F['legal']}</p></aside>
 </div></section>""", "planifier.html")
 
+    # ---------- Page introuvable (Cloudflare la sert avec le code 404)
+    N = dict(fr=("Page introuvable", "Cette page a changé d'adresse ou n'existe plus. Votre voyage continue ici :", "Page introuvable", "Accueil"),
+             ar=("الصفحة غير موجودة", "تغيّر عنوان هذه الصفحة أو لم تعد موجودة. تابع رحلتك من هنا:", "الصفحة غير موجودة", "الرئيسية"),
+             en=("Page not found", "This page has moved or no longer exists. Your trip continues here:", "Page not found", "Home"),
+             es=("Página no encontrada", "Esta página ha cambiado de dirección o ya no existe. Su viaje sigue aquí:", "Página no encontrada", "Inicio"))[lang]
+    links = "".join(f'<a class="chip" href="{h}">{x}</a>' for h, x in [("index.html", N[3])] + [(h, U["nav"][k]) for h, k, i in NAV if h != "index.html"])
+    page("404.html", N[0] + " | Voyaveo", N[1], f"""<section class="band ahead" style="{head_bg('maldives')}"><div class="wrap"><p class="meta">404</p><h1>{N[2]}</h1><p class="meta">{N[1]}</p></div></section>
+<section class="band"><div class="wrap"><div class="chips">{links}</div></div></section>""")
     build_tools(lang, P, page, head_bg, DISC, url)
     build_lines(lang, P, page, head_bg, url, TT["crumb_home"])
     build_itins(lang, P, page, head_bg, url, TT["crumb_home"])
