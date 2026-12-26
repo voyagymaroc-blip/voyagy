@@ -437,15 +437,17 @@ def build_tools(lang, P, page, head_bg, disc, url=None):
         if d["cc"] != "MA":
             move += f'<a class="btn alt" data-aff="ekta" href="#">{t["p_i_h"]}</a>'
         rel = sorted((x for x in DEST if x is not d), key=lambda x: (x["visa"] != st, -len(set(x["tags"]) & set(d["tags"])), -len(set(x["months"]) & set(d["months"]))))[:3]
-        bg = head_bg(d["img"]) if d["img"] else "background:#002a6b"
-        art = "" if d["img"] else flight_map(d, lang, P)
+        im = d["img"] or (d["slug"] if has_img(d["slug"]) else "hero")      # grande photo de la destination
+        home = dict(fr="Casablanca", ar="الدار البيضاء", en="Casablanca", es="Casablanca")[lang]
+        route = "" if d["cc"] == "MA" else f'<figure class="dmap"><div class="dv it-map">{flight_map(d, lang, P)}</div><figcaption class="small">{home} – {n} : <bdi>{num(dist, lang)} km</bdi></figcaption></figure>'
         desc = escape(d["intro"][lang], quote=True)
-        page(f"voyage-{d['slug']}.html", t["d_title"].format(n=n), desc, f"""<section class="band ahead wide dhead" style="{bg}">{art}<div class="wrap">{badge(st, t, days if st == 'free' else None)}<h1>{n}</h1><p class="meta">{d['intro'][lang]}</p></div></section>
+        page(f"voyage-{d['slug']}.html", t["d_title"].format(n=n), desc, f"""<section class="band ahead wide dhead" style="background-image:url({P}assets/img/{im}.jpg)"><div class="wrap">{badge(st, t, days if st == 'free' else None)}<h1>{n}</h1><p class="meta">{d['intro'][lang]}</p></div></section>
 <section class="band"><div class="wrap dpage"><div>
 <dl class="facts"><div><dt>{t['d_country']}</dt><dd>{COUNTRY[d['cc']][lang]}</dd></div><div><dt>{t['best']}</dt><dd>{month_text(d['months'], lang)}</dd></div><div><dt>{t['d_dist']}</dt><dd><bdi>{num(dist, lang)} km</bdi></dd></div></dl>
 {month_strip(d['months'], lang, t)}
 <h2>{t['d_todo']}</h2><ul class="todo">{"".join(f"<li>{x}</li>" for x in d['todo'][lang])}</ul>
 <h2>{t['d_visa_h']}</h2>{note}<p>{t['d_v_' + st].format(n=days)}</p>{"" if st == "ma" else checked + f'<p><a href="visa.html">{t["d_allvisa"]}</a></p>'}
+{route}
 </div><aside class="box bk"><h3>{t['d_book']}</h3>{fl}<a class="btn {'alt' if fl else ''}" data-city="{d['q']}" href="#">{t['d_hotels']}</a><a class="btn alt" data-act="{d['q']}" href="#">{t['d_acts']}</a>{move}
 <hr><a class="lnk" href="budget.html?d={d['slug']}">{t['bud_btn']}</a>{disc}</aside></div></section>
 <section class="band sand"><div class="wrap"><div class="hd"><h2>{t['d_more']}</h2></div><div class="dgrid">{"".join(dest_card(x, lang, P) for x in rel)}</div></div></section>""", "destinations.html")

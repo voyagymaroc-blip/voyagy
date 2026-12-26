@@ -490,3 +490,10 @@ html[lang=ar] .mc-t b{font-family:Cairo,system-ui,sans-serif}
 @keyframes ptn-scroll{to{transform:translateX(-50%)}}
 @media (max-width:520px){.ptn-mq .ptn-grid li{min-width:170px;padding:12px 16px}.ptn-track{animation-duration:30s}}
 @media (prefers-reduced-motion:reduce){.ptn-mq{-webkit-mask-image:none;mask-image:none}.ptn-track{animation:none;width:auto}.ptn-mq .ptn-grid{flex-wrap:wrap;justify-content:center}.ptn-mq .ptn-grid[aria-hidden]{display:none}}
+/* destinations : grande photo, dégradé bleu seulement derrière le texte */
+.dhead{min-height:clamp(340px,40vw,500px);display:flex;align-items:flex-end;background-position:center 45%}
+.dhead::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#002a6bf0 0%,#002a6bcc 40%,#002a6b26 74%,#002a6b00)}
+[dir=rtl] .dhead::before{background:linear-gradient(270deg,#002a6bf0 0%,#002a6bcc 40%,#002a6b26 74%,#002a6b00)}
+.dhead>.wrap{position:relative;width:100%}
+.dmap{margin:28px 0 0}.dmap .it-map{border-radius:14px;overflow:hidden}.dmap figcaption{margin-top:8px}
+@media(max-width:760px){.dhead{min-height:380px}.dhead::before,[dir=rtl] .dhead::before{background:linear-gradient(0deg,#002a6bf2 0%,#002a6bbf 45%,#002a6b1a 85%)}}
