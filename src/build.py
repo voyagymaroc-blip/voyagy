@@ -73,6 +73,8 @@ if shutil.which("ffmpeg"):
                 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{SRC}/img/{f}", "-vf", f"scale='min({w},iw)':-2", "-c:v", "libwebp", "-quality", str(q), o], stdin=subprocess.DEVNULL)
 shutil.copytree(WEBP, OUT + "/assets/webp", dirs_exist_ok=True)
 HAS_WEBP = {f[:-7] for f in os.listdir(WEBP) if f.endswith("-l.webp") and os.path.exists(f"{WEBP}/{f[:-7]}-m.webp")}
+# Numéro de version : une photo remplacée s'affiche tout de suite, même chez un visiteur qui avait l'ancienne en mémoire
+WV = {n: _hl.md5(open(f"{WEBP}/{n}-m.webp", "rb").read()).hexdigest()[:6] for n in HAS_WEBP}
 def _css(f):      # style sans commentaires ni retours à la ligne
     return re.sub(r"\s*\n\s*", "\n", re.sub(r"/\*.*?\*/", "", open(SRC + "/" + f, encoding="utf-8", errors="replace").read(), flags=re.S)).strip()
 CSS_BASE, CSS_AR, CSS_MAIN = _css("fonts/fonts.css"), _css("fonts/fonts-ar.css"), _css("style.css") + "\n" + _css("tools.css")
@@ -93,19 +95,19 @@ def fast(doc, P, ar):
     return doc.replace("</head>", f"<style>{css}</style>\n</head>", 1).replace("</body>", SPEC + "\n</body>", 1)
 def light(doc, P, ar):
     """Remplace les photos JPG et les logos par leur version légère, et charge en priorité la grande photo et les polices."""
-    doc = re.sub(r'(<img src="[^"]*?assets/)img/([\w-]+)\.jpg"', lambda m: f'{m[1]}webp/{m[2]}-m.webp"' if m[2] in HAS_WEBP else m[0], doc)
+    doc = re.sub(r'(<img src="[^"]*?assets/)img/([\w-]+)\.jpg"', lambda m: f'{m[1]}webp/{m[2]}-m.webp?v={WV[m[2]]}"' if m[2] in HAS_WEBP else m[0], doc)
     doc = re.sub(r'(<img src="[^"]*?assets/logo-(?:header|white))\.png"', r'\1.webp"', doc)
     first = []
     def bg(m):
         if m[3] not in HAS_WEBP: return m[0]
         u = f"{m[2]}assets/webp/{m[3]}"
-        first.append(u)
-        return f'style="--l:url({u}-l.webp);--m:url({u}-m.webp);{m[1]}var(--b){m[4]}"'
+        first.append((u, WV[m[3]]))
+        return f'style="--l:url({u}-l.webp?v={WV[m[3]]});--m:url({u}-m.webp?v={WV[m[3]]});{m[1]}var(--b){m[4]}"'
     doc = re.sub(r'style="([^"]*?)url\(([^)"]*?)assets/img/([\w-]+)\.jpg\)([^"]*)"', bg, doc)
     pre = "".join(f'<link rel="preload" as="font" type="font/woff2" href="{P}assets/fonts/{x}" crossorigin>\n' for x in (["cairo-0d2badd451.woff2"] if ar else ["inter-6327a85b52.woff2", "outfit-97312486bc.woff2"]))
     if first:
-        pre = (f'<link rel="preload" as="image" type="image/webp" href="{first[0]}-m.webp" media="(max-width:640px)" fetchpriority="high">\n'
-               f'<link rel="preload" as="image" type="image/webp" href="{first[0]}-l.webp" media="(min-width:640.1px)" fetchpriority="high">\n') + pre
+        pre = (f'<link rel="preload" as="image" type="image/webp" href="{first[0][0]}-m.webp?v={first[0][1]}" media="(max-width:640px)" fetchpriority="high">\n'
+               f'<link rel="preload" as="image" type="image/webp" href="{first[0][0]}-l.webp?v={first[0][1]}" media="(min-width:640.1px)" fetchpriority="high">\n') + pre
     return doc.replace('<link rel="stylesheet"', pre + '<link rel="stylesheet"', 1)
 if os.path.isdir(SRC + "/uploads"):                      # images ajoutées depuis le CMS
     shutil.copytree(SRC + "/uploads", OUT + "/assets/uploads", dirs_exist_ok=True)
