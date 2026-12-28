@@ -156,7 +156,8 @@ SOCIAL = [
  ("LinkedIn", "https://www.linkedin.com/company/voyaveo/", '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/>'),
  ("YouTube", "https://www.youtube.com/channel/UCIEwfev1DSpF9xnizjhHbZw", '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.5v5l4.5-2.5z" fill="currentColor"/>')]
 def social(cls="soc", labels=False):
-    return f'<div class="{cls}">' + "".join(f'<a href="{u}" target="_blank" rel="noopener me" aria-label="{n}"><svg viewBox="0 0 24 24" aria-hidden="true">{p}</svg>{"<span>" + n + "</span>" if labels else ""}</a>' for n, u, p in SOCIAL) + "</div>"
+    # LinkedIn : « viewAsMember » montre la page publique, même à l'administrateur connecté (sinon LinkedIn ouvre son tableau de bord)
+    return f'<div class="{cls}">' + "".join(f'<a href="{u}{"?viewAsMember=true" if n == "LinkedIn" else ""}" target="_blank" rel="noopener me" aria-label="{n}"><svg viewBox="0 0 24 24" aria-hidden="true">{p}</svg>{"<span>" + n + "</span>" if labels else ""}</a>' for n, u, p in SOCIAL) + "</div>"
 # Assistant IA (payant, voir LISEZMOI) : False = bloqué, rien ne s'affiche sur le site. True = activé.
 AI_ON = False
 ORG_LD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "Organization", "name": "Voyaveo", "url": DOMAIN + "/",
