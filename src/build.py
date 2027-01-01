@@ -381,7 +381,7 @@ def build(lang):
 <p class="fnl-note">{TT['nl_note']} <a href="confidentialite.html">{TT['nl_priv_link']}</a></p>
 <input type="text" name="site" tabindex="-1" autocomplete="off" class="nl-hp" aria-hidden="true">
 <p class="nl-msg" role="status" hidden></p></form></div>
-</div><p class="wrap small" style="color:#bcd0cf;padding-bottom:8px">{U['f_disc']}</p><p class="wrap small copy" style="color:#bcd0cf;padding-bottom:24px">© {__import__("datetime").date.today().year} Voyaveo. {COPY[lang]}</p></footer>
+</div><div class="fbot"><p>{U['f_disc']}</p><p>© {__import__("datetime").date.today().year} Voyaveo. {COPY[lang]}</p></div></footer>
 <nav class="bnav" aria-label="{U['bnav_aria']}">{bnav}</nav>
 <a class="wa" data-contact="whatsapp" data-hide-self href="#" aria-label="WhatsApp Voyaveo">WhatsApp</a>
 <script defer src="{P}assets/affiliates.js?v={AV['affiliates.js']}"></script>
