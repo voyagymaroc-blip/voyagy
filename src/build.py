@@ -93,6 +93,13 @@ def fast(doc, P, ar):
             return f'{m[1]}"{re.sub(r"(^|/)index$", lambda k: k[1], u) or "./"}{h}"'
         doc = re.sub(r'(<a\b[^>]*?\bhref=|data-consent-href=)"([^"#?]*)\.html([#?][^"]*)?"', cl, doc)
     return doc.replace("</head>", f"<style>{css}</style>\n</head>", 1).replace("</body>", SPEC + "\n</body>", 1)
+def full_photo(body):
+    """La photo du haut couvre tout le bloc : titre, carte de recherche et chiffres (un seul fond, sans coupure)."""
+    m = re.match(r'\s*<section class="(band ahead[^"]*)" style="([^"]*)">(.*?)</section>(?=<div class="(?:csw|wstats))', body, re.S)
+    if not m: return body
+    end = re.compile(r'<div class="csub"|<section\b').search(body, m.end())
+    if not end: return body
+    return f'<div class="topbg" style="{m[2]}"><section class="{m[1]}">{m[3]}</section>{body[m.end():end.start()]}</div>{body[end.start():]}'
 def light(doc, P, ar):
     """Remplace les photos JPG et les logos par leur version légère, et charge en priorité la grande photo et les polices."""
     doc = re.sub(r'(<img src="[^"]*?assets/)img/([\w-]+)\.jpg"', lambda m: f'{m[1]}webp/{m[2]}-m.webp?v={WV[m[2]]}"' if m[2] in HAS_WEBP else m[0], doc)
@@ -322,6 +329,7 @@ def build(lang):
         return f'background-image:linear-gradient({D},#002a6bee,#01388599),url({P}assets/img/{img}.jpg)'
 
     def page(fname, title, desc, body, active=None, head="", only=None, img=None, og="website"):
+        body = full_photo(body)
         avail = only or LANGS                     # langues où la page existe vraiment
         title, desc = html.escape(title, quote=False), html.escape(desc)
         nav = "".join(f'<a href="{h}"{" aria-current=page" if h==active else ""}><svg viewBox="0 0 24 24" aria-hidden="true">{ICO[i]}</svg>{U["nav"][k]}</a>' for h, k, i in NAV)
